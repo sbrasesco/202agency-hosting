@@ -1,0 +1,4 @@
+RewriteEngine On
+
+# El formulario del sitio Airo llama a POST /api/contact
+RewriteRule ^api/contact$ /api/contact.php [L]

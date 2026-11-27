@@ -1,0 +1,131 @@
+{
+  "logo/horizontal": {
+    "mediaType": "logo",
+    "currentUrl": "/airo-assets/uploads/d4e8218c417a1b73820370c64f20c3b7.png"
+  },
+  "pages/home/hero": {
+    "mediaType": "image",
+    "currentUrl": "/airo-assets/uploads/pages-home-hero-4273c365.webp",
+    "requestedSize": {
+      "width": 800,
+      "height": 1000,
+      "fit": "cover"
+    },
+    "resizedUrl": "/airo-assets/uploads/variants/6bd5a0cc6d130790cb23699c89efc421.webp",
+    "resizedFrom": {
+      "currentUrl": "/airo-assets/uploads/pages-home-hero-4273c365.webp",
+      "sourceBytes": 339660,
+      "requestedSize": {
+        "width": 800,
+        "height": 1000,
+        "fit": "cover"
+      }
+    }
+  },
+  "pages/home/brands-panel": {
+    "mediaType": "image",
+    "currentUrl": "/airo-assets/uploads/pages-home-brands-panel-db380d0f.jpg",
+    "requestedSize": {
+      "width": 700,
+      "height": 400,
+      "fit": "cover"
+    },
+    "resizedUrl": "/airo-assets/uploads/variants/3994473be26db8028445a5c5e44289bf.jpg",
+    "resizedFrom": {
+      "currentUrl": "/airo-assets/uploads/pages-home-brands-panel-db380d0f.jpg",
+      "sourceBytes": 188180,
+      "requestedSize": {
+        "width": 700,
+        "height": 400,
+        "fit": "cover"
+      }
+    }
+  },
+  "pages/home/professionals-panel": {
+    "mediaType": "image",
+    "currentUrl": "/airo-assets/uploads/pages-home-professionals-panel-baa5a9f9.jpg",
+    "requestedSize": {
+      "width": 600,
+      "height": 400,
+      "fit": "cover"
+    },
+    "resizedUrl": "/airo-assets/uploads/variants/9e2b2531eae9279c6b075daf05c2aa89.jpg",
+    "resizedFrom": {
+      "currentUrl": "/airo-assets/uploads/pages-home-professionals-panel-baa5a9f9.jpg",
+      "sourceBytes": 181832,
+      "requestedSize": {
+        "width": 600,
+        "height": 400,
+        "fit": "cover"
+      }
+    }
+  },
+  "brand/logo-202a": {
+    "mediaType": "image",
+    "currentUrl": "/airo-assets/uploads/brand-logo-202a-bada85d5.png"
+  },
+  "pages/about/hero": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2093684615",
+    "requestedSize": {
+      "width": 1400,
+      "height": 700,
+      "fit": "cover"
+    }
+  },
+  "pages/partner/hero": {
+    "mediaType": "image",
+    "currentUrl": "https://img1.wsimg.com/isteam/getty/2243887744",
+    "requestedSize": {
+      "width": 1400,
+      "height": 700,
+      "fit": "cover"
+    }
+  },
+  "pages/brands/hero": {
+    "mediaType": "image",
+    "currentUrl": "/airo-assets/uploads/pages-brands-hero-c3dfb64f.jpg",
+    "requestedSize": {
+      "width": 1400,
+      "height": 700,
+      "fit": "cover"
+    },
+    "resizedUrl": "/airo-assets/uploads/variants/a84d8e607197b7c16fc7d660e7f091ae.jpg",
+    "resizedFrom": {
+      "currentUrl": "/airo-assets/uploads/pages-brands-hero-c3dfb64f.jpg",
+      "sourceBytes": 914393,
+      "requestedSize": {
+        "width": 1400,
+        "height": 700,
+        "fit": "cover"
+      }
+    }
+  },
+  "pages/brands/vallone-feature": {
+    "mediaType": "image",
+    "currentUrl": "/airo-assets/uploads/pages-brands-vallone-feature-9c8475c2.jpg",
+    "requestedSize": {
+      "width": 1000,
+      "height": 700,
+      "fit": "cover"
+    },
+    "resizedUrl": "/airo-assets/uploads/variants/dd0966c6ed9ea6216b27f679bb530ce1.jpg",
+    "resizedFrom": {
+      "currentUrl": "/airo-assets/uploads/pages-brands-vallone-feature-9c8475c2.jpg",
+      "sourceBytes": 486108,
+      "requestedSize": {
+        "width": 1000,
+        "height": 700,
+        "fit": "cover"
+      }
+    }
+  },
+  "uploads/hero-391b62fc6cd35d6f09ad207e0c4e508e": {
+    "mediaType": "image",
+    "currentUrl": "/airo-assets/uploads/uploads-hero-391b62fc6cd35d6f09ad207e0c4e508e-c0a0b5ab.jpg"
+  },
+  "pages/about/lorenzo-lozano-len-founder-and-commercia": {
+    "mediaType": "image",
+    "currentUrl": "/airo-assets/uploads/pages-about-lorenzo-lozano-len-founder-and-commercia-6a4e3a86.png"
+  }
+}
