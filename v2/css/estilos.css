@@ -345,7 +345,7 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 @media(max-width:960px){.mgrid{grid-template-columns:1fr}.card{grid-template-columns:1fr}.card .big{border-right:0;border-bottom:1px solid var(--ink);min-height:220px}}
 
 /* GUÍA / CHECK */
-.guia{background:var(--night);color:var(--bg);padding:clamp(90px,11vw,150px) 0}
+.guia{background:var(--sand);color:var(--ink);padding:clamp(90px,11vw,150px) 0}
 .guia .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,96px);align-items:start}
 .guia h2{font-size:clamp(38px,4.6vw,60px);line-height:1.03;margin:0;max-width:13ch}
 .guia .intro p{color:#D9C7B5;max-width:42ch;margin:22px 0 0}
