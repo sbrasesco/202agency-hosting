@@ -220,7 +220,7 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .consult{padding:clamp(90px,11vw,150px) 0 clamp(70px,8vw,110px)}
 .consult .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
 .consult h2{font-size:clamp(38px,4.8vw,62px);line-height:1.02;margin:0;color:var(--wine)}
-.consult .top p{max-width:400px;margin:0;color:var(--soft)}
+.consult .top p{max-width:400px;margin:0;color:var(--wine)}
 .opt{border-top:1px solid var(--line)}
 .opt:first-of-type{border-top-color:var(--ink)}.opt:last-of-type{border-bottom:1px solid var(--ink)}
 .opt button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) auto 44px;gap:20px;align-items:center;padding:28px 0;transition:padding .4s var(--ease)}
