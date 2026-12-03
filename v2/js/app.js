@@ -138,7 +138,7 @@ fvid.addEventListener('pause',()=>{fico.setAttribute('d','M4 2l10 6-10 6z');fpp.
 fvid.addEventListener('timeupdate',()=>{const t=fvid.currentTime;let k=0;cuts.forEach((c,i)=>{if(t>=c)k=i});chap.forEach((li,i)=>li.classList.toggle('on',i===k))});
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!userPaused&&!reduce)fvid.play().catch(()=>{});else if(!e.isIntersecting)fvid.pause()}),{threshold:.25}).observe(fbox);
 const vbg=$('#vbg');
-if(vbg&&!reduce){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)vbg.play().catch(()=>{});else vbg.pause()}),{rootMargin:'300px 0px'}).observe(vsec)}
+if(vbg&&!reduce){vbg.defaultPlaybackRate=.6;vbg.playbackRate=.6;vbg.addEventListener('loadedmetadata',()=>{vbg.playbackRate=.6});new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){vbg.playbackRate=.6;vbg.play().catch(()=>{})}else vbg.pause()}),{rootMargin:'300px 0px'}).observe(vsec)}
 const filmScene=()=>{if(innerWidth<=760||reduce)return;const r=film.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight)/.75);fbox.style.transform=`scale(${.62+.38*p})`;fbox.style.borderRadius=`${28*(1-p)}px`};
 addEventListener('scroll',()=>requestAnimationFrame(filmScene),{passive:true});filmScene();
 
