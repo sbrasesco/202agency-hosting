@@ -424,11 +424,11 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 @media(max-width:960px){.vgrid{grid-template-columns:1fr}}
 
 /* FOOTER */
-footer{background:var(--wine);color:#D9C7B5;border-top:1px solid rgba(245,241,234,.15)}
+footer{background:var(--wine);color:#D9C7B5;border-top:1px solid rgba(245,241,234,.15);padding:clamp(48px,8vw,72px) 0}
 footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;padding-block:56px 30px;font-size:14px}
 footer h3{font-size:13px;font-weight:600;color:var(--bg);margin:0 0 12px}
 footer a{text-decoration:none;display:block;padding:3px 0}footer a:hover{color:var(--bg)}
-.footer .logo-footer{display:flex;align-items:center;justify-content:center;width:32px;height:32px}
+.footer .logo-footer{display:flex;align-items:center;justify-content:center;width:48px;height:48px}
 .footer .logo-footer img{width:100%;height:100%;-webkit-filter:invert(1) brightness(1.2);filter:invert(1) brightness(1.2);transition:filter .4s}
 .footer.solid .logo-footer img{-webkit-filter:invert(0);filter:invert(0)}
 footer .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;padding-bottom:26px;border-top:1px solid rgba(245,241,234,.15);padding-top:18px}
