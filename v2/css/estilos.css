@@ -75,7 +75,7 @@ img{display:block;max-width:100%}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
 .spot{background-image:url(../img/hero_sketch.jpg);background-image:image-set(url(../img/hero_sketch.avif) type("image/avif"),url(../img/hero_sketch.webp) type("image/webp"),url(../img/hero_sketch.jpg) type("image/jpeg"));opacity:0;transition:opacity .4s;-webkit-mask-image:radial-gradient(circle 170px at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%);mask-image:radial-gradient(circle 170px at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%)}
 .hero.lens .spot{opacity:1}
-.shade{position:absolute;inset:0;opacity:0;animation:fade 1.6s 1.6s forwards;background:linear-gradient(180deg,rgba(26,8,10,.55) 0,rgba(26,8,10,0) 22%,rgba(26,8,10,0) 68%,rgba(26,8,10,.8) 100%),linear-gradient(90deg,rgba(26,8,10,.88) 0,rgba(26,8,10,.58) 48%,rgba(26,8,10,.25) 100%)}
+.shade{position:absolute;inset:0;opacity:0;animation:fade 1.6s 1.6s forwards;background:linear-gradient(180deg,rgba(72,15,21,.55) 0,rgba(72,15,21,0) 22%,rgba(72,15,21,0) 68%,rgba(72,15,21,.8) 100%),linear-gradient(90deg,rgba(72,15,21,.88) 0,rgba(72,15,21,.58) 48%,rgba(72,15,21,.25) 100%)}
 @keyframes fade{to{opacity:1}}
 .hero .wrap{position:relative;width:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-top:120px;padding-bottom:40px}
 .hero .label{color:var(--sand)}
