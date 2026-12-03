@@ -418,6 +418,11 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .tech .t{font-family:Inter,sans-serif;font-size:10px;fill:#EAD8C2;stroke:none}
 .tech .tl{font-family:Inter,sans-serif;font-size:11px;font-weight:600;fill:var(--sand);stroke:none;letter-spacing:.06em}
 .tech .hatch{stroke-width:.6;opacity:.7}
+.vtag{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin:0 0 12px}
+.vlogo{display:inline-flex;align-items:center;gap:12px;margin:0;color:var(--bg);line-height:1}
+.vlogo .vmark{height:clamp(28px,3.2vw,38px);width:auto;flex-shrink:0;fill:currentColor}
+.vlogo .vword{height:clamp(24px,2.7vw,32px);width:auto;display:block;fill:currentColor}
+.vbtns{display:flex;flex-wrap:wrap;gap:12px}
 .vtext h2{font-size:clamp(28px,3vw,40px);line-height:1.08;margin:0}
 .vtext h2 em{color:var(--sand)}
 .vtext p{color:#EFE3D6;margin:12px 0 18px;max-width:44ch}
