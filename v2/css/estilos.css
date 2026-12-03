@@ -92,7 +92,7 @@ h1 em{color:var(--sand)}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
 .ticker{margin-top:56px;border-top:1px solid rgba(245,241,234,.25);padding-top:18px;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#D9C7B5;flex-wrap:wrap}
 .ticker b{color:var(--bg);font-weight:500}
-.hint{display:flex;gap:8px;align-items:center}@media(hover:none),(max-width:760px){.hint{display:none!important}}
+.hint{display:flex;gap:8px;align-items:center;margin-left:auto}@media(hover:none),(max-width:760px){.ticker,.hint{display:none!important}}
 .hint i{width:18px;height:18px;border:1px solid currentColor;border-radius:50%;display:inline-block;position:relative}
 .hint i::after{content:"";position:absolute;inset:5px;border-radius:50%;background:currentColor}
 
