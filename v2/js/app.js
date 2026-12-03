@@ -33,6 +33,34 @@ const burger=$('#burger'), links=$('#links');
 burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o);nav.classList.add('solid')});
 links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
 
+// ---------- selector de idioma (mismo comportamiento que la web actual) ----------
+const flags={
+  en:`<svg viewBox='0 0 60 40' width='100%' height='100%'><rect width='60' height='40' fill='#012169'/><path d='M0 0l60 40M60 0L0 40' stroke='#fff' stroke-width='8'/><path d='M0 0l60 40M60 0L0 40' stroke='#c8102e' stroke-width='4'/><path d='M30 0v40M0 20h60' stroke='#fff' stroke-width='13'/><path d='M30 0v40M0 20h60' stroke='#c8102e' stroke-width='8'/></svg>`,
+  es:`<svg viewBox='0 0 3 2' width='100%' height='100%'><rect width='3' height='2' fill='#c60b1e'/><rect y='0.5' width='3' height='1' fill='#ffc400'/></svg>`,
+  pt:`<svg viewBox='0 0 3 2' width='100%' height='100%'><rect width='3' height='2' fill='#da291c'/><rect width='1.2' height='2' fill='#046a38'/><circle cx='1.2' cy='1' r='0.42' fill='#ffe900' stroke='#046a38' stroke-width='0.08'/></svg>`
+};
+const base=location.pathname.startsWith('/v2/')?'/v2/':'/';
+const langs=[
+  {code:'es',name:'Español',href:base},
+  {code:'en',name:'English',href:'/en/'},
+  {code:'pt',name:'Português',href:'/pt/'}
+];
+const current=location.pathname.startsWith('/en/')?'en':location.pathname.startsWith('/pt/')?'pt':'es';
+const closeLangs=()=>$$('[data-lang] .lang-menu').forEach(m=>{m.hidden=true;m.previousElementSibling.setAttribute('aria-expanded','false')});
+$$('[data-lang]').forEach(slot=>{
+  const cur=langs.find(l=>l.code===current);
+  slot.innerHTML=`<button class="lang-btn" type="button" aria-label="Seleccionar idioma: ${cur.name}" aria-haspopup="menu" aria-expanded="false" title="${cur.name}"><span class="flag" aria-hidden="true">${flags[cur.code]}</span></button><div class="lang-menu" role="menu" hidden>${langs.map(l=>`<a role="menuitem" href="${l.href}"${l.code===current?' aria-current="true"':''}><span class="flag" aria-hidden="true">${flags[l.code]}</span><span>${l.name}</span></a>`).join('')}</div>`;
+  const btn=slot.querySelector('.lang-btn'), menu=slot.querySelector('.lang-menu');
+  btn.addEventListener('click',()=>{
+    const open=menu.hidden;
+    closeLangs();
+    if(open){menu.hidden=false;btn.setAttribute('aria-expanded','true')}
+  });
+  slot.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLangs()});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-lang]'))closeLangs()});
+
 // ---------- scroll scenes ----------
 const travel=$('#travel'), beats=$$('#beats li'), pics=$$('.frame .pic'), closing=$('#closing'), tbn=$('#tbn'), tbt=$('#tbt');
 const phases=['Boceto','Plano','Showroom','Obra'];
