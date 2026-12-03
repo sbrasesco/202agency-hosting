@@ -3,6 +3,9 @@ DirectorySlash Off
 
 RewriteEngine On
 
+# Los documentos de contexto del agente (CLAUDE.md / AGENTS.md) nunca se sirven por la web
+RewriteRule \.md$ - [F,L,NC]
+
 # Forzar HTTPS como el sitio original
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
