@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Prototipo en /v2: quitar este noindex cuando la V2 pase a la raíz -->
+<meta name="robots" content="noindex,nofollow">
+<title>202 Agency · Propuesta</title>
+<meta name="description" content="202 Agency es una agencia de representación comercial de marcas internacionales de interiorismo en España y Portugal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lujo silencioso, la voz de un estudio de interiorismo europeo.
+   IDEA: un juego de láminas de arquitecto; cada sección es una lámina que pasa del boceto a la obra.
+   PICTURE: su interior a lápiz que se vuelve real; dibujos a línea que se trazan solos.
+   COLOUR and TYPE: crema 202A, burdeos de marca, arena y noche; Lora para titulares, Inter para texto.
+   LAYOUT: portada, recorrido fijado plano-showroom-obra, mitades que se expanden, láminas horizontales, ficha, VALLONE, consultoría, cajetín de contacto. */
+:root{color-scheme:light;--bg:#F5F1EA;--ink:#241B18;--wine:#480F15;--night:#1A080A;--sand:#E3C9A8;--soft:#4A3C35;--line:#CDBFAE;--paper:#FBF8F3;--clay:#8A5A3E;
+--ease:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--wine);color:var(--bg)}
+a{color:inherit;text-underline-offset:5px}
+img{display:block;max-width:100%}
+.serif{font-family:Lora,Georgia,serif;font-weight:400}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(5vw,20px)}
+.label{font-size:13px;font-weight:600;color:var(--clay);margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;transition:transform .16s var(--ease),background .3s,color .3s;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px)}}
+.btn.light{background:var(--bg);color:var(--night)}
+.btn.ghost{border-color:rgba(245,241,234,.55);color:var(--bg)}
+.btn.ghost:hover{background:rgba(245,241,234,.12)}
+.btn.wine{background:var(--wine);color:var(--bg)}
+:focus-visible{outline:2px solid #C08A55;outline-offset:3px}
+.tbd{color:var(--clay);border-bottom:1px dashed currentColor}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s,color .4s;color:var(--bg)}
+.nav.solid{background:rgba(245,241,234,.94);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.logo{font-family:Lora,serif;font-size:32px;text-decoration:none;letter-spacing:-.5px}
+.links{display:flex;gap:28px;align-items:center;font-size:14px}
+.links a{text-decoration:none;opacity:.9}.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.lang{font-size:13px;opacity:.75}
+.nav .btn{min-height:44px;padding:0 20px}
+.nav.solid .btn.light{background:var(--wine);color:var(--bg)}
+.burger{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
+@media(max-width:900px){.links{display:none}.burger{display:block}
+.links.open{display:flex;position:fixed;inset:76px 0 auto;flex-direction:column;align-items:flex-start;background:var(--bg);color:var(--ink);padding:24px max(5vw,20px) 32px;gap:18px;font-size:18px;box-shadow:0 20px 40px rgba(0,0,0,.12)}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;color:var(--bg);overflow:hidden;background:var(--bg)}
+.layer{position:absolute;inset:-4%;background-size:cover;background-position:center 35%}
+.sketch{background-image:url(hero_sketch.jpg)}
+.built{background-image:url(hero.jpg);-webkit-mask-image:linear-gradient(100deg,#000 40%,transparent 60%);mask-image:linear-gradient(100deg,#000 40%,transparent 60%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;animation:build 2.6s .5s cubic-bezier(.65,0,.35,1) forwards,kb 22s ease-out forwards}
+@keyframes build{to{-webkit-mask-position:0 0;mask-position:0 0}}
+.kb{animation:kb 22s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.spot{background-image:url(hero_sketch.jpg);opacity:0;transition:opacity .4s;-webkit-mask-image:radial-gradient(circle 170px at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%);mask-image:radial-gradient(circle 170px at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%)}
+.hero.lens .spot{opacity:1}
+.shade{position:absolute;inset:0;opacity:0;animation:fade 1.6s 1.6s forwards;background:linear-gradient(180deg,rgba(26,8,10,.55) 0,rgba(26,8,10,0) 22%,rgba(26,8,10,0) 68%,rgba(26,8,10,.8) 100%),linear-gradient(90deg,rgba(26,8,10,.88) 0,rgba(26,8,10,.58) 48%,rgba(26,8,10,.25) 100%)}
+@keyframes fade{to{opacity:1}}
+.hero .wrap{position:relative;width:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-top:120px;padding-bottom:40px}
+.hero .label{color:var(--sand)}
+h1{font-size:clamp(56px,8.6vw,124px);line-height:.95;letter-spacing:-.02em;margin:0;font-family:Lora,serif;font-weight:400}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+h1 .ln span{display:block;transform:translateY(105%);animation:rise 1.1s cubic-bezier(.2,.7,.1,1) forwards}
+h1 .ln:nth-child(1) span{animation-delay:1.9s}h1 .ln:nth-child(2) span{animation-delay:2.05s}
+h1 em{color:var(--sand)}
+@keyframes rise{to{transform:none}}
+.in{opacity:0;transform:translateY(16px);animation:up .9s 2.4s forwards}
+.in.d2{animation-delay:2.6s}.in.d3{animation-delay:2.8s}
+@keyframes up{to{opacity:1;transform:none}}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:560px;color:#EFE3D6;margin:26px 0 0}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.ticker{margin-top:56px;border-top:1px solid rgba(245,241,234,.25);padding-top:18px;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:#D9C7B5;flex-wrap:wrap}
+.ticker b{color:var(--bg);font-weight:500}
+.hint{display:flex;gap:8px;align-items:center}@media(hover:none),(max-width:760px){.hint{display:none!important}}
+.hint i{width:18px;height:18px;border:1px solid currentColor;border-radius:50%;display:inline-block;position:relative}
+.hint i::after{content:"";position:absolute;inset:5px;border-radius:50%;background:currentColor}
+
+
+
+/* PROGRESS line under nav */
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--wine);transform:scaleX(0);transform-origin:left;z-index:60;opacity:0;transition:opacity .3s}
+.nav.solid~.prog{opacity:1}
+
+/* 1 · TRAVELLING: plano → showroom → obra */
+.travel{height:190vh;position:relative;background:var(--bg)}
+.travel .stick{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,80px);align-items:center;padding:96px max(5vw,20px) 40px;max-width:1440px;margin:0 auto}
+.lead-in{font-size:clamp(20px,1.8vw,24px);color:var(--soft);margin:0 0 28px;max-width:30ch;font-family:Lora,serif}
+.beats{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1.2vh,14px)}
+.beats li{font-family:Lora,serif;font-size:clamp(34px,4.3vw,64px);line-height:1.04;letter-spacing:-.015em;color:#CDBCA8;transition:color .5s var(--ease),transform .6s var(--ease);transform:translateX(0)}
+.beats li em{font-style:italic}
+.beats li.on{color:var(--wine);transform:translateX(10px)}
+.beats li.done{color:#2B1A16}
+.closing{margin:32px 0 0;font-size:clamp(17px,1.5vw,20px);color:var(--soft);opacity:.35;transition:opacity .6s}
+.closing.on{opacity:1}
+.closing b{color:var(--ink);font-weight:600}
+.frame{position:relative;aspect-ratio:4/4.4;max-height:74svh;width:100%;justify-self:end;background:var(--paper);box-shadow:0 30px 60px -30px rgba(26,8,10,.35)}
+.frame .pic{position:absolute;inset:0;background-size:cover;background-position:center;clip-path:inset(100% 0 0 0);will-change:clip-path}
+.frame .pic:first-child{clip-path:none}
+.tb{position:absolute;right:0;bottom:0;background:var(--bg);border-left:1px solid var(--ink);border-top:1px solid var(--ink);display:grid;grid-template-columns:auto auto;font-size:11px;line-height:1.3;min-width:230px}
+.tb span{padding:7px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tb span:nth-child(2n){border-right:0}
+.tb b{display:block;font-size:13px;font-weight:600;color:var(--wine)}
+.ticks{position:absolute;inset:-14px;pointer-events:none}
+.ticks i{position:absolute;width:14px;height:14px;border-color:var(--ink);border-style:solid}
+.ticks i:nth-child(1){left:0;top:0;border-width:1px 0 0 1px}.ticks i:nth-child(2){right:0;top:0;border-width:1px 1px 0 0}
+.ticks i:nth-child(3){left:0;bottom:0;border-width:0 0 1px 1px}.ticks i:nth-child(4){right:0;bottom:0;border-width:0 1px 1px 0}
+@media(max-width:860px){.travel .stick{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding-top:88px;align-items:start;gap:20px}
+.frame{order:-1;aspect-ratio:auto;height:42svh;justify-self:stretch}.beats li{font-size:clamp(28px,8vw,40px)}.lead-in{margin-bottom:14px;font-size:17px}.closing{margin-top:16px}.tb{min-width:0}}
+
+/* 2 · SPLIT that expands */
+.split{display:flex;height:min(88vh,780px);background:var(--night)}
+.half{position:relative;flex:1;overflow:hidden;color:var(--bg);text-decoration:none;transition:flex-grow .8s var(--ease);display:flex;align-items:flex-end;outline-offset:-4px}
+.half img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s var(--ease),filter .8s;clip-path:inset(0 0 100% 0)}
+.split.vis .half img{clip-path:inset(0 0 0 0);transform:scale(1.02);transition:clip-path 1.4s var(--ease-io),transform 1.8s var(--ease),filter .8s}
+.split.vis .half:nth-child(2) img{transition-delay:.15s}
+.half::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,8,10,.05) 20%,rgba(26,8,10,.92) 100%);transition:background .6s}
+.half .txt{position:relative;z-index:1;padding:clamp(26px,4vw,56px);width:100%;max-width:640px}
+.half h2{font-size:clamp(34px,3.6vw,52px);line-height:1.04;margin:0}
+.half h2 small{display:block;font-family:Inter,sans-serif;font-size:14px;font-weight:500;color:var(--sand);margin-bottom:12px;letter-spacing:0}
+.half ul{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
+.half ul>div{overflow:hidden}
+.half li{display:flex;gap:16px;padding:14px 0;border-top:1px solid rgba(245,241,234,.22);color:#EFE3D6;font-size:15px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--ease)}
+.half li b{color:var(--bg);font-weight:500;min-width:9.5em}
+.half .go{display:inline-flex;gap:10px;margin-top:22px;font-weight:500;border-bottom:1px solid var(--sand);padding-bottom:4px}
+.half .go span{transition:transform .3s var(--ease)}
+.half.act{flex-grow:1.7}
+.half.act ul{grid-template-rows:1fr;margin-top:20px}
+.half.act li{opacity:1;transform:none}
+.half.act li:nth-child(2){transition-delay:.06s}.half.act li:nth-child(3){transition-delay:.12s}
+.half.act .go span{transform:translateX(6px)}
+.half:not(.act) img{filter:saturate(.6) brightness(.8)}
+@media(max-width:860px){.half::after{background:linear-gradient(180deg,rgba(26,8,10,.45) 0%,rgba(26,8,10,.92) 55%)}.split{flex-direction:column;height:auto}.half{min-height:540px}.half.act,.half{flex-grow:1}.half ul{grid-template-rows:1fr;margin-top:18px}.half li{opacity:1;transform:none}.half:not(.act) img{filter:none}}
+
+/* 3 · SHEETS: horizontal process */
+.sheets{position:relative;background:var(--paper)}
+.sheets .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;
+background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(72,15,21,.06) 1px,transparent 1px);background-size:32px 32px}
+.sheets .top{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(20px,4vh,44px)}
+.sheets h2{font-size:clamp(38px,4.8vw,62px);line-height:1.02;margin:0;color:var(--wine);text-wrap:balance}
+.sheets .top p{max-width:380px;margin:0;color:var(--soft)}
+.count{font-family:Lora,serif;font-size:20px;color:var(--wine)}
+.track{display:flex;gap:28px;padding-inline:max(max(5vw,20px),calc((100vw - 1320px)/2 + max(5vw,20px)));will-change:transform}
+.sheet{flex:0 0 min(74vw,760px);background:var(--bg);border:1px solid var(--ink);display:grid;grid-template-rows:minmax(0,1fr) auto;height:min(66svh,600px);position:relative}
+.sheet .ph{position:relative;overflow:hidden}
+.sheet .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sheet .ph .ok{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s .25s var(--ease-io)}
+.sheet.vis .ph .ok{clip-path:inset(0 0 0 0)}
+.sheet .ph .tag{position:absolute;left:14px;top:14px;z-index:2;background:var(--bg);font-size:11px;padding:5px 9px;border:1px solid var(--ink)}
+.sheet svg{width:100%;height:100%;padding:28px 28px 8px;color:var(--wine)}
+.sheet svg *{vector-effect:non-scaling-stroke}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease-io)}
+.sheet.vis .draw{stroke-dashoffset:0}
+.sheet.vis .draw.d2{transition-delay:.35s}.sheet.vis .draw.d3{transition-delay:.7s}
+.fillin{opacity:0;transition:opacity .8s 1.6s}.sheet.vis .fillin{opacity:1}
+.cart{display:grid;grid-template-columns:minmax(0,1fr) 150px;border-top:1px solid var(--ink)}
+.cart>div{padding:16px 20px}
+.cart h3{margin:0 0 4px;font-size:20px;font-family:Lora,serif;font-weight:400;color:var(--wine)}
+.cart p{margin:0;font-size:14.5px;color:var(--soft)}
+.cart .no{border-left:1px solid var(--ink);display:grid;place-content:center;text-align:center;font-size:11px;color:var(--soft);line-height:1.2}
+.cart .no b{font-family:Lora,serif;font-weight:400;font-size:44px;line-height:1;color:var(--ink)}
+@media(max-width:760px){.sheets{height:auto!important}.sheets .stick{position:relative;height:auto;padding-block:80px}.track{flex-direction:column;transform:none!important}.sheet{flex:none;height:auto}.sheet .ph{height:260px}}
+
+/* 4 · DATA SHEET (ficha) */
+.ficha{padding:clamp(90px,11vw,150px) 0}
+.ficha .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.ficha h2{font-size:clamp(38px,4.6vw,58px);line-height:1.04;margin:0;color:var(--wine);text-wrap:balance}
+.ficha .intro p{color:var(--soft);max-width:44ch;margin:22px 0 0}
+.spec{border:1px solid var(--ink);background:var(--paper)}
+.spec .hd{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--ink);font-size:12px;color:var(--soft)}
+.spec dl{margin:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.spec dt,.spec dd{margin:0;padding:16px 18px;border-bottom:1px solid var(--line);font-size:15px}
+.spec dt{color:var(--soft);border-right:1px solid var(--line)}
+.spec dd{color:var(--ink);font-weight:500}
+.spec dl>*:nth-last-child(-n+2){border-bottom:0}
+.spec .row-in{opacity:0;transform:translateY(6px);transition:opacity .5s,transform .6s var(--ease)}
+.spec.vis .row-in{opacity:1;transform:none}
+@media(max-width:860px){.ficha .wrap{grid-template-columns:1fr}}
+
+/* 5 · VALLONE spread */
+.vall{background:var(--wine);color:var(--bg);overflow:hidden}
+.vall .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);padding-block:clamp(90px,10vw,140px);align-items:center}
+.vname{font-family:Lora,serif;font-size:clamp(56px,7.4vw,108px);line-height:.9;letter-spacing:.04em;margin:0}
+.vall .desc{font-size:clamp(17px,1.5vw,19px);color:#EFE3D6;max-width:46ch;margin:26px 0 30px}
+.vall dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0 0 34px;border-top:1px solid rgba(245,241,234,.25)}
+.vall dt,.vall dd{margin:0;padding:12px 0;border-bottom:1px solid rgba(245,241,234,.25);font-size:14.5px}
+.vall dt{color:var(--sand);padding-right:28px}
+.vfig{position:relative;aspect-ratio:1;background:rgba(245,241,234,.04);border:1px solid rgba(245,241,234,.28)}
+.vfig svg{position:absolute;inset:0;width:100%;height:100%;color:var(--sand)}
+.vfig svg *{vector-effect:non-scaling-stroke}
+.vfig.vis .draw{stroke-dashoffset:0}
+.vfig figcaption{position:absolute;left:16px;bottom:14px;font-size:12px;color:#D9C7B5}
+.next{border-top:1px solid rgba(245,241,234,.25)}
+.next .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:44px}
+.next p{margin:0;font-family:Lora,serif;font-size:clamp(24px,2.6vw,34px)}
+.next p em{color:var(--sand)}
+@media(max-width:860px){.vall .wrap{grid-template-columns:1fr}}
+
+/* 6 · CONSULTING accordion */
+.consult{padding:clamp(90px,11vw,150px) 0 clamp(70px,8vw,110px)}
+.consult .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.consult h2{font-size:clamp(38px,4.8vw,62px);line-height:1.02;margin:0;color:var(--wine)}
+.consult .top p{max-width:400px;margin:0;color:var(--soft)}
+.opt{border-top:1px solid var(--line)}
+.opt:first-of-type{border-top-color:var(--ink)}.opt:last-of-type{border-bottom:1px solid var(--ink)}
+.opt button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) auto 44px;gap:20px;align-items:center;padding:28px 0;transition:padding .4s var(--ease)}
+.opt button:focus-visible{outline:2px solid #C08A55;outline-offset:4px}
+.opt .k{font-family:Lora,serif;font-size:36px;color:var(--clay)}
+.opt h3{margin:0;font-family:Lora,serif;font-weight:400;font-size:clamp(24px,2.6vw,34px);color:var(--wine)}
+.opt .tag{font-size:13px;color:var(--soft);white-space:nowrap}
+.opt .pm{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s,border-color .3s}
+.opt .pm svg{width:14px;height:14px}
+.opt.open .pm{transform:rotate(45deg);background:var(--wine);border-color:var(--wine);color:var(--bg)}
+@media(hover:hover) and (pointer:fine){.opt button:hover{padding-inline:14px}}
+.opt .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.opt.open .body{grid-template-rows:1fr}
+.opt .body>div{overflow:hidden}
+.opt .inner{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:20px;padding:0 0 32px}
+.opt .inner h4{margin:0 0 8px;font-size:13px;color:var(--clay);font-weight:600}
+.opt .inner p,.opt .inner li{margin:0;font-size:15px;color:var(--soft)}
+.opt .inner ul{margin:0;padding-left:18px}
+.opt .inner .cta{align-self:end}
+@media(max-width:760px){.opt button{grid-template-columns:40px minmax(0,1fr) 44px}.opt .tag{display:none}.opt .inner{grid-template-columns:1fr;padding-left:60px}}
+
+/* 7 · FOUNDER + FAQ */
+.voices{background:#EDE6DC}
+.voices .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,7vw,110px);padding-block:clamp(90px,10vw,140px)}
+.quote{position:relative}
+.quote .mark{font-family:Lora,serif;font-size:160px;line-height:.6;color:var(--wine);opacity:.18;display:block;height:60px}
+.quote p{font-family:Lora,serif;font-size:clamp(26px,2.8vw,38px);line-height:1.28;margin:0;color:#2B1A16;text-wrap:balance}
+.who{display:flex;gap:16px;align-items:center;margin-top:30px}
+.who .ph{width:64px;height:64px;border-radius:50%;background:#D9CFC3;display:grid;place-items:center;font-size:10px;color:var(--soft);text-align:center;line-height:1.1}
+.who b{display:block;font-weight:600}
+.who span{font-size:14px;color:var(--soft)}
+.qs h2{font-size:clamp(30px,3vw,40px);margin:0 0 18px;color:var(--wine)}
+.qa{border-top:1px solid var(--ink)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:17px;font-weight:500;align-items:center}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"";flex:none;width:12px;height:12px;border-right:1.5px solid var(--wine);border-bottom:1.5px solid var(--wine);transform:rotate(45deg) translate(-2px,-2px);transition:transform .35s var(--ease)}
+.qa details[open] summary::after{transform:rotate(-135deg)}
+.qa details p{margin:0 0 22px;color:var(--soft);max-width:60ch}
+@media(max-width:860px){.voices .wrap{grid-template-columns:1fr}}
+
+/* 8 · CONTACT: cajetín */
+.contact{background:var(--night);color:var(--bg);position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:url(hero_sketch.jpg) center/cover;opacity:.07;mix-blend-mode:screen}
+.contact .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);padding-block:clamp(90px,10vw,140px);align-items:center}
+.contact h2{font-size:clamp(46px,6.4vw,92px);line-height:.98;margin:0;letter-spacing:-.02em}
+.contact h2 em{color:var(--sand)}
+.contact .meta{color:#D9C7B5;margin:28px 0 0;font-size:15px;line-height:1.9}
+.contact .meta b{color:var(--bg);font-weight:500}
+.sheetform{background:var(--bg);color:var(--ink);border:1px solid var(--bg);position:relative;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.sheetform .hd{display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--ink);font-size:12px;color:var(--soft)}
+.sheetform .hd b{font-family:Lora,serif;font-weight:400;font-size:18px;color:var(--wine)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ink)}
+.seg button{all:unset;box-sizing:border-box;text-align:center;padding:16px;cursor:pointer;font-weight:500;font-size:15px;min-height:52px;transition:background .25s,color .25s}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--wine);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid #C08A55;outline-offset:-4px}
+.fld{display:grid;grid-template-columns:120px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.fld label{padding:16px 20px;font-size:13px;color:var(--soft);border-right:1px solid var(--line)}
+.fld input,.fld textarea{all:unset;box-sizing:border-box;width:100%;padding:16px 20px;font-size:16px;color:var(--ink);caret-color:var(--wine)}
+.fld textarea{min-height:96px;white-space:pre-wrap}
+.fld:focus-within{background:#FFFDF9}
+.fld:focus-within label{color:var(--wine)}
+.send{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;flex-wrap:wrap}
+.send .note{font-size:13px;color:var(--soft);margin:0;max-width:34ch}
+.send .note.err{color:#A3271F}
+.stamp{position:absolute;right:28px;bottom:84px;width:150px;height:150px;border-radius:50%;border:2px solid var(--wine);color:var(--wine);display:grid;place-content:center;text-align:center;font-size:11px;font-weight:600;line-height:1.3;transform:rotate(-14deg) scale(1.25);opacity:0;pointer-events:none;transition:transform .45s var(--ease),opacity .2s}
+.stamp b{font-family:Lora,serif;font-size:30px;font-weight:400;display:block}
+.stamp.on{opacity:.9;transform:rotate(-14deg) scale(1)}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}.fld{grid-template-columns:1fr}.fld label{border-right:0;padding-bottom:0}}
+
+
+/* CURSOR */
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--wine);pointer-events:none;z-index:80;transform:translate3d(-100px,-100px,0);transition:width .35s var(--ease),height .35s var(--ease),background .3s,margin .35s var(--ease);margin:-6px 0 0 -6px;display:grid;place-items:center;color:var(--bg);font-size:12px;font-weight:600;mix-blend-mode:normal}
+.cur span{opacity:0;transition:opacity .2s}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:rgba(245,241,234,.92);color:var(--night)}
+.cur.big span{opacity:1}
+.cur.dark{background:var(--sand)}
+@media(hover:none),(pointer:coarse){.cur{display:none}}
+
+/* FILM: expands on scroll */
+.film{height:140vh;position:relative;background:var(--bg)}
+.film .stick{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.film .box{position:relative;width:100vw;height:100svh;transform:scale(.62);border-radius:28px;overflow:hidden;will-change:transform;background:var(--night)}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,8,10,.35),rgba(26,8,10,0) 30%,rgba(26,8,10,0) 60%,rgba(26,8,10,.75))}
+.film .cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(20px,4vw,48px) max(5vw,20px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;color:var(--bg);flex-wrap:wrap}
+.film h2{margin:0;font-size:clamp(34px,4.4vw,64px);line-height:1;max-width:14ch}
+.chap{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.chap li{font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid rgba(245,241,234,.35);color:#D9C7B5;transition:background .3s,color .3s,border-color .3s}
+.chap li.on{background:var(--bg);color:var(--night);border-color:var(--bg)}
+.film .pp{position:absolute;right:max(5vw,20px);top:clamp(20px,3vw,36px);width:48px;height:48px;border-radius:50%;border:1px solid rgba(245,241,234,.55);background:rgba(26,8,10,.3);color:var(--bg);display:grid;place-items:center;cursor:pointer}
+.film .pp:active{transform:scale(.95)}
+.film .src{position:absolute;left:max(5vw,20px);top:clamp(24px,3vw,40px);font-size:12px;color:#D9C7B5}
+@media(max-width:760px){.film{height:auto}.film .stick{position:relative;height:auto;padding:60px 0}.film .box{transform:none!important;width:calc(100vw - 40px);height:70svh;border-radius:16px}}
+
+/* MUESTRARIO */
+.mues{padding:clamp(90px,11vw,150px) 0;background:var(--paper)}
+.mues .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.mues h2{font-size:clamp(38px,4.8vw,62px);line-height:1.02;margin:0;color:var(--wine);max-width:14ch}
+.mues .top p{max-width:420px;margin:0;color:var(--soft)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:8px;font-size:13px;color:var(--soft)}
+.chip i{display:block;aspect-ratio:1;background-size:cover;background-position:center;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+@media(hover:hover) and (pointer:fine){.chip:hover i{transform:translateY(-4px);box-shadow:0 14px 24px -14px rgba(26,8,10,.45)}}
+.chip[aria-pressed=true] i{outline:2px solid var(--wine);outline-offset:3px}
+.chip[aria-pressed=true]{color:var(--wine);font-weight:600}
+.chip:focus-visible i{outline:2px solid #C08A55;outline-offset:3px}
+.card{border:1px solid var(--ink);background:var(--bg);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.card .big{background-size:cover;background-position:center;min-height:320px;border-right:1px solid var(--ink);position:relative}
+.card .big::after{content:attr(data-n);position:absolute;left:12px;bottom:10px;font-size:11px;background:var(--bg);padding:4px 8px}
+.card .info{padding:26px 26px 22px;display:grid;gap:14px;align-content:start}
+.card h3{margin:0;font-family:Lora,serif;font-weight:400;font-size:32px;color:var(--wine)}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0;border-top:1px solid var(--line)}
+.card dt,.card dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.card dt{color:var(--clay);padding-right:18px;font-weight:600}
+.swap{animation:swap .45s var(--ease)}
+@keyframes swap{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mnote{font-size:12px;color:var(--soft);margin:14px 0 0}
+@media(max-width:960px){.mgrid{grid-template-columns:1fr}.card{grid-template-columns:1fr}.card .big{border-right:0;border-bottom:1px solid var(--ink);min-height:220px}}
+
+/* GUÍA / CHECK */
+.guia{background:var(--night);color:var(--bg);padding:clamp(90px,11vw,150px) 0}
+.guia .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,96px);align-items:start}
+.guia h2{font-size:clamp(38px,4.6vw,60px);line-height:1.03;margin:0;max-width:13ch}
+.guia .intro p{color:#D9C7B5;max-width:42ch;margin:22px 0 0}
+.meter{margin-top:36px;border-top:1px solid rgba(245,241,234,.2);padding-top:24px}
+.meter .n{font-family:Lora,serif;font-size:clamp(64px,8vw,104px);line-height:1;color:var(--sand)}
+.meter .n small{font-size:.4em;color:#D9C7B5}
+.bar{height:4px;background:rgba(245,241,234,.15);margin:18px 0 14px;overflow:hidden;border-radius:4px}
+.bar i{display:block;height:100%;width:0;background:var(--sand);transition:width .6s var(--ease)}
+.meter p{margin:0 0 22px;color:#EFE3D6;min-height:3.2em}
+.checks{list-style:none;margin:0;padding:0;border-top:1px solid rgba(245,241,234,.25)}
+.checks li{border-bottom:1px solid rgba(245,241,234,.18)}
+.checks label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;padding:20px 0;cursor:pointer;align-items:start}
+.checks input{appearance:none;width:24px;height:24px;border:1px solid rgba(245,241,234,.6);border-radius:6px;margin:2px 0 0;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.checks input::after{content:"";width:6px;height:11px;border-right:2px solid var(--night);border-bottom:2px solid var(--night);transform:rotate(45deg) scale(.6);opacity:0;margin-top:-3px;transition:transform .25s var(--ease),opacity .2s}
+.checks input:checked{background:var(--sand);border-color:var(--sand)}
+.checks input:checked::after{opacity:1;transform:rotate(45deg) scale(1)}
+.checks input:focus-visible{outline:2px solid var(--sand);outline-offset:3px}
+.checks b{display:block;font-weight:500;font-size:16.5px;color:var(--bg)}
+.checks span{display:block;font-size:14px;color:#BFAFA3;margin-top:4px}
+@media(max-width:900px){.guia .wrap{grid-template-columns:1fr}}
+
+
+/* PLANTA */
+.planta{padding:clamp(80px,9vw,130px) 0;background:var(--bg)}
+.planta .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:start}
+.planta h2{font-size:clamp(38px,4.6vw,60px);line-height:1.02;margin:0 0 14px;color:var(--wine)}
+.planta .lead{color:var(--soft);margin:0 0 26px;max-width:46ch}
+.plan{position:relative;background:var(--paper);border:1px solid var(--ink);padding:14px;background-image:linear-gradient(rgba(72,15,21,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(72,15,21,.05) 1px,transparent 1px);background-size:20px 20px}
+.plan svg{width:100%;height:auto;display:block;color:var(--ink)}
+.plan svg *{vector-effect:non-scaling-stroke}
+.plan .wall{stroke-width:7}.plan .iw{stroke-width:4}.plan .fur{stroke-width:1.1;color:#7A6458}.plan .door{stroke-width:1}
+.plan .rm{fill:transparent;cursor:pointer;transition:fill .25s}
+.plan .rm:hover{fill:rgba(72,15,21,.06)}.plan .rm.on{fill:rgba(72,15,21,.12)}
+.plan .rl{font-family:Lora,serif;font-size:17px;fill:var(--wine);pointer-events:none}
+.plan .rn{font-family:Inter,sans-serif;font-size:10px;fill:var(--clay);letter-spacing:.04em;pointer-events:none}
+.plan .an{font-family:Inter,sans-serif;font-size:10px;fill:var(--soft)}
+.plan.vis .draw{stroke-dashoffset:0}
+.plan .draw{transition:stroke-dashoffset 1.4s var(--ease-io)}
+.rooms{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.rooms button{all:unset;cursor:pointer;font-size:13px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;transition:background .2s,color .2s,border-color .2s;min-height:20px}
+.rooms button[aria-pressed=true]{background:var(--wine);color:var(--bg);border-color:var(--wine)}
+.rooms button:focus-visible{outline:2px solid #C08A55;outline-offset:2px}
+.rcard{border:1px solid var(--ink);background:var(--paper);position:sticky;top:96px}
+.rcard .hd{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--ink);font-size:12px;color:var(--soft)}
+.rcard .bd{padding:24px 22px 8px}
+.rcard .num{font-family:Lora,serif;font-size:64px;line-height:1;color:#C9B49E}
+.rcard h3{font-family:Lora,serif;font-weight:400;font-size:30px;margin:8px 0 10px;color:var(--wine)}
+.rcard p{margin:0 0 18px;color:var(--soft)}
+.rcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--line)}
+.rcard dt,.rcard dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.rcard dt{color:var(--soft);padding-right:18px}.rcard dd{font-weight:500}
+.rcard .ft{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);font-size:11px;color:var(--soft)}
+.rcard .ft span{padding:10px 12px;border-right:1px solid var(--line)}.rcard .ft span:last-child{border-right:0}
+.rcard .ft b{display:block;color:var(--ink);font-size:13px}
+@media(max-width:960px){.planta .wrap{grid-template-columns:1fr}.rcard{position:relative;top:0}}
+
+/* VALLONE v3 */
+.vall3{background:var(--wine);color:var(--bg);overflow:hidden;padding-bottom:0}
+.vmarq{white-space:nowrap;font-family:Lora,serif;font-size:clamp(110px,17vw,270px);line-height:1;padding:90px 0 20px;letter-spacing:.02em}
+.vmarq .tr{display:inline-block;will-change:transform}
+.vmarq span{padding-right:.4em}
+.vmarq .o{color:transparent;-webkit-text-stroke:1.2px rgba(227,201,168,.7)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:10px clamp(80px,9vw,120px)}
+.tech{margin:0;position:relative;border:1px solid rgba(245,241,234,.35);background-color:#3D0C12;background-image:linear-gradient(rgba(227,201,168,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(227,201,168,.07) 1px,transparent 1px);background-size:24px 24px}
+.tech svg{width:100%;height:auto;display:block;color:var(--sand)}
+.tech svg *{vector-effect:non-scaling-stroke}
+.tech .t{font-family:Inter,sans-serif;font-size:10px;fill:#EAD8C2;stroke:none}
+.tech .tl{font-family:Inter,sans-serif;font-size:11px;font-weight:600;fill:var(--sand);stroke:none;letter-spacing:.06em}
+.tech .hatch{stroke-width:.6;opacity:.7}
+.vtext h2{font-size:clamp(32px,3.4vw,46px);line-height:1.08;margin:0}
+.vtext h2 em{color:var(--sand)}
+.vtext p{color:#EFE3D6;margin:18px 0 26px;max-width:44ch}
+.vtext dl{display:grid;grid-template-columns:auto 1fr;margin:0 0 30px;border-top:1px solid rgba(245,241,234,.25)}
+.vtext dt,.vtext dd{margin:0;padding:12px 0;border-bottom:1px solid rgba(245,241,234,.25);font-size:14.5px}
+.vtext dt{color:var(--sand);padding-right:24px}
+@media(max-width:960px){.vgrid{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--night);color:#D9C7B5;border-top:1px solid rgba(245,241,234,.15)}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;padding-block:56px 30px;font-size:14px}
+footer h3{font-size:13px;font-weight:600;color:var(--bg);margin:0 0 12px}
+footer a{text-decoration:none;display:block;padding:3px 0}footer a:hover{color:var(--bg)}
+footer .big{font-family:Lora,serif;font-size:clamp(90px,21vw,300px);line-height:.8;color:var(--bg);opacity:.95;letter-spacing:-.03em;margin:0;padding:10px 0 0;overflow:hidden;transform:translateY(8%)}
+footer .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;padding-bottom:26px;border-top:1px solid rgba(245,241,234,.15);padding-top:18px}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr 1fr}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s var(--ease),transform .6s var(--ease)}
+.rv.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+.rv,.spec .row-in{opacity:1;transform:none}.built{-webkit-mask:none;mask:none}.spot{display:none}.draw{stroke-dashoffset:0}
+.travel{height:auto}.travel .stick{position:relative;height:auto}.frame .pic{clip-path:none}.frame .pic:not(:last-child){display:none}.beats li{color:var(--ink)}.closing{opacity:1}
+.sheets{height:auto!important}.sheets .stick{position:relative;height:auto;padding-block:80px}.track{flex-wrap:wrap;transform:none!important}.half img{clip-path:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+<div class="wrap">
+<a class="logo" href="#top">202A</a>
+<nav class="links" id="links" aria-label="Principal">
+<a href="#marcas">Marcas</a>
+<a href="#lados">Profesionales</a>
+<a href="#proceso">Cómo trabajamos</a>
+<a href="#consultoria">Consultoría</a>
+<span class="lang">ES · EN · PT</span>
+<a class="btn light" href="#contacto">Hablemos</a>
+</nav>
+<button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+</div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+<div class="layer sketch kb" aria-hidden="true"></div>
+<div class="layer built" aria-hidden="true"></div>
+<div class="layer spot" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
+<div class="wrap">
+<p class="label in">Representación comercial en España y Portugal</p>
+<h1><span class="ln"><span>Del boceto</span></span><span class="ln"><span><em>a la obra.</em></span></span></h1>
+<p class="lead in d2">Representamos marcas internacionales de interiorismo y las llevamos hasta los proyectos de arquitectos, interioristas y promotores en España y Portugal.</p>
+<div class="ctas in d3">
+<a class="btn light" href="#contacto" data-perfil="marca">Soy una marca</a>
+<a class="btn ghost" href="#marcas">Soy profesional</a>
+</div>
+<div class="ticker in d3">
+<span><b>VALLONE</b> · Baño · Alemania</span>
+<span class="hint"><i></i>Pasa el cursor por la imagen para ver el boceto</span>
+</div>
+</div>
+</section>
+
+
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><span id="curt">Ver</span></div>
+
+<!-- 1 · plano → showroom → obra -->
+<section class="travel" id="travel" aria-label="Lo que hacemos">
+<div class="stick">
+<div>
+<p class="lead-in">Una marca europea no entra en Iberia con un catálogo. Entra cuando alguien la pone</p>
+<ol class="beats" id="beats">
+<li>en el <em>plano</em> de un arquitecto,</li>
+<li>en el <em>showroom</em> adecuado</li>
+<li>y en la <em>obra</em>, a tiempo.</li>
+</ol>
+<p class="closing" id="closing"><b>Ese alguien somos nosotros.</b> Representación comercial completa para España y Portugal.</p>
+</div>
+<figure class="frame" style="margin:0" aria-hidden="true">
+<div class="ticks"><i></i><i></i><i></i><i></i></div>
+<div class="pic" style="background-image:url(hero_sketch.jpg);background-position:40% 70%"></div>
+<div class="pic" style="background-image:url(plano.jpg)"></div>
+<div class="pic" style="background-image:url(materiales.jpg)"></div>
+<div class="pic" style="background-image:url(hero.jpg)"></div>
+<div class="tb"><span>Lámina<b id="tbn">1 / 4</b></span><span>Fase<b id="tbt">Boceto</b></span><span>Proyecto<b>202A</b></span><span>Escala<b>1 : 1</b></span></div>
+</figure>
+</div>
+</section>
+
+<!-- 2 · two sides -->
+<section class="split" id="lados" aria-label="Para marcas y para profesionales">
+<a class="half act" href="#contacto" data-perfil="marca" data-cur="Marcas">
+<img src="materiales.jpg" alt="Muestras de materiales y acabados de marcas internacionales" loading="lazy">
+<div class="txt">
+<h2 class="serif"><small>Para marcas internacionales</small>Iberia, sin abrir filial.</h2>
+<ul><div>
+<li><b>Representación</b>Exclusiva por categoría en España y Portugal.</li>
+<li><b>Red comercial</b>Agentes regionales, showrooms y distribuidores.</li>
+<li><b>Prescripción</b>Visitas a estudios y especificación en proyecto.</li>
+</div></ul>
+<span class="go">Solicitar representación <span>→</span></span>
+</div>
+</a>
+<a class="half" href="#contacto" data-perfil="profesional" data-cur="Estudios">
+<img src="plano.jpg" alt="Plano de interiorismo con muestras de pavimento y madera" loading="lazy">
+<div class="txt">
+<h2 class="serif"><small>Para arquitectos e interioristas</small>Marcas europeas, interlocutor local.</h2>
+<ul><div>
+<li><b>Documentación</b>Catálogos, fichas técnicas y archivos BIM y CAD.</li>
+<li><b>Muestras</b>Muestras físicas y visita a showroom.</li>
+<li><b>Soporte en obra</b>Respuesta técnica en los plazos de una obra.</li>
+</div></ul>
+<span class="go">Pedir muestras <span>→</span></span>
+</div>
+</a>
+</section>
+
+
+<!-- FILM -->
+<section class="film" id="film" aria-label="Película">
+<div class="stick">
+<div class="box" id="fbox" data-cur="Película">
+<video id="fvid" muted loop playsinline preload="metadata" poster="final_poster.jpg">
+<source src="final.webm" type="video/webm"><source src="final.mp4" type="video/mp4">
+</video>
+<div class="veil" aria-hidden="true"></div>
+<span class="src">202A · 17 s</span>
+<button class="pp" id="fpp" type="button" aria-label="Pausar vídeo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="fico" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button>
+<div class="cap">
+<h2 class="serif">El oficio, en movimiento.</h2>
+<ol class="chap" id="chap"><li data-t="0">Boceto</li><li data-t="4.6">Plano</li><li data-t="8.8">Materia</li><li data-t="12.2">Obra</li></ol>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3 · process sheets -->
+<section class="sheets" id="proceso">
+<div class="stick">
+<div class="wrap top">
+<h2 class="serif">Cuatro láminas,<br>un interlocutor.</h2>
+<p>Así acompañamos a una marca desde el primer análisis hasta la entrega en obra. <span class="count" id="count">1 / 4</span></p>
+</div>
+<div class="track" id="track"></div>
+</div>
+</section>
+
+<!-- 4 · planta -->
+<section class="planta" id="ficha">
+<div class="wrap">
+<div>
+<div class="rv"><h2 class="serif">La agencia, en planta.</h2><p class="lead">Seis estancias, seis maneras de trabajar para una marca. Entra en cada una para ver qué pasa dentro.</p></div>
+<div class="plan" id="plan">
+<svg viewBox="0 0 820 590" fill="none" stroke="currentColor" role="img" aria-label="Plano de la agencia con seis estancias: recepción, showroom, estudio, archivo, despacho y taller">
+<g class="fur">
+<path class="draw" pathLength="1" d="M80 205 Q170 168 260 205"/><rect class="draw" pathLength="1" x="72" y="64" width="128" height="34"/><circle class="draw" pathLength="1" cx="236" cy="82" r="16"/>
+<rect class="draw" pathLength="1" x="330" y="72" width="64" height="64"/><ellipse class="draw" pathLength="1" cx="362" cy="104" rx="22" ry="15"/>
+<rect class="draw" pathLength="1" x="466" y="72" width="64" height="64"/><ellipse class="draw" pathLength="1" cx="498" cy="104" rx="22" ry="15"/>
+<rect class="draw" pathLength="1" x="330" y="196" width="64" height="64"/><ellipse class="draw" pathLength="1" cx="362" cy="228" rx="22" ry="15"/>
+<rect class="draw" pathLength="1" x="466" y="196" width="64" height="64"/><ellipse class="draw" pathLength="1" cx="498" cy="228" rx="22" ry="15"/>
+<rect class="draw" pathLength="1" x="592" y="70" width="160" height="56"/><rect class="draw" pathLength="1" x="592" y="176" width="160" height="56"/>
+<circle class="draw" pathLength="1" cx="636" cy="148" r="10"/><circle class="draw" pathLength="1" cx="708" cy="148" r="10"/><circle class="draw" pathLength="1" cx="636" cy="254" r="10"/><circle class="draw" pathLength="1" cx="708" cy="254" r="10"/>
+<path class="draw" pathLength="1" d="M70 300H270M70 336H270M70 372H270M70 408H270M70 444H270"/><path class="draw" pathLength="1" d="M70 296V448M270 296V448"/>
+<rect class="draw" pathLength="1" x="342" y="362" width="116" height="66" rx="6"/>
+<circle class="draw" pathLength="1" cx="370" cy="346" r="9"/><circle class="draw" pathLength="1" cx="430" cy="346" r="9"/><circle class="draw" pathLength="1" cx="370" cy="444" r="9"/><circle class="draw" pathLength="1" cx="430" cy="444" r="9"/>
+<rect class="draw" pathLength="1" x="532" y="330" width="216" height="40"/><rect class="draw" pathLength="1" x="540" y="420" width="44" height="44"/><rect class="draw" pathLength="1" x="594" y="426" width="38" height="38"/><path class="draw" pathLength="1" d="M540 420L584 464M584 420L540 464"/>
+</g>
+<g class="door">
+<path class="draw" pathLength="1" d="M36 110H106A70 70 0 0 1 36 180"/>
+<path class="draw" pathLength="1" d="M300 140H350A50 50 0 0 1 300 190"/>
+<path class="draw" pathLength="1" d="M560 120H610A50 50 0 0 1 560 170"/>
+<path class="draw" pathLength="1" d="M150 260V310A50 50 0 0 0 200 260"/>
+<path class="draw" pathLength="1" d="M380 300V350A50 50 0 0 0 430 300"/>
+<path class="draw" pathLength="1" d="M640 300V350A50 50 0 0 0 690 300"/>
+<path class="draw" pathLength="1" d="M300 360H250A50 50 0 0 0 300 410"/>
+<path class="draw" pathLength="1" d="M500 380H550A50 50 0 0 1 500 430"/>
+</g>
+<path class="wall draw" pathLength="1" d="M36 180V504H784V36H36V110"/>
+<g class="iw">
+<path class="draw" pathLength="1" d="M300 40V140M300 190V360M300 410V500"/>
+<path class="draw" pathLength="1" d="M560 40V120M560 170V300"/>
+<path class="draw" pathLength="1" d="M40 260H150M200 260H300"/>
+<path class="draw" pathLength="1" d="M300 300H380M430 300H640M690 300H780"/>
+<path class="draw" pathLength="1" d="M500 300V380M500 430V500"/>
+</g>
+<g>
+<rect class="rm" data-r="0" x="40" y="40" width="260" height="220"/><rect class="rm" data-r="1" x="300" y="40" width="260" height="260"/><rect class="rm" data-r="2" x="560" y="40" width="220" height="260"/>
+<rect class="rm" data-r="3" x="40" y="260" width="260" height="240"/><rect class="rm" data-r="4" x="300" y="300" width="200" height="200"/><rect class="rm" data-r="5" x="500" y="300" width="280" height="200"/>
+</g>
+<text class="rn" x="124" y="140">01 · ENTRADA</text><text class="rl" x="124" y="160">Recepción</text>
+<text class="rn" x="430" y="160" text-anchor="middle">02</text><text class="rl" x="430" y="180" text-anchor="middle">Showroom</text>
+<text class="rn" x="770" y="150" text-anchor="end">03</text><text class="rl" x="770" y="170" text-anchor="end">Estudio</text>
+<text class="rn" x="70" y="476">04</text><text class="rl" x="70" y="494" dy="-2">Archivo</text>
+<text class="rn" x="316" y="482">05</text><text class="rl" x="350" y="482">Despacho</text>
+<text class="rn" x="660" y="410">06</text><text class="rl" x="660" y="430">Taller</text>
+<path d="M8 145H26M20 139L26 145L20 151" stroke-width="1.2"/>
+<g stroke-width="1"><path d="M36 540H236M36 534V546M86 536V544M136 534V546M186 536V544M236 534V546"/></g>
+<text class="an" x="36" y="562">0</text><text class="an" x="128" y="562">5 m</text><text class="an" x="226" y="562">10 m</text>
+<g transform="translate(756 548)" stroke-width="1"><circle r="18"/><path d="M0 -14L6 8L0 3L-6 8Z" fill="currentColor"/></g><text class="an" x="752" y="586">N</text>
+<text class="an" x="300" y="562">202A · Planta general · dibujo conceptual</text>
+</svg>
+</div>
+<div class="rooms" id="rooms" role="group" aria-label="Estancias"></div>
+</div>
+<article class="rcard rv" id="rcard" aria-live="polite"></article>
+</div>
+</section>
+
+<!-- 5 · VALLONE -->
+<section class="vall vall3" id="marcas">
+<div class="vmarq" aria-hidden="true"><div class="tr" id="vtr"><span>VALLONE</span><span class="o">VALLONE</span><span>VALLONE</span><span class="o">VALLONE</span><span>VALLONE</span></div></div>
+<div class="wrap vgrid">
+<figure class="tech" id="tech" data-cur="VAL-01">
+<svg viewBox="0 0 640 520" fill="none" stroke="currentColor" stroke-width="1.2" role="img" aria-label="Lámina técnica ilustrativa de un lavabo de sobre encimera: planta, alzado y sección">
+<text class="tl" x="40" y="40">PLANTA</text>
+<rect class="td" pathLength="1" x="40" y="70" width="260" height="150" rx="2"/>
+<ellipse class="td" pathLength="1" cx="170" cy="150" rx="96" ry="56"/>
+<ellipse class="td" pathLength="1" cx="170" cy="150" rx="82" ry="45"/>
+<circle class="td" pathLength="1" cx="170" cy="158" r="6"/>
+<path class="td" pathLength="1" d="M170 88V106M164 88H176"/>
+<path class="td" pathLength="1" d="M60 150H280M170 80V212" stroke-dasharray="6 4" stroke-width=".7"/>
+<path class="td" pathLength="1" d="M74 236H266M74 230V242M266 230V242"/><text class="t" x="160" y="252">600</text>
+<path class="td" pathLength="1" d="M314 94V206M308 94H320M308 206H320"/><text class="t" x="320" y="154">360</text>
+
+<text class="tl" x="360" y="40">ALZADO</text>
+<rect class="td" pathLength="1" x="360" y="196" width="250" height="18"/>
+<path class="td" pathLength="1" d="M392 196L400 158Q485 146 570 158L578 196"/>
+<path class="td" pathLength="1" d="M485 150V104Q485 92 498 92H516V100"/>
+<path class="td" pathLength="1" d="M360 214V232M610 214V232"/>
+<path class="td" pathLength="1" d="M624 152V196M618 152H630M618 196H630"/><text class="t" x="596" y="178">140</text>
+
+<text class="tl" x="40" y="300">SECCIÓN A-A'</text>
+<rect class="td" pathLength="1" x="40" y="320" width="22" height="170"/>
+<path class="td hatch" pathLength="1" d="M40 336L62 320M40 356L62 340M40 376L62 360M40 396L62 380M40 416L62 400M40 436L62 420M40 456L62 440M40 476L62 460M44 490L62 480"/>
+<rect class="td" pathLength="1" x="62" y="410" width="300" height="18"/>
+<path class="td hatch" pathLength="1" d="M70 428L88 410M100 428L118 410M130 428L148 410M220 428L238 410M250 428L268 410M280 428L298 410M310 428L328 410M340 428L358 410"/>
+<path class="td" pathLength="1" d="M118 410L128 364Q212 352 296 364L306 410"/>
+<path class="td" pathLength="1" d="M136 406Q212 386 288 406"/>
+<path class="td" pathLength="1" d="M212 428V470H62"/>
+<path class="td" pathLength="1" d="M212 358V318Q212 306 224 306H244V314"/>
+
+<rect class="td" pathLength="1" x="400" y="320" width="210" height="170"/>
+<path class="td" pathLength="1" d="M400 362H610M400 404H610M400 446H610M505 404V490"/>
+<text class="tl" x="412" y="346">VALLONE</text><text class="t" x="412" y="386">Lavabo de sobre encimera</text>
+<text class="t" x="412" y="428">Lámina VAL-01</text><text class="t" x="517" y="428">Escala 1:10</text>
+<text class="t" x="412" y="470">Cotas en mm</text><text class="t" x="517" y="470">202A · ES / PT</text>
+</svg>
+</figure>
+<div class="vtext rv">
+<h2 class="serif">Diseño de baño alemán, <em>con interlocutor en Iberia.</em></h2>
+<p>Representamos VALLONE en España y Portugal. Cada estudio recibe catálogo, muestras, ficha técnica y archivos para proyecto, y una persona que responde en los plazos de una obra.</p>
+<dl>
+<dt>Origen</dt><dd>Alemania</dd>
+<dt>Categoría</dt><dd>Lavabos y bañeras de diseño</dd>
+<dt>Territorio</dt><dd>España y Portugal</dd>
+<dt>Para tu proyecto</dt><dd>Catálogo, ficha técnica, BIM/CAD y muestras</dd>
+</dl>
+<a class="btn light" href="#contacto" data-perfil="profesional">Pedir catálogo y muestras</a>
+<p style="font-size:12px;color:#D9C7B5;margin:18px 0 0">La lámina es un dibujo ilustrativo de 202A, no una ficha oficial de la marca.</p>
+</div>
+</div>
+<div class="next">
+<div class="wrap">
+<p class="serif">Esta lámina tiene sitio para <em>tu marca.</em></p>
+<a class="btn ghost" href="#contacto" data-perfil="marca">Proponer una marca</a>
+</div>
+</div>
+</section>
+
+<!-- MUESTRARIO -->
+<section class="mues" id="muestrario">
+<div class="wrap">
+<div class="top rv"><h2 class="serif">Muestrario: la materia de un proyecto.</h2><p>Lo que un estudio toca antes de especificar. Elige un material para ver dónde se usa y qué conviene pedir al fabricante.</p></div>
+<div class="mgrid">
+<div>
+<div class="chips" id="chips" role="group" aria-label="Materiales"></div>
+<p class="mnote">Muestras recortadas del moodboard de 202 Agency. Información orientativa de carácter general.</p>
+</div>
+<article class="card rv" id="mcard" aria-live="polite"></article>
+</div>
+</div>
+</section>
+
+<!-- GUÍA -->
+<section class="guia" id="guia">
+<div class="wrap">
+<div class="intro rv">
+<h2 class="serif">¿Está tu marca lista para España y Portugal?</h2>
+<p>Lo que un arquitecto o una constructora suele pedir antes de especificar un producto extranjero. Marca lo que ya tienes.</p>
+<div class="meter" aria-live="polite"><div class="n" id="score">0<small> / 7</small></div><div class="bar"><i id="sbar"></i></div><p id="smsg">Empieza a marcar y te decimos por dónde empezar.</p><a class="btn light" href="#contacto" data-perfil="marca">Revisarlo con 202 Agency</a></div>
+</div>
+<ul class="checks rv" id="checks"></ul>
+</div>
+</section>
+
+<!-- 6 · consultoría -->
+<section class="consult" id="consultoria">
+<div class="wrap">
+<div class="top rv"><h2 class="serif">202 Consulting</h2><p>Para marcas que quieren validar el mercado ibérico antes de firmar una representación.</p></div>
+<div id="opts"></div>
+</div>
+</section>
+
+<!-- 7 · fundador + FAQ -->
+<section class="voices">
+<div class="wrap">
+<div class="quote rv">
+<span class="mark serif" aria-hidden="true">“</span>
+<p>[Frase del fundador o fundadora: por qué existe 202 Agency y qué promete a las marcas, en primera persona y en una o dos líneas.]</p>
+<div class="who"><div class="ph">Retrato</div><div><b>[Nombre y apellidos]</b><span>Fundador/a · [años] en el sector · LinkedIn</span></div></div>
+</div>
+<div class="qs rv">
+<h2 class="serif">Preguntas frecuentes</h2>
+<div class="qa" id="qa"></div>
+</div>
+</div>
+</section>
+
+<!-- 8 · contacto -->
+<section class="contact" id="contacto">
+<div class="wrap">
+<div class="rv">
+<h2 class="serif">¿Tu marca, <em>en el próximo plano?</em></h2>
+<p class="meta"><b>contact@202agency.com</b><br>[Teléfono] · Respuesta en menos de [48 h]<br>España y Portugal</p>
+</div>
+<form class="sheetform rv" id="form" novalidate>
+<div class="hd"><b>Abrir un proyecto</b><span>Hoja 1 / 1</span></div>
+<div class="seg" role="group" aria-label="Perfil">
+<button type="button" data-p="marca" aria-pressed="true">Soy una marca</button>
+<button type="button" data-p="profesional" aria-pressed="false">Soy profesional</button>
+</div>
+<div class="fld"><label for="f-name">Nombre</label><input id="f-name" name="name" autocomplete="name" placeholder="Tu nombre"></div>
+<div class="fld"><label for="f-co" id="f-col">Marca</label><input id="f-co" name="company" autocomplete="organization" placeholder="Nombre de la marca"></div>
+<div class="fld"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="nombre@empresa.com"></div>
+<div class="fld"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="msg" rows="3" placeholder="Qué vendéis y qué buscáis en España y Portugal"></textarea></div>
+<div class="send"><p class="note" id="note" role="status">Prototipo: este formulario no envía datos.</p><button class="btn wine" type="submit">Enviar</button></div>
+<div class="stamp" id="stamp" aria-hidden="true"><span>202A</span><b>Borrador</b><span>prototipo · sin enviar</span></div>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="cols">
+<div><h3>202 Agency</h3><p style="margin:0;max-width:34ch">Agencia de representación comercial de marcas internacionales de interiorismo en España y Portugal.</p></div>
+<div><h3>Agencia</h3><a href="#lados">Para marcas</a><a href="#lados">Para profesionales</a><a href="#proceso">Cómo trabajamos</a>
+<a href="#muestrario">Muestrario</a><a href="#consultoria">Consultoría</a></div>
+<div><h3>Marcas</h3><a href="#marcas">VALLONE</a><a href="#contacto">Proponer una marca</a></div>
+<div><h3>Contacto</h3><a href="#contacto">contact@202agency.com</a><a href="#contacto">LinkedIn</a><span>ES · EN · PT</span></div>
+</div>
+<p class="big" aria-hidden="true">202A</p>
+<div class="legal"><span>© 2026 202 Agency · [Razón social · CIF]</span><span>Privacidad · Aviso legal · Cookies</span><span>Prototipo de propuesta · los datos entre corchetes los aporta 202 Agency</span></div>
+</div>
+</footer>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+
+// ---------- content ----------
+const sheets=[
+ ['Diagnóstico','Encaje de producto, precio y canal en España y Portugal. Sabemos si tu marca tiene sitio antes de invertir.',
+  `<rect class="draw" pathLength="1" x="40" y="40" width="320" height="200"/><path class="draw d2" pathLength="1" d="M40 90H360M40 140H360M40 190H360M120 40V240M200 40V240M280 40V240"/><path class="draw d3" pathLength="1" d="M70 210 L130 170 L190 182 L250 120 L320 96"/><circle class="draw d3" pathLength="1" cx="250" cy="120" r="34"/><path class="draw d3" pathLength="1" d="M274 144 L312 182"/>`,'Mesa de análisis con un mapa de España y Portugal, lupa y muestras de material'],
+ ['Red','Agentes regionales, showrooms y estudios clave en cada zona. Tu marca, presente donde se decide.',
+  `<circle class="draw" pathLength="1" cx="200" cy="140" r="16"/><path class="draw d2" pathLength="1" d="M200 140 L90 70 M200 140 L320 64 M200 140 L70 200 M200 140 L330 210 M200 140 L200 250"/><circle class="draw d3" pathLength="1" cx="90" cy="70" r="9"/><circle class="draw d3" pathLength="1" cx="320" cy="64" r="9"/><circle class="draw d3" pathLength="1" cx="70" cy="200" r="9"/><circle class="draw d3" pathLength="1" cx="330" cy="210" r="9"/><circle class="draw d3" pathLength="1" cx="200" cy="250" r="9"/><path class="draw d3" pathLength="1" d="M90 70 L70 200 M320 64 L330 210"/>`,'Showroom de interiorismo en un edificio histórico con dos arquitectos y una agente'],
+ ['Prescripción','Presentaciones, muestras y especificación en proyecto. Llevamos el producto a la mesa del arquitecto.',
+  `<rect class="draw" pathLength="1" x="40" y="60" width="200" height="170"/><path class="draw d2" pathLength="1" d="M40 120H160V230M160 160H240M100 60V120"/><path class="draw d2" pathLength="1" d="M40 250H240M40 244V256M240 244V256"/><rect class="draw d3" pathLength="1" x="270" y="70" width="90" height="56"/><rect class="draw d3" pathLength="1" x="282" y="136" width="90" height="56"/><rect class="draw d3" pathLength="1" x="264" y="202" width="90" height="40"/>`,'Manos de una arquitecta con una muestra de mármol junto a un alzado de baño'],
+ ['Obra','Ofertas, pedidos y soporte técnico hasta la entrega. La marca sabe en todo momento en qué obras está.',
+  `<path class="draw" pathLength="1" d="M60 250V110L200 40L340 110V250Z"/><path class="draw d2" pathLength="1" d="M60 250H340M170 250V180H230V250M100 130H150V170H100ZM250 130H300V170H250Z"/><path class="draw d3" pathLength="1" d="M30 270H370M30 264V276M370 264V276"/><path class="draw d3" pathLength="1" d="M200 40V20M190 20H210"/>`,'Baño de hotel recién terminado con lavabo de piedra y grifería de latón']
+];
+$('#track').innerHTML=sheets.map((s,i)=>`<article class="sheet"><div class="ph"><span class="tag">Boceto → obra</span><img class="sk" src="lam${i+1}_s.jpg" alt="" loading="lazy"><img class="ok" src="lam${i+1}.jpg" alt="${s[3]}" loading="lazy"></div><div class="cart"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="no">Lámina<b>${i+1}</b>de 4</div></div></article>`).join('');
+
+const rooms=[
+ ['Recepción','Marcas','Donde empieza todo: conocemos la marca, su producto y su ambición para Iberia.',[['Actividad','Representación comercial de marcas'],['Territorio','España y Portugal'],['Marcas','VALLONE (Alemania)']]],
+ ['Showroom','Red comercial','La marca, presente donde se decide: showrooms y agentes en cada zona.',[['Red','<span class="tbd">[N] agentes en [regiones]</span>'],['Showrooms','<span class="tbd">[showrooms asociados]</span>'],['Visitas','Estudios, promotores y hostelería']]],
+ ['Estudio','Prescripción','Presentaciones en estudios y acompañamiento hasta que el producto entra en el proyecto.',[['Sectores','Residencial, contract y hostelería'],['Formatos','Presentaciones, muestras, visitas'],['Objetivo','Especificación en proyecto']]],
+ ['Archivo','Documentación','Todo lo que un técnico necesita para especificar, en su idioma.',[['Material','Catálogos, fichas técnicas, BIM y CAD'],['Idiomas','<span class="tbd">[idiomas]</span>'],['Normativa','Marcado CE y ensayos exigidos']]],
+ ['Despacho','202 Consulting','Análisis, estrategia y dirección comercial para marcas que aún validan el mercado.',[['Opciones','A · Análisis, B · Estrategia, C · Dirección'],['Duración','De 2 semanas a 6 meses o más'],['Entregable','Informe, plan o cartera activa']]],
+ ['Taller','Obra y posventa','Ofertas, pedidos, incidencias y soporte técnico hasta la entrega.',[['Respuesta','<span class="tbd">[plazo]</span>'],['Pedidos','Seguimiento hasta la entrega'],['Posventa','Interlocutor local para la obra']]]];
+const roomsEl=$('#rooms'), rcard=$('#rcard'), rms=$$('.plan .rm');
+roomsEl.innerHTML=rooms.map((r,i)=>`<button type="button" data-r="${i}" aria-pressed="${!i}">${String(i+1).padStart(2,'0')} · ${r[0]}</button>`).join('');
+const showRoom=i=>{const r=rooms[i];rcard.innerHTML=`<div class="hd"><span>Estancia ${String(i+1).padStart(2,'0')} de 06</span><span>202A · Planta general</span></div><div class="bd swap"><div class="num">${String(i+1).padStart(2,'0')}</div><h3>${r[0]} · ${r[1]}</h3><p>${r[2]}</p><dl>${r[3].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div><div class="ft"><span>Fundación<b class="tbd">[año]</b></span><span>Sede<b class="tbd">[ciudad]</b></span><span>Ámbito<b>ES · PT</b></span></div>`;
+  rms.forEach(x=>x.classList.toggle('on',x.dataset.r==i));$$('#rooms button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==i))};
+roomsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showRoom(+b.dataset.r)});
+rms.forEach(x=>{x.addEventListener('click',()=>showRoom(+x.dataset.r));x.addEventListener('pointerenter',()=>showRoom(+x.dataset.r))});
+showRoom(0);
+
+const opts=[
+ ['A','Análisis de mercado','2–4 semanas',['Competencia y precios de referencia','Canales y perfiles de prescriptor','Potencial por región'],'Informe y recomendación: entrar, esperar o ajustar.'],
+ ['B','Estrategia de entrada','4–6 semanas',['Posicionamiento y argumentario','Perfil de socios y distribuidores','Prioridades y presupuesto por región'],'Plan comercial a 12 meses listo para ejecutar.'],
+ ['C','Dirección comercial','Desde 6 meses',['Agenda de visitas y presentaciones','Ferias y eventos con estudios','Seguimiento de oportunidades'],'Cartera de proyectos activa e informes mensuales.']];
+$('#opts').innerHTML=opts.map((o,i)=>`<div class="opt${i?'':' open'} rv"><button type="button" aria-expanded="${!i}" aria-controls="op${i}"><span class="k">${o[0]}</span><h3>${o[1]}</h3><span class="tag">${o[2]} · duración orientativa</span><span class="pm"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1V13M1 7H13"/></svg></span></button><div class="body" id="op${i}"><div><div class="inner"><span></span><div><h4>Incluye</h4><ul>${o[3].map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Entregable</h4><p>${o[4]}</p></div><a class="btn wine cta" href="#contacto" data-perfil="marca">Empezar por aquí</a></div></div></div></div>`).join('');
+
+const qs=[['¿Qué hace un agente de representación de marcas de interiorismo?','Vende y da soporte a una marca extranjera en un mercado local: busca prescriptores y distribuidores, presenta el producto y acompaña cada proyecto hasta la obra.'],['¿Cómo trabaja 202 Agency con las marcas?','<span class="tbd">[Modelo real: comisión sobre ventas, cuota mensual o mixto, y duración mínima del acuerdo.]</span>'],['Soy interiorista: ¿cómo pido muestras o un catálogo?','Escríbenos con la marca y el proyecto. Enviamos catálogo, ficha técnica y muestras en <span class="tbd">[plazo]</span>.'],['¿Qué zonas cubrís?','Toda España y Portugal, con agentes en <span class="tbd">[regiones]</span>.']];
+$('#qa').innerHTML=qs.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+// ---------- hero behaviours (unchanged) ----------
+const nav=$('#nav'), hero=$('#hero');
+if(!reduce&&matchMedia('(hover:hover)').matches){
+  setTimeout(()=>{
+    hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left+r.width*.04)+'px');hero.style.setProperty('--my',(e.clientY-r.top+r.height*.04)+'px');hero.classList.add('lens')});
+    hero.addEventListener('pointerleave',()=>hero.classList.remove('lens'));
+  },3200);
+} else $('.hint').style.display='none';
+const burger=$('#burger'), links=$('#links');
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o);nav.classList.add('solid')});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+
+// ---------- scroll scenes ----------
+const travel=$('#travel'), beats=$$('#beats li'), pics=$$('.frame .pic'), closing=$('#closing'), tbn=$('#tbn'), tbt=$('#tbt');
+const phases=['Boceto','Plano','Showroom','Obra'];
+const sheetsSec=$('#proceso'), track=$('#track'), count=$('#count'), prog=$('#prog');
+const wide=()=>innerWidth>760&&!reduce;
+const sizeSheets=()=>{sheetsSec.style.height=wide()?((track.scrollWidth-innerWidth)*.55+innerHeight)+'px':'auto'};
+const vsec=$('#marcas'), vtr=$('#vtr'), tech=$('#tech'), tds=$$('#tech .td');
+tds.forEach(p=>{p.style.strokeDasharray=p.getAttribute('stroke-dasharray')?'':'1';if(!p.getAttribute('stroke-dasharray'))p.style.strokeDashoffset='1'});
+const vScene=()=>{const vh=innerHeight,r=vsec.getBoundingClientRect();const p=clamp((vh-r.top)/(r.height+vh));vtr.style.transform=`translate3d(${-p*45}%,0,0)`;
+  const t=tech.getBoundingClientRect(), q=reduce?1:clamp((vh*.95-t.top)/(t.height*.85));tds.forEach((d,i)=>{if(!d.getAttribute('stroke-dasharray'))d.style.strokeDashoffset=String(1-clamp(q*1.6-i*.025))})};
+let ticking=false;
+const scene=()=>{
+  ticking=false;
+  const y=scrollY, vh=innerHeight;
+  nav.classList.toggle('solid',y>hero.offsetHeight-90);
+  prog.style.transform=`scaleX(${clamp(y/(document.documentElement.scrollHeight-vh))})`;
+  if(!reduce){
+    // travelling: 4 images, 3 beats
+    const r=travel.getBoundingClientRect(), p=clamp(-r.top/(r.height-vh));
+    pics.forEach((el,i)=>{if(!i)return;const k=clamp(p*3.4-(i-1)*1.05);el.style.clipPath=`inset(${(1-k)*100}% 0 0 0)`});
+    const phase=Math.min(3,Math.floor(clamp(p*3.4+.0001,0,3.99)));
+    tbn.textContent=`${phase+1} / 4`; tbt.textContent=phases[phase];
+    beats.forEach((b,i)=>{b.classList.toggle('on',phase===i+1||(phase===3&&i===2&&p<.97));b.classList.toggle('done',phase>i+1||p>=.97)});
+    closing.classList.toggle('on',p>.9);
+  }
+  if(wide()){
+    const r=sheetsSec.getBoundingClientRect(), p=clamp(-r.top/(r.height-vh));
+    const max=track.scrollWidth-innerWidth, q=clamp((p-.04)/.92);
+    track.style.transform=`translate3d(${-q*max}px,0,0)`;
+    count.textContent=`${Math.min(4,1+Math.floor(q*3.999))} / 4`;
+  }
+  vScene();
+};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(scene)}},{passive:true});
+addEventListener('resize',()=>{sizeSheets();scene()});
+sizeSheets();scene();
+
+// ---------- reveals ----------
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.25,rootMargin:'0px 0px -60px 0px'});
+$$('.rv,.sheet,.split,#plan').forEach(el=>io.observe(el));
+
+// ---------- split: expand on hover / focus ----------
+const halves=$$('.half');
+const act=h=>halves.forEach(x=>x.classList.toggle('act',x===h));
+halves.forEach(h=>{h.addEventListener('pointerenter',()=>act(h));h.addEventListener('focus',()=>act(h))});
+
+// ---------- consulting accordion ----------
+$('#opts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt button'); if(!b)return;
+  const o=b.parentElement, open=!o.classList.contains('open');
+  $$('.opt').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});
+  if(open){o.classList.add('open');b.setAttribute('aria-expanded','true')}
+});
+
+
+// ---------- muestrario ----------
+const mats=[
+ ['sw_marmol_gris','Mármol gris','Roca metamórfica de calcita con vetas. Aporta peso visual y luz a encimeras, lavabos y revestimientos.',[['Usos','Encimeras, lavabos, revestimientos'],['Cuidado','Poroso y sensible a ácidos: sellar y limpiar con pH neutro'],['Pide','Ficha de absorción, acabados y formatos disponibles']]],
+ ['sw_marmol_negro','Mármol negro','El negro veteado en blanco es un clásico; el Negro Marquina, por ejemplo, se extrae en Bizkaia.',[['Usos','Suelos, encimeras, piezas de baño'],['Cuidado','Muestra las marcas de cal: sellado y mantenimiento'],['Pide','Lote y tonalidad reservados para toda la obra']]],
+ ['sw_laton','Latón','Aleación de cobre y zinc. Cálido, se puede cepillar, pulir o proteger con acabados PVD.',[['Usos','Grifería, tiradores, perfiles, iluminación'],['Cuidado','Sin barniz desarrolla pátina natural'],['Pide','Tipo de acabado y garantía frente a la corrosión']]],
+ ['sw_cobre','Cobre','Metal rojizo que cambia con el tiempo y la mano. Muy usado en revestimientos y luminarias.',[['Usos','Revestimientos, lámparas, detalles'],['Cuidado','Oscurece y verdea si no se protege'],['Pide','Espesor, tratamiento superficial y muestras envejecidas']]],
+ ['sw_nogal','Nogal','Madera dura de veta marcada y tono cálido; uno de los grandes clásicos del mobiliario.',[['Usos','Mobiliario, frentes, revestimientos'],['Cuidado','Cambia de tono con la luz; aceite o barniz'],['Pide','Origen certificado (FSC o PEFC) y acabado']]],
+ ['sw_piedra','Piedra caliza','Roca sedimentaria de tonos suaves; da continuidad en suelos y paredes.',[['Usos','Pavimentos, revestimientos, baños'],['Cuidado','Sellar en zonas húmedas'],['Pide','Resbaladicidad del acabado si va en suelo']]],
+ ['sw_textil','Lino','Fibra natural de textura visible; aporta calidez a tapicerías y cortinas.',[['Usos','Tapicería, cortinas, paneles'],['Cuidado','Se arruga; mezclas para uso intensivo'],['Pide','Certificado de reacción al fuego para contract']]]];
+const chips=$('#chips'), card=$('#mcard');
+chips.innerHTML=mats.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}"><i style="background-image:url(${m[0]}.jpg)"></i>${m[1]}</button>`).join('');
+const showMat=i=>{const m=mats[i];card.innerHTML=`<div class="big swap" style="background-image:url(${m[0]}.jpg)" data-n="Muestra ${i+1} / ${mats.length}"></div><div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i))};
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
+showMat(0);
+
+// ---------- guía ----------
+const checks=[
+ ['Marcado CE y Declaración de Prestaciones','Obligatorio para productos de construcción en la UE (Reglamento UE 305/2011).'],
+ ['Reacción al fuego (Euroclases)','Clasificación según UNE-EN 13501-1; imprescindible en hoteles y contract.'],
+ ['Resbaladicidad para suelos','El Código Técnico (CTE DB-SUA) exige clase 1, 2 o 3 según la zona.'],
+ ['Fichas y catálogo en español y portugués','El estudio especifica en su idioma y lo traslada a la constructora.'],
+ ['Archivos BIM y CAD descargables','Para incluir el producto directamente en el proyecto.'],
+ ['Muestras en menos de una semana','Stock de muestras en la península para no frenar decisiones.'],
+ ['Garantía y servicio posventa local','Quién responde en obra si hay una incidencia.']];
+$('#checks').innerHTML=checks.map((c,i)=>`<li><label><input type="checkbox" data-i="${i}"><span style="margin:0"><b>${c[0]}</b><span>${c[1]}</span></span></label></li>`).join('');
+const msgs=['Empieza a marcar y te decimos por dónde empezar.','Hay base, pero falta casi todo lo que pide un prescriptor. Un análisis de mercado (opción A) es el primer paso.','Vas por buen camino. Con una estrategia de entrada (opción B) se cierran los huecos.','Tu marca está casi lista: es momento de hablar de representación.','Lista para especificarse en España y Portugal. Hablemos de representación.'];
+$('#checks').addEventListener('change',()=>{const n=$$('#checks input:checked').length;$('#score').innerHTML=`${n}<small> / 7</small>`;$('#sbar').style.width=(n/7*100)+'%';$('#smsg').textContent=msgs[n===0?0:n<3?1:n<5?2:n<7?3:4]});
+
+// ---------- film ----------
+const film=$('#film'), fbox=$('#fbox'), fvid=$('#fvid'), fpp=$('#fpp'), fico=$('#fico'), chap=$$('#chap li');
+const cuts=[...chap].map(li=>+li.dataset.t);
+let userPaused=false;
+fpp.addEventListener('click',()=>{if(fvid.paused){fvid.play();userPaused=false}else{fvid.pause();userPaused=true}});
+fvid.addEventListener('play',()=>{fico.setAttribute('d','M4 2h3v12H4zM9 2h3v12H9z');fpp.setAttribute('aria-label','Pausar vídeo')});
+fvid.addEventListener('pause',()=>{fico.setAttribute('d','M4 2l10 6-10 6z');fpp.setAttribute('aria-label','Reproducir vídeo')});
+fvid.addEventListener('timeupdate',()=>{const t=fvid.currentTime;let k=0;cuts.forEach((c,i)=>{if(t>=c)k=i});chap.forEach((li,i)=>li.classList.toggle('on',i===k))});
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!userPaused&&!reduce)fvid.play().catch(()=>{});else if(!e.isIntersecting)fvid.pause()}),{threshold:.25}).observe(fbox);
+const filmScene=()=>{if(innerWidth<=760||reduce)return;const r=film.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight)/.75);fbox.style.transform=`scale(${.62+.38*p})`;fbox.style.borderRadius=`${28*(1-p)}px`};
+addEventListener('scroll',()=>requestAnimationFrame(filmScene),{passive:true});filmScene();
+
+// ---------- cursor ----------
+const cur=$('#cur'), curt=$('#curt');
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+  let x=-100,y=-100,cx=-100,cy=-100;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const t=e.target.closest('[data-cur]');cur.classList.toggle('big',!!t);if(t)curt.textContent=t.dataset.cur;cur.classList.toggle('dark',!!e.target.closest('.hero,.contact,.guia,.vall,footer,.figs'))});
+  const loop=()=>{cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(loop)};loop();
+} else cur.remove();
+
+// ---------- smooth scroll ----------
+if(window.Lenis&&!reduce&&matchMedia('(pointer:fine)').matches){
+  const lenis=new Lenis({lerp:.09,smoothWheel:true});
+  const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&$(id)){e.preventDefault();lenis.scrollTo(id,{offset:-70})}}));
+}
+
+// ---------- form ----------
+const seg=$$('.seg button'), col=$('#f-col'), co=$('#f-co'), msg=$('#f-msg');
+const setP=p=>{seg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+  if(p==='marca'){col.textContent='Marca';co.placeholder='Nombre de la marca';msg.placeholder='Qué vendéis y qué buscáis en España y Portugal'}
+  else{col.textContent='Estudio';co.placeholder='Estudio o empresa';msg.placeholder='Qué marca te interesa y para qué proyecto'}};
+seg.forEach(b=>b.addEventListener('click',()=>setP(b.dataset.p)));
+$$('[data-perfil]').forEach(a=>a.addEventListener('click',()=>setP(a.dataset.perfil)));
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target, note=$('#note'), st=$('#stamp');
+  if(!f.name.value.trim()||!f.email.value.trim()||!f.email.checkValidity()){note.textContent='Falta tu nombre o el email no es válido. Revísalos y vuelve a enviar.';note.classList.add('err');st.classList.remove('on');return}
+  note.classList.remove('err');note.textContent='Prototipo: no se ha enviado nada. En la web real esta hoja llegará a contact@202agency.com.';
+  st.classList.remove('on');void st.offsetWidth;st.classList.add('on');
+});
+}
+</script>
+</body>
+</html>

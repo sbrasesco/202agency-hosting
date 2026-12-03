@@ -1,0 +1,6 @@
+# Paquete de entrega de la propuesta; la fuente vive en v2/
+web2/
+
+# Documentos de contexto del agente: se quedan locales porque el repo es público
+CLAUDE.md
+AGENTS.md
