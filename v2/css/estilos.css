@@ -428,7 +428,9 @@ footer{background:var(--wine);color:#D9C7B5;border-top:1px solid rgba(245,241,23
 footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px;padding-block:56px 30px;font-size:14px}
 footer h3{font-size:13px;font-weight:600;color:var(--bg);margin:0 0 12px}
 footer a{text-decoration:none;display:block;padding:3px 0}footer a:hover{color:var(--bg)}
-footer .big{font-family:Lora,serif;font-size:clamp(90px,21vw,300px);line-height:.8;color:var(--bg);opacity:.95;letter-spacing:-.03em;margin:0;padding:10px 0 0;overflow:hidden;transform:translateY(8%)}
+.footer .logo-footer{display:flex;align-items:center;justify-content:center;width:32px;height:32px}
+.footer .logo-footer img{width:100%;height:100%;-webkit-filter:invert(1) brightness(1.2);filter:invert(1) brightness(1.2);transition:filter .4s}
+.footer.solid .logo-footer img{-webkit-filter:invert(0);filter:invert(0)}
 footer .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;padding-bottom:26px;border-top:1px solid rgba(245,241,234,.15);padding-top:18px}
 @media(max-width:760px){footer .cols{grid-template-columns:1fr 1fr}}
 
