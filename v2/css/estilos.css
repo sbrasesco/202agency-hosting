@@ -414,28 +414,7 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .vmarq span svg{height:clamp(46px,6.8vw,96px);width:auto;display:block;fill:currentColor;stroke:none}
 .vmarq .o svg{fill:none;stroke:rgba(227,201,168,.75);stroke-width:1.25px}
 .vgrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:8px clamp(36px,4.5vw,52px)}
-.vmat{display:flex;flex-direction:column;gap:14px}
-.vmat .vmat-lbl{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin:0}
-.vchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.vchips .chip{color:#EFE3D6;font-size:12.5px}
-.vchips .chip i{border:1px solid rgba(245,241,234,.35);box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
-.vchips .chip.on i,.vchips .chip:hover i{outline:2px solid var(--sand);outline-offset:3px;transform:translateY(-3px)}
-.vchips .chip.on{color:var(--bg);font-weight:600}
-.vright{position:relative}
-.vtext{transition:opacity .25s var(--ease)}
-.vright.open .vtext{opacity:.06;pointer-events:none}
-.vcard{position:absolute;inset:0;z-index:2;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .28s var(--ease),transform .32s var(--ease);display:flex;align-items:center}
-.vright.open .vcard{opacity:1;pointer-events:auto;transform:none}
-.vcard .card{position:relative;width:100%;color:var(--ink);box-shadow:0 30px 60px -24px rgba(0,0,0,.65);border-color:rgba(245,241,234,.45)}
-.vcard .card .big{min-height:240px}
-.vcard .card .info{padding:20px 22px 18px;gap:10px}
-.vcard .card h3{font-size:26px}
-.vcard .card p{font-size:14px}
-.vcard .card dl{border-top:1px solid var(--line)}
-.vcard .card dt,.vcard .card dd{padding:7px 0;font-size:13px;border-bottom:1px solid var(--line)}
-.vcard .card dt{color:var(--clay);padding-right:16px}
-.vcard .vclose{display:none;position:absolute;top:10px;right:10px;z-index:3;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--wine);font-size:18px;line-height:1;cursor:pointer;align-items:center;justify-content:center}
-@media(hover:none),(pointer:coarse){.vcard .vclose{display:flex}}
+.vgrid .vtext{grid-column:2}
 .vtag{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--sand);margin:0 0 12px}
 .vlogo{display:inline-flex;align-items:center;gap:12px;margin:0;color:var(--bg);line-height:1}
 .vlogo .vmark{height:clamp(28px,3.2vw,38px);width:auto;flex-shrink:0;fill:currentColor}
@@ -448,7 +427,7 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .vtext dt,.vtext dd{margin:0;padding:8px 0;border-bottom:1px solid rgba(245,241,234,.25);font-size:14px}
 .vtext dt{color:var(--sand);padding-right:24px}
 .vall3 .next .wrap{padding-block:24px}
-@media(max-width:960px){.vgrid{grid-template-columns:1fr}.vchips{grid-template-columns:repeat(3,minmax(0,1fr))}.vright.open .vtext{opacity:1;pointer-events:auto}.vcard{position:static;display:none}.vright.open .vcard{display:block;opacity:1;transform:none;margin-top:18px}}
+@media(max-width:960px){.vgrid{grid-template-columns:1fr}.vgrid .vtext{grid-column:1}}
 
 /* FOOTER */
 footer{width:100%;background:var(--wine);color:#D9C7B5;border-top:1px solid rgba(245,241,234,.15);padding:clamp(48px,8vw,72px) 0}
