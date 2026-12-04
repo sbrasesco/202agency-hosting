@@ -15,7 +15,7 @@ const sheetPic=(base,cls,alt)=>{
   const n=cls==='sk'?base+'_sketch':base;
   return `<picture><source type="image/avif" srcset="img/${n}.avif"><source type="image/webp" srcset="img/${n}.webp"><img class="${cls}" src="img/${n}.jpg" alt="${alt}" loading="lazy" decoding="async" width="1024" height="768"></picture>`;
 };
-$('#track').innerHTML=sheets.map((s,i)=>{const code=s[4]||String(i+1), img=s[5]||`lam${i+1}`;return `<article class="sheet"><div class="ph"><span class="tag">Etapa ${code} de 4</span>${sheetPic(img,'sk','')}${sheetPic(img,'ok',s[3])}</div><div class="cart"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="no">Etapa<b>${code}</b>de 4</div></div></article>`}).join('');
+$('#track').innerHTML=sheets.map((s,i)=>{const code=s[4]||String(i+1), img=s[5]||`lam${i+1}`;return `<article class="sheet"><div class="ph"><span class="tag">Etapa ${code} de ${sheets.length}</span>${sheetPic(img,'sk','')}${sheetPic(img,'ok',s[3])}</div><div class="cart"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="no">Etapa<b>${code}</b>de ${sheets.length}</div></div></article>`}).join('');
 
 const roomsEl=$('#rooms'), rcard=$('#rcard'), rms=$$('.plan .rm');
 roomsEl.innerHTML=rooms.map((r,i)=>`<button type="button" data-r="${i}" aria-pressed="${!i}">${String(i+1).padStart(2,'0')} · ${r[0]}</button>`).join('');
@@ -99,7 +99,7 @@ const scene=()=>{
     const max=track.scrollWidth-innerWidth, q=clamp((p-.04)/.92);
     track.style.transform=`translate3d(${-q*max}px,0,0)`;
     const idx=Math.min(sheets.length-1,Math.floor(q*(sheets.length-.001)));
-    count.textContent=`${sheets[idx][4]||idx+1} / 4`;
+    count.textContent=`${sheets[idx][4]||idx+1} / ${sheets.length}`;
   }
   vScene();
 };
