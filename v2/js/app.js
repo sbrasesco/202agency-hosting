@@ -70,7 +70,7 @@ const sizeSheets=()=>{sheetsSec.style.height=wide()?((track.scrollWidth-innerWid
 const vsec=$('#marcas'), vtr=$('#vtr'), tech=$('#tech'), tds=$$('#tech .td');
 tds.forEach(p=>{p.style.strokeDasharray=p.getAttribute('stroke-dasharray')?'':'1';if(!p.getAttribute('stroke-dasharray'))p.style.strokeDashoffset='1'});
 const vScene=()=>{const vh=innerHeight,r=vsec.getBoundingClientRect();const p=clamp((vh-r.top)/(r.height+vh));vtr.style.transform=`translate3d(${-p*45}%,0,0)`;
-  const t=tech.getBoundingClientRect(), q=reduce?1:clamp((vh*.95-t.top)/(t.height*.85));tds.forEach((d,i)=>{if(!d.getAttribute('stroke-dasharray'))d.style.strokeDashoffset=String(1-clamp(q*1.6-i*.025))})};
+  if(tech){const t=tech.getBoundingClientRect(), q=reduce?1:clamp((vh*.95-t.top)/(t.height*.85));tds.forEach((d,i)=>{if(!d.getAttribute('stroke-dasharray'))d.style.strokeDashoffset=String(1-clamp(q*1.6-i*.025))})}};
 let ticking=false;
 const scene=()=>{
   ticking=false;
@@ -119,10 +119,43 @@ $('#opts').addEventListener('click',e=>{
 // ---------- muestrario ----------
 const chips=$('#chips'), card=$('#mcard');
 const bg=n=>`image-set(url(img/${n}.avif) type('image/avif'),url(img/${n}.webp) type('image/webp'),url(img/${n}.jpg) type('image/jpeg'))`;
+const matHtml=(m,i)=>`<div class="big swap" style="background-image:url(img/${m[0]}.jpg);background-image:${bg(m[0])}" data-n="Muestra ${i+1} / ${mats.length}"></div><div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
 chips.innerHTML=mats.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}"><i style="background-image:url(img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>${m[1]}</button>`).join('');
-const showMat=i=>{const m=mats[i];card.innerHTML=`<div class="big swap" style="background-image:url(img/${m[0]}.jpg);background-image:${bg(m[0])}" data-n="Muestra ${i+1} / ${mats.length}"></div><div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;$$('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i))};
+const showMat=i=>{card.innerHTML=matHtml(mats[i],i);$$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i))};
 chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
+chips.addEventListener('pointerover',e=>{const c=e.target.closest('.chip');if(c&&e.pointerType!=='touch')showMat(+c.dataset.i)});
+chips.addEventListener('focusin',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
 showMat(0);
+
+// ---------- muestrario en sección VALLONE (abre al pasar el cursor) ----------
+const vchips=$('#vchips'), vright=$('#vright'), vcard=$('#vcard');
+if(vchips&&vright&&vcard){
+  vchips.innerHTML=mats.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false"><i style="background-image:url(img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>${m[1]}</button>`).join('');
+  let vTimer=null, vActive=-1;
+  const openV=i=>{
+    clearTimeout(vTimer);
+    if(vActive!==i){
+      vActive=i;
+      vcard.innerHTML=`<article class="card"><button class="vclose" type="button" aria-label="Cerrar detalle">×</button>${matHtml(mats[i],i)}</article>`;
+      $$('#vchips .chip').forEach(c=>{const on=+c.dataset.i===i;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
+    }
+    vright.classList.add('open');
+  };
+  const closeV=()=>{
+    clearTimeout(vTimer);
+    vright.classList.remove('open');
+    vActive=-1;
+    $$('#vchips .chip').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')});
+  };
+  const scheduleClose=()=>{clearTimeout(vTimer);vTimer=setTimeout(closeV,160)};
+  vchips.addEventListener('pointerover',e=>{const c=e.target.closest('.chip');if(c&&e.pointerType!=='touch')openV(+c.dataset.i)});
+  vchips.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')scheduleClose()});
+  vcard.addEventListener('pointerenter',()=>{clearTimeout(vTimer)});
+  vcard.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')scheduleClose()});
+  vchips.addEventListener('focusin',e=>{const c=e.target.closest('.chip');if(c)openV(+c.dataset.i)});
+  vchips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const idx=+c.dataset.i;if(vActive===idx&&vright.classList.contains('open'))closeV();else openV(idx)});
+  vcard.addEventListener('click',e=>{if(e.target.closest('.vclose'))closeV()});
+}
 
 // ---------- guía ----------
 $('#checks').innerHTML=checks.map((c,i)=>`<li><label><input type="checkbox" data-i="${i}"><span style="margin:0"><b>${c[0]}</b><span>${c[1]}</span></span></label></li>`).join('');
