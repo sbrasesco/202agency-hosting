@@ -15,9 +15,9 @@
 /* LÁMINAS DEL PROCESO (sección «Cinco etapas»): [título, texto, dibujo antiguo sin uso, texto alternativo de la foto, código de etapa, imagen base]. */
 const sheets=[
  ['Presentación · Catálogo y precios','Llevamos la marca cara a cara al estudio, al showroom y al punto de venta en España y Portugal, con catálogo, tarifas y posicionamiento local.',
-  '','Manos de una arquitecta con una muestra de mármol junto a un alzado de baño','1','lam3'],
+  '','Baño de hotel recién terminado con lavabo de piedra y grifería de latón','1','lam4'],
  ['Muestras e información técnica','Sin esperas ni idas y vueltas con fábrica. Entregamos muestras físicas, fichas técnicas, normativa y archivos BIM/CAD para especificar con seguridad.',
-  '','Baño de hotel recién terminado con lavabo de piedra y grifería de latón','2','lam4'],
+  '','Manos de una arquitecta con una muestra de mármol junto a un alzado de baño','2','lam3'],
  ['Pedido y presupuesto','Preparamos presupuestos a medida, resolvemos dudas técnicas con el estudio o showroom y gestionamos el pedido completo directamente con fábrica.',
   '','Interior de diseño de marcas internacionales representadas por 202 Agency','3','hero'],
  ['Facturación y logística','Facturamos nosotros directamente desde 202 Agency y coordinamos toda la logística desde fábrica hasta el showroom o la obra, sin trámites internacionales.',
