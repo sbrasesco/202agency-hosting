@@ -12,15 +12,15 @@
      por el dato real y quita el <span ...> y el </span>.
    ============================================================ */
 
-/* LÁMINAS DEL PROCESO (sección «Cuatro láminas»): [título, texto, dibujo antiguo sin uso, texto alternativo de la foto]. Las fotos son img/lam1.jpg… y su versión a lápiz img/lam1_s.jpg… */
+/* LÁMINAS DEL PROCESO (sección «Cuatro etapas»): [título, texto, dibujo antiguo sin uso, texto alternativo de la foto]. Las fotos son img/lam1.jpg… y su versión a lápiz img/lam1_s.jpg… */
 const sheets=[
- ['Diagnóstico','Encaje de producto, precio y canal en España y Portugal. Sabemos si tu marca tiene sitio antes de invertir.',
+ ['Presentación · Catálogo y precios','Llevamos la marca cara a cara al estudio, al showroom y al punto de venta en España y Portugal, con catálogo, tarifas y posicionamiento local.',
   `<rect class="draw" pathLength="1" x="40" y="40" width="320" height="200"/><path class="draw d2" pathLength="1" d="M40 90H360M40 140H360M40 190H360M120 40V240M200 40V240M280 40V240"/><path class="draw d3" pathLength="1" d="M70 210 L130 170 L190 182 L250 120 L320 96"/><circle class="draw d3" pathLength="1" cx="250" cy="120" r="34"/><path class="draw d3" pathLength="1" d="M274 144 L312 182"/>`,'Mesa de análisis con un mapa de España y Portugal, lupa y muestras de material'],
- ['Red','Agentes regionales, showrooms y estudios clave en cada zona. Tu marca, presente donde se decide.',
+ ['Muestras e información técnica','Sin esperas ni idas y vueltas con fábrica. Entregamos muestras físicas, fichas técnicas, normativa y archivos BIM/CAD para especificar con seguridad.',
   `<circle class="draw" pathLength="1" cx="200" cy="140" r="16"/><path class="draw d2" pathLength="1" d="M200 140 L90 70 M200 140 L320 64 M200 140 L70 200 M200 140 L330 210 M200 140 L200 250"/><circle class="draw d3" pathLength="1" cx="90" cy="70" r="9"/><circle class="draw d3" pathLength="1" cx="320" cy="64" r="9"/><circle class="draw d3" pathLength="1" cx="70" cy="200" r="9"/><circle class="draw d3" pathLength="1" cx="330" cy="210" r="9"/><circle class="draw d3" pathLength="1" cx="200" cy="250" r="9"/><path class="draw d3" pathLength="1" d="M90 70 L70 200 M320 64 L330 210"/>`,'Showroom de interiorismo en un edificio histórico con dos arquitectos y una agente'],
- ['Prescripción','Presentaciones, muestras y especificación en proyecto. Llevamos el producto a la mesa del arquitecto.',
+ ['Pedido, facturación y logística','Gestionamos el presupuesto y el pedido, facturamos directamente desde 202 Agency y coordinamos la logística completa hasta el showroom o la obra.',
   `<rect class="draw" pathLength="1" x="40" y="60" width="200" height="170"/><path class="draw d2" pathLength="1" d="M40 120H160V230M160 160H240M100 60V120"/><path class="draw d2" pathLength="1" d="M40 250H240M40 244V256M240 244V256"/><rect class="draw d3" pathLength="1" x="270" y="70" width="90" height="56"/><rect class="draw d3" pathLength="1" x="282" y="136" width="90" height="56"/><rect class="draw d3" pathLength="1" x="264" y="202" width="90" height="40"/>`,'Manos de una arquitecta con una muestra de mármol junto a un alzado de baño'],
- ['Obra','Ofertas, pedidos y soporte técnico hasta la entrega. La marca sabe en todo momento en qué obras está.',
+ ['Servicio postventa y acompañamiento','Acompañamos al profesional y al showroom desde el inicio hasta el final: soporte técnico en obra, garantías, incidencias y relación a largo plazo.',
   `<path class="draw" pathLength="1" d="M60 250V110L200 40L340 110V250Z"/><path class="draw d2" pathLength="1" d="M60 250H340M170 250V180H230V250M100 130H150V170H100ZM250 130H300V170H250Z"/><path class="draw d3" pathLength="1" d="M30 270H370M30 264V276M370 264V276"/><path class="draw d3" pathLength="1" d="M200 40V20M190 20H210"/>`,'Baño de hotel recién terminado con lavabo de piedra y grifería de latón']
 ];
 
