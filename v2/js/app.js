@@ -7,7 +7,15 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
 // ---------- content ----------
-$('#track').innerHTML=sheets.map((s,i)=>`<article class="sheet"><div class="ph"><span class="tag">Etapa ${i+1} de 4</span><picture><source type="image/avif" srcset="img/lam${i+1}_s-640.avif 640w,img/lam${i+1}_s-768.avif 768w" sizes="(max-width:760px) 90vw,760px"><source type="image/webp" srcset="img/lam${i+1}_s-640.webp 640w,img/lam${i+1}_s-768.webp 768w" sizes="(max-width:760px) 90vw,760px"><img class="sk" src="img/lam${i+1}_s.jpg" alt="" loading="lazy" decoding="async" width="1024" height="768"></picture><picture><source type="image/avif" srcset="img/lam${i+1}-640.avif 640w,img/lam${i+1}-768.avif 768w" sizes="(max-width:760px) 90vw,760px"><source type="image/webp" srcset="img/lam${i+1}-640.webp 640w,img/lam${i+1}-768.webp 768w" sizes="(max-width:760px) 90vw,760px"><img class="ok" src="img/lam${i+1}.jpg" alt="${s[3]}" loading="lazy" decoding="async" width="1024" height="768"></picture></div><div class="cart"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="no">Etapa<b>${i+1}</b>de 4</div></div></article>`).join('');
+const sheetPic=(base,cls,alt)=>{
+  if(base.startsWith('lam')){
+    const n=cls==='sk'?base+'_s':base;
+    return `<picture><source type="image/avif" srcset="img/${n}-640.avif 640w,img/${n}-768.avif 768w" sizes="(max-width:760px) 90vw,760px"><source type="image/webp" srcset="img/${n}-640.webp 640w,img/${n}-768.webp 768w" sizes="(max-width:760px) 90vw,760px"><img class="${cls}" src="img/${n}.jpg" alt="${alt}" loading="lazy" decoding="async" width="1024" height="768"></picture>`;
+  }
+  const n=cls==='sk'?base+'_sketch':base;
+  return `<picture><source type="image/avif" srcset="img/${n}.avif"><source type="image/webp" srcset="img/${n}.webp"><img class="${cls}" src="img/${n}.jpg" alt="${alt}" loading="lazy" decoding="async" width="1024" height="768"></picture>`;
+};
+$('#track').innerHTML=sheets.map((s,i)=>{const code=s[4]||String(i+1), img=s[5]||`lam${i+1}`;return `<article class="sheet"><div class="ph"><span class="tag">Etapa ${code} de 4</span>${sheetPic(img,'sk','')}${sheetPic(img,'ok',s[3])}</div><div class="cart"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="no">Etapa<b>${code}</b>de 4</div></div></article>`}).join('');
 
 const roomsEl=$('#rooms'), rcard=$('#rcard'), rms=$$('.plan .rm');
 roomsEl.innerHTML=rooms.map((r,i)=>`<button type="button" data-r="${i}" aria-pressed="${!i}">${String(i+1).padStart(2,'0')} · ${r[0]}</button>`).join('');
@@ -90,7 +98,8 @@ const scene=()=>{
     const r=sheetsSec.getBoundingClientRect(), p=clamp(-r.top/(r.height-vh));
     const max=track.scrollWidth-innerWidth, q=clamp((p-.04)/.92);
     track.style.transform=`translate3d(${-q*max}px,0,0)`;
-    count.textContent=`${Math.min(4,1+Math.floor(q*3.999))} / 4`;
+    const idx=Math.min(sheets.length-1,Math.floor(q*(sheets.length-.001)));
+    count.textContent=`${sheets[idx][4]||idx+1} / 4`;
   }
   vScene();
 };
