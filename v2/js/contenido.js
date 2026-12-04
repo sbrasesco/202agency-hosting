@@ -17,13 +17,13 @@ const sheets=[
  ['Presentación · Catálogo y precios','Llevamos la marca cara a cara al estudio, al showroom y al punto de venta en España y Portugal, con catálogo, tarifas y posicionamiento local.',
   '','Mesa de análisis con un mapa de España y Portugal, lupa y muestras de material','1','lam1'],
  ['Muestras e información técnica','Sin esperas ni idas y vueltas con fábrica. Entregamos muestras físicas, fichas técnicas, normativa y archivos BIM/CAD para especificar con seguridad.',
-  '','Showroom de interiorismo en un edificio histórico con dos arquitectos y una agente','2','lam2'],
+  '','Baño de hotel recién terminado con lavabo de piedra y grifería de latón','2','lam4'],
  ['Pedido y presupuesto','Preparamos presupuestos a medida, resolvemos dudas técnicas con el estudio o showroom y gestionamos el pedido completo directamente con fábrica.',
   '','Manos de una arquitecta con una muestra de mármol junto a un alzado de baño','3','lam3'],
  ['Facturación y logística','Facturamos nosotros directamente desde 202 Agency y coordinamos toda la logística desde fábrica hasta el showroom o la obra, sin trámites internacionales.',
   '','Interior de diseño coordinado de fábrica a obra por 202 Agency','4','hero'],
  ['Servicio de posventa','Acompañamos al profesional y al showroom desde el inicio hasta el final: soporte técnico en obra, garantías, incidencias y relación a largo plazo.',
-  '','Baño de hotel recién terminado con lavabo de piedra y grifería de latón','5','lam4']
+  '','Showroom de interiorismo en un edificio histórico con dos arquitectos y una agente','5','lam2']
 ];
 
 /* ESTANCIAS DEL PLANO («La agencia, en planta»): [nombre, servicio, descripción, filas de datos [etiqueta, valor]] */
