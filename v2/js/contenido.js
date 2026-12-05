@@ -21,7 +21,7 @@ const sheets=[
  ['Pedido y presupuesto','Preparamos presupuestos a medida, resolvemos dudas técnicas con el estudio o showroom y gestionamos el pedido completo directamente con fábrica.',
   '','Interior de diseño de marcas internacionales representadas por 202 Agency','3','hero'],
  ['Facturación y logística','Facturamos nosotros directamente desde 202 Agency y coordinamos toda la logística desde fábrica hasta el showroom o la obra, sin trámites internacionales.',
-  '','Mesa de análisis con un mapa de España y Portugal, lupa y muestras de material','4','lam1'],
+  '','Coordinación logística y facturación directa en Europa, España y Portugal','4','europe.jpg','europe_s.jpg'],
  ['Servicio de posventa','Acompañamos al profesional y al showroom desde el inicio hasta el final: soporte técnico en obra, garantías, incidencias y relación a largo plazo.',
   '','Showroom de interiorismo en un edificio histórico con dos arquitectos y una agente','5','lam2']
 ];
