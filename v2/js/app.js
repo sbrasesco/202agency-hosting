@@ -20,7 +20,7 @@ const sheetPic=(base,cls,alt,bnFile)=>{
   const n=cls==='sk'?base+'_sketch':base;
   return `<picture><source type="image/avif" srcset="img/${n}.avif"><source type="image/webp" srcset="img/${n}.webp"><img class="${cls}" src="img/${n}.jpg" alt="${alt}" loading="lazy" decoding="async" width="1024" height="768"></picture>`;
 };
-$('#track').innerHTML=sheets.map((s,i)=>{const code=s[4]||String(i+1), img=s[5]||`lam${i+1}`, bn=s[6]||'';return `<article class="sheet${i?'':' on'}"><div class="ph"><span class="tag">Etapa ${code} de ${sheets.length}</span>${sheetPic(img,'sk','',bn)}${sheetPic(img,'ok',s[3],bn)}</div><div class="cart"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="no">Etapa<b>${code}</b>de ${sheets.length}</div></div></article>`}).join('');
+$('#track').innerHTML=sheets.map((s,i)=>{const code=s[4]||String(i+1), img=s[5]||`lam${i+1}`, bn=s[6]||'';return `<article class="sheet"><div class="ph"><span class="tag">Etapa ${code} de ${sheets.length}</span>${sheetPic(img,'sk','',bn)}${sheetPic(img,'ok',s[3],bn)}</div><div class="cart"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="no">Etapa<b>${code}</b>de ${sheets.length}</div></div></article>`}).join('');
 const sheetEls=$$('#track .sheet');
 
 const roomsEl=$('#rooms'), rcard=$('#rcard'), rms=$$('.plan .rm');
@@ -80,7 +80,18 @@ const travel=$('#travel'), beats=$$('#beats li'), pics=$$('.frame .pic'), closin
 const phases=['Boceto','Plano','Showroom','Obra'];
 const sheetsSec=$('#proceso'), track=$('#track'), count=$('#count'), prog=$('#prog');
 const wide=()=>innerWidth>760&&!reduce;
-const sizeSheets=()=>{sheetsSec.style.height=wide()?((track.scrollWidth-innerWidth)*.55+innerHeight)+'px':'auto'};
+let shStart=0, shEnd=0, shW=760;
+const sizeSheets=()=>{
+  if(wide()&&sheetEls.length){
+    const first=sheetEls[0], last=sheetEls[sheetEls.length-1];
+    shW=first.offsetWidth||760;
+    shStart=Math.round(innerWidth*.58-first.offsetLeft);
+    shEnd=Math.round(innerWidth/2-(last.offsetLeft+last.offsetWidth/2));
+    sheetsSec.style.height=((shStart-shEnd)*.58+innerHeight)+'px';
+  }else{
+    sheetsSec.style.height='auto';
+  }
+};
 const vsec=$('#marcas'), vtr=$('#vtr'), tech=$('#tech'), tds=$$('#tech .td');
 tds.forEach(p=>{p.style.strokeDasharray=p.getAttribute('stroke-dasharray')?'':'1';if(!p.getAttribute('stroke-dasharray'))p.style.strokeDashoffset='1'});
 const vScene=()=>{const vh=innerHeight,r=vsec.getBoundingClientRect();const p=clamp((vh-r.top)/(r.height+vh));vtr.style.transform=`translate3d(${-p*45}%,0,0)`;
@@ -100,16 +111,20 @@ const scene=()=>{
     beats.forEach((b,i)=>{b.classList.toggle('on',phase===i+1||(phase===3&&i===2&&p<.97));b.classList.toggle('done',phase>i+1||p>=.97)});
     closing.classList.toggle('on',p>.9);
   }
-  const setSheet=idx=>{sheetEls.forEach((el,i)=>el.classList.toggle('on',i===idx));count.textContent=`${sheets[idx][4]||idx+1} / ${sheets.length}`};
+  const setSheet=(idx,shown)=>{sheetEls.forEach((el,i)=>el.classList.toggle('on',i===idx));const c=shown>=0?shown:0;count.textContent=`${sheets[c][4]||c+1} / ${sheets.length}`};
   if(wide()){
     const r=sheetsSec.getBoundingClientRect(), p=clamp(-r.top/(r.height-vh));
-    const max=track.scrollWidth-innerWidth, q=clamp((p-.04)/.92);
-    track.style.transform=`translate3d(${-q*max}px,0,0)`;
-    setSheet(Math.round(q*(sheets.length-1)));
+    const q=clamp((p-.03)/.94);
+    const tx=shStart+(shEnd-shStart)*q;
+    track.style.transform=`translate3d(${tx}px,0,0)`;
+    const vc=innerWidth/2;
+    let best=0, dist=1e9;
+    sheetEls.forEach((el,i)=>{const cx=el.offsetLeft+el.offsetWidth/2+tx, d=Math.abs(cx-vc);if(d<dist){dist=d;best=i}});
+    setSheet(dist<=shW*.48?best:-1, best);
   }else{
     let best=0, dist=1e9;
     sheetEls.forEach((el,i)=>{const b=el.getBoundingClientRect(), d=Math.abs(b.top+b.height/2-vh*.45);if(d<dist){dist=d;best=i}});
-    setSheet(best);
+    setSheet(best, best);
   }
   vScene();
 };
