@@ -68,12 +68,12 @@ img{display:block;max-width:100%}
 /* HERO */
 .hero{position:relative;min-height:100svh;display:flex;color:var(--bg);overflow:hidden;background:var(--bg)}
 .layer{position:absolute;inset:-4%;background-size:cover;background-position:center 35%}
-.sketch{background-image:url(../img/hero_sketch.jpg);background-image:image-set(url(../img/hero_sketch.avif) type("image/avif"),url(../img/hero_sketch.webp) type("image/webp"),url(../img/hero_sketch.jpg) type("image/jpeg"))}
-.built{background-image:url(../img/hero.jpg);background-image:image-set(url(../img/hero.avif) type("image/avif"),url(../img/hero.webp) type("image/webp"),url(../img/hero.jpg) type("image/jpeg"));-webkit-mask-image:linear-gradient(100deg,#000 40%,transparent 60%);mask-image:linear-gradient(100deg,#000 40%,transparent 60%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;animation:build 2.6s .5s cubic-bezier(.65,0,.35,1) forwards,kb 22s ease-out forwards}
+.sketch{background-image:url(../img/apartment_sketch.jpg);background-image:image-set(url(../img/apartment_sketch.webp) type("image/webp"),url(../img/apartment_sketch.jpg) type("image/jpeg"))}
+.built{background-image:url(../img/apartment.jpg);background-image:image-set(url(../img/apartment.webp) type("image/webp"),url(../img/apartment.jpg) type("image/jpeg"));-webkit-mask-image:linear-gradient(100deg,#000 40%,transparent 60%);mask-image:linear-gradient(100deg,#000 40%,transparent 60%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;animation:build 2.6s .5s cubic-bezier(.65,0,.35,1) forwards,kb 22s ease-out forwards}
 @keyframes build{to{-webkit-mask-position:0 0;mask-position:0 0}}
 .kb{animation:kb 22s ease-out forwards}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
-.spot{background-image:url(../img/hero_sketch.jpg);background-image:image-set(url(../img/hero_sketch.avif) type("image/avif"),url(../img/hero_sketch.webp) type("image/webp"),url(../img/hero_sketch.jpg) type("image/jpeg"));opacity:0;transition:opacity .4s;-webkit-mask-image:radial-gradient(circle 170px at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%);mask-image:radial-gradient(circle 170px at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%)}
+.spot{background-image:url(../img/apartment_sketch.jpg);background-image:image-set(url(../img/apartment_sketch.webp) type("image/webp"),url(../img/apartment_sketch.jpg) type("image/jpeg"));opacity:0;transition:opacity .4s;-webkit-mask-image:radial-gradient(circle 170px at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%);mask-image:radial-gradient(circle 170px at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%)}
 .hero.lens .spot{opacity:1}
 .shade{position:absolute;inset:0;opacity:0;animation:fade 1.6s 1.6s forwards;background:linear-gradient(180deg,rgba(72,15,21,.55) 0,rgba(72,15,21,0) 22%,rgba(72,15,21,0) 68%,rgba(72,15,21,.8) 100%),linear-gradient(90deg,rgba(72,15,21,.88) 0,rgba(72,15,21,.58) 48%,rgba(72,15,21,.25) 100%)}
 @keyframes fade{to{opacity:1}}
