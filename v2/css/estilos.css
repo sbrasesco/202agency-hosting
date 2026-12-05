@@ -174,9 +174,10 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .sheet{flex:0 0 min(74vw,760px);background:var(--bg);border:1px solid var(--ink);display:grid;grid-template-rows:minmax(0,1fr) auto;height:min(66svh,600px);position:relative}
 .sheet .ph{position:relative;overflow:hidden}
 .sheet .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.sheet .ph .ok{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s .25s var(--ease-io)}
-.sheet.vis .ph .ok{clip-path:inset(0 0 0 0)}
-.sheet .ph .tag{position:absolute;left:14px;top:14px;z-index:2;background:var(--bg);font-size:11px;padding:5px 9px;border:1px solid var(--ink)}
+.sheet .ph .ok{opacity:0;transition:opacity .65s var(--ease)}
+.sheet.on .ph .ok{opacity:1}
+.sheet .ph .tag{position:absolute;left:14px;top:14px;z-index:2;background:var(--bg);font-size:11px;padding:5px 9px;border:1px solid var(--ink);transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease)}
+.sheet.on .ph .tag{background:var(--wine);color:var(--bg);border-color:var(--wine)}
 .sheet svg{width:100%;height:100%;padding:28px 28px 8px;color:var(--wine)}
 .sheet svg *{vector-effect:non-scaling-stroke}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s var(--ease-io)}
@@ -455,4 +456,4 @@ footer .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
 .rv,.spec .row-in{opacity:1;transform:none}.built{-webkit-mask:none;mask:none}.spot{display:none}.draw{stroke-dashoffset:0}
 .travel{height:auto}.travel .stick{position:relative;height:auto}.frame .pic{clip-path:none}.frame .pic:not(:last-child){display:none}.beats li{color:var(--ink)}.closing{opacity:1}
-.sheets{height:auto!important}.sheets .stick{position:relative;height:auto;padding-block:80px}.track{flex-wrap:wrap;transform:none!important}.half img{clip-path:none!important}}
+.sheets{height:auto!important}.sheets .stick{position:relative;height:auto;padding-block:80px}.track{flex-wrap:wrap;transform:none!important}.sheet .ph .ok{opacity:1}.half img{clip-path:none!important}}

@@ -12,10 +12,10 @@
      por el dato real y quita el <span ...> y el </span>.
    ============================================================ */
 
-/* LÁMINAS DEL PROCESO (sección «Cinco etapas»): [título, texto, dibujo antiguo sin uso, texto alternativo de la foto, código de etapa, imagen base]. */
+/* LÁMINAS DEL PROCESO (sección «Cinco etapas»): [título, texto, dibujo antiguo sin uso, texto alternativo de la foto, código de etapa, imagen color, imagen B/N opcional]. */
 const sheets=[
  ['Presentación · Catálogo y precios','Llevamos la marca cara a cara al estudio, al showroom y al punto de venta en España y Portugal, con catálogo, tarifas y posicionamiento local.',
-  '','Baño de hotel recién terminado con lavabo de piedra y grifería de latón','1','lam4'],
+  '','Catálogo, tarifas y muestras de marcas internacionales presentadas por 202 Agency','1','catalogue.jpg','catalogue_bn.jpeg'],
  ['Muestras e información técnica','Sin esperas ni idas y vueltas con fábrica. Entregamos muestras físicas, fichas técnicas, normativa y archivos BIM/CAD para especificar con seguridad.',
   '','Manos de una arquitecta con una muestra de mármol junto a un alzado de baño','2','lam3'],
  ['Pedido y presupuesto','Preparamos presupuestos a medida, resolvemos dudas técnicas con el estudio o showroom y gestionamos el pedido completo directamente con fábrica.',
