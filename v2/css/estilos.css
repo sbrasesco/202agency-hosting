@@ -381,9 +381,10 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 
 /* PLANTA */
 .planta{padding:clamp(80px,9vw,130px) 0;background:var(--bg)}
-.planta .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:start}
+.planta .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:28px clamp(28px,4vw,64px);align-items:start}
+.planta-head{grid-column:1/-1}
 .planta h2{font-size:clamp(38px,4.6vw,60px);line-height:1.02;margin:0 0 14px;color:var(--wine)}
-.planta .lead{color:var(--soft);margin:0 0 26px;max-width:46ch}
+.planta .lead{color:var(--soft);margin:0;max-width:46ch}
 .plan{position:relative;background:var(--paper);border:1px solid var(--ink);padding:14px;background-image:linear-gradient(rgba(72,15,21,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(72,15,21,.05) 1px,transparent 1px);background-size:20px 20px}
 .plan svg{width:100%;height:auto;display:block;color:var(--ink)}
 .plan svg *{vector-effect:non-scaling-stroke}
