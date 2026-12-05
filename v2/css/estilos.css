@@ -73,7 +73,7 @@ img{display:block;max-width:100%}
 @keyframes build{to{-webkit-mask-position:0 0;mask-position:0 0}}
 .kb{animation:kb 22s ease-out forwards}
 @keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
-.spot{background-image:url(../img/apartment.jpg);background-image:image-set(url(../img/apartment.webp) type("image/webp"),url(../img/apartment.jpg) type("image/jpeg"));opacity:0;transition:opacity .55s;-webkit-mask-image:radial-gradient(circle 360px at var(--mx,50%) var(--my,50%),rgba(0,0,0,.82) 0%,rgba(0,0,0,.52) 32%,rgba(0,0,0,.16) 66%,transparent 100%);mask-image:radial-gradient(circle 360px at var(--mx,50%) var(--my,50%),rgba(0,0,0,.82) 0%,rgba(0,0,0,.52) 32%,rgba(0,0,0,.16) 66%,transparent 100%)}
+.spot{background-image:url(../img/apartment.jpg);background-image:image-set(url(../img/apartment.webp) type("image/webp"),url(../img/apartment.jpg) type("image/jpeg"));opacity:0;transition:opacity .5s;-webkit-mask-image:radial-gradient(circle 640px at var(--mx,50%) var(--my,50%),#000 0%,#000 30%,rgba(0,0,0,.72) 52%,rgba(0,0,0,.22) 76%,transparent 100%);mask-image:radial-gradient(circle 640px at var(--mx,50%) var(--my,50%),#000 0%,#000 30%,rgba(0,0,0,.72) 52%,rgba(0,0,0,.22) 76%,transparent 100%)}
 .hero.lens .spot{opacity:1}
 .shade{position:absolute;inset:0;opacity:0;animation:fade 1.6s 1.6s forwards;background:linear-gradient(180deg,rgba(72,15,21,.55) 0,rgba(72,15,21,0) 22%,rgba(72,15,21,0) 68%,rgba(72,15,21,.8) 100%),linear-gradient(90deg,rgba(72,15,21,.88) 0,rgba(72,15,21,.58) 48%,rgba(72,15,21,.25) 100%)}
 @keyframes fade{to{opacity:1}}
