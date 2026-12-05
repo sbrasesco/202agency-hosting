@@ -12,7 +12,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-400.woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero_sketch.avif" type="image/avif" fetchpriority="high">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="css/estilos.css?v=20">
+<link rel="stylesheet" href="css/estilos.css?v=21">
 </head>
 <body>
 
@@ -20,8 +20,8 @@
 <div class="wrap">
 <a class="logo" href="#top" aria-label="202 Agency — Inicio"><picture><source srcset="img/logo-202a.webp" type="image/webp"><img src="img/logo-202a.png" alt="202 Agency" width="213" height="92"></picture></a>
 <nav class="links" id="links" aria-label="Principal">
-<a href="#marcas">Marcas</a>
-<a href="#lados">Profesionales</a>
+<a href="marcas.html">Marcas</a>
+<a href="profesionales.html">Profesionales</a>
 <a href="#proceso">Cómo trabajamos</a>
 <a href="#consultoria">Consultoría</a>
 <div class="lang-slot" data-lang></div>
@@ -43,8 +43,8 @@
 <h1><span class="ln"><span>Donde las marcas</span></span><span class="ln"><span>y los profesionales</span></span><span class="ln"><span><em>se encuentran.</em></span></span></h1>
 <p class="lead in d2">Conectamos marcas de todo el mundo con los profesionales que están definiendo el futuro del interiorismo. La tecnología amplía nuestro alcance y nos permite conectar con profesionales de todos los mercados.</p>
 <div class="ctas in d3">
-<a class="btn light" href="#contacto" data-perfil="marca">Soy una marca</a>
-<a class="btn ghost" href="#marcas">Soy profesional</a>
+<a class="btn light" href="marcas.html">Soy una marca</a>
+<a class="btn ghost" href="profesionales.html">Soy profesional</a>
 </div>
 </div>
 </section>
@@ -61,7 +61,7 @@
 <p>202 Agency crea valor para marcas internacionales cuidadosamente seleccionadas y para la comunidad profesional que da forma a los interiores en España y Portugal.</p>
 </div>
 </div>
-<a class="half act" href="#contacto" data-perfil="marca" data-cur="Marcas">
+<a class="half act" href="marcas.html" data-cur="Marcas">
 <picture><source type="image/webp" srcset="img/lapiz_bn2.webp"><img src="img/lapiz_bn2.jpeg" alt="Construimos presencia para marcas internacionales de interiorismo" loading="lazy" decoding="async" width="1600" height="1066"></picture>
 <div class="txt">
 <h3 class="serif"><small>Para marcas internacionales</small>Construimos presencia</h3>
@@ -69,7 +69,7 @@
 <span class="go">Trabaja con nosotros <span>→</span></span>
 </div>
 </a>
-<a class="half" href="#marcas" data-perfil="profesional" data-cur="Estudios">
+<a class="half" href="profesionales.html" data-cur="Estudios">
 <picture><source type="image/webp" srcset="img/presencia_bn.webp"><img src="img/presencia_bn.jpeg" alt="Espacio de diseño e interiorismo para profesionales" loading="lazy" decoding="async" width="1920" height="990"></picture>
 <div class="txt">
 <h3 class="serif"><small>Para profesionales</small>Acceso a marcas cuidadosamente seleccionadas</h3>
@@ -151,47 +151,6 @@
 </div>
 </section>
 
-<!-- FILM -->
-<section class="film" id="film" aria-label="Película">
-<div class="stick">
-<div class="box" id="fbox" data-cur="Película">
-<video id="fvid" width="1280" height="720" muted loop playsinline preload="none" poster="img/final_poster.jpg">
-<source src="video/final.mp4?v=2" type="video/mp4">
-</video>
-<div class="veil" aria-hidden="true"></div>
-<span class="src">202A · 17 s</span>
-<button class="pp" id="fpp" type="button" aria-label="Pausar vídeo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="fico" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button>
-<div class="cap">
-<h2 class="serif">El oficio, en movimiento.</h2>
-<ol class="chap" id="chap"><li data-t="0">Boceto</li><li data-t="4.6">Plano</li><li data-t="8.8">Materia</li><li data-t="12.2">Obra</li></ol>
-</div>
-</div>
-</div>
-</section>
-
-<!-- 6 · plano → showroom → obra -->
-<section class="travel" id="travel" aria-label="Lo que hacemos">
-<div class="stick">
-<div>
-<p class="lead-in">Una marca europea entra en Iberia cuando "alguien" la muestra...</p>
-<ol class="beats" id="beats">
-<li>en el <em>plano</em> de un arquitecto,</li>
-<li>en el <em>showroom</em> adecuado</li>
-<li>y en la <em>obra</em>, a tiempo.</li>
-</ol>
-<p class="closing" id="closing"><b>Ese alguien somos nosotros.</b></p>
-</div>
-<figure class="frame" style="margin:0" aria-hidden="true">
-<div class="ticks"><i></i><i></i><i></i><i></i></div>
-<div class="pic" style="background-image:url(img/hero_sketch.jpg);background-image:image-set(url(img/hero_sketch.avif) type('image/avif'),url(img/hero_sketch.webp) type('image/webp'),url(img/hero_sketch.jpg) type('image/jpeg'));background-position:40% 70%"></div>
-<div class="pic" style="background-image:url(img/plano.jpg);background-image:image-set(url(img/plano.avif) type('image/avif'),url(img/plano.webp) type('image/webp'),url(img/plano.jpg) type('image/jpeg'))"></div>
-<div class="pic" style="background-image:url(img/materiales.jpg);background-image:image-set(url(img/materiales.avif) type('image/avif'),url(img/materiales.webp) type('image/webp'),url(img/materiales.jpg) type('image/jpeg'))"></div>
-<div class="pic" style="background-image:url(img/hero.jpg);background-image:image-set(url(img/hero.avif) type('image/avif'),url(img/hero.webp) type('image/webp'),url(img/hero.jpg) type('image/jpeg'))"></div>
-<div class="tb"><span>Lámina<b id="tbn">1 / 4</b></span><span>Fase<b id="tbt">Boceto</b></span><span>Proyecto<b>202A</b></span><span>Escala<b>1 : 1</b></span></div>
-</figure>
-</div>
-</section>
-
 <!-- 5 · VALLONE -->
 <section class="vall vall3" id="marcas">
 <video class="vall-bg" id="vbg" src="video/vallone-bg.mp4" autoplay loop muted playsinline preload="none" aria-hidden="true"></video>
@@ -210,7 +169,7 @@
 </dl>
 <div class="vbtns">
 <a class="btn light" href="https://www.vallone.de/en" target="_blank" rel="noopener noreferrer">Descubrir VALLONE</a>
-<a class="btn ghost" href="#contacto" data-perfil="profesional">Solicitar información</a>
+<a class="btn ghost" href="profesionales.html#contacto">Solicitar información</a>
 </div>
 </div>
 </div>
@@ -236,7 +195,7 @@
 <div class="intro rv">
 <h2 class="serif">¿Está tu marca lista para España y Portugal?</h2>
 <p>Lo que un arquitecto o una constructora suele pedir antes de especificar un producto extranjero. Marca lo que ya tienes.</p>
-<div class="meter" aria-live="polite"><div class="n" id="score">0<small> / 7</small></div><div class="bar"><i id="sbar"></i></div><p id="smsg">Empieza a marcar y te decimos por dónde empezar.</p><a class="btn light" href="#contacto" data-perfil="marca">Revisarlo con 202 Agency</a></div>
+<div class="meter" aria-live="polite"><div class="n" id="score">0<small> / 7</small></div><div class="bar"><i id="sbar"></i></div><p id="smsg">Empieza a marcar y te decimos por dónde empezar.</p><a class="btn light" href="marcas.html#contacto">Revisarlo con 202 Agency</a></div>
 </div>
 <ul class="checks rv" id="checks"></ul>
 </div>
@@ -301,8 +260,8 @@
 <nav class="footer-links" aria-label="Footer navigation">
 <div class="cols">
 <div><h4>Empresa</h4><a href="#about">Sobre nosotros</a><a href="#consultoria">Consultoría</a><a href="#partner-with-us">Trabaja con nosotros</a></div>
-<div><h4>Marcas</h4><a href="#marcas">Nuestras marcas</a><a href="#contacto">Proponer una marca</a></div>
-<div><h4>Enlaces</h4><a href="#lados">Para marcas</a><a href="#lados">Para profesionales</a><a href="#proceso">Cómo trabajamos</a><a href="#muestrario">Muestrario</a></div>
+<div><h4>Marcas</h4><a href="#marcas">Nuestras marcas</a><a href="marcas.html#contacto">Proponer una marca</a></div>
+<div><h4>Enlaces</h4><a href="marcas.html">Para marcas</a><a href="profesionales.html">Para profesionales</a><a href="#proceso">Cómo trabajamos</a><a href="#muestrario">Muestrario</a></div>
 <div><h4>Contacto</h4><a href="mailto:contact@202agency.com">contact@202agency.com</a><a href="https://www.linkedin.com/company/202-agency" target="_blank" rel="noopener">LinkedIn</a><span>ES · EN · PT</span></div>
 </div>
 </nav>
@@ -312,6 +271,6 @@
 </div>
 </footer>
 <script src="js/contenido.js?v=12"></script>
-<script src="js/app.js?v=10"></script>
+<script src="js/app.js?v=11"></script>
 </body>
 </html>
