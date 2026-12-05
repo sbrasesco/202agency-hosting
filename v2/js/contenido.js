@@ -19,7 +19,7 @@ const sheets=[
  ['Muestras e información técnica','Sin esperas ni idas y vueltas con fábrica. Entregamos muestras físicas, fichas técnicas, normativa y archivos BIM/CAD para especificar con seguridad.',
   '','Manos de una arquitecta con una muestra de mármol junto a un alzado de baño','2','lam3'],
  ['Pedido y presupuesto','Preparamos presupuestos a medida, resolvemos dudas técnicas con el estudio o showroom y gestionamos el pedido completo directamente con fábrica.',
-  '','Interior de diseño de marcas internacionales representadas por 202 Agency','3','hero'],
+  '','Interior de diseño y especificación de proyecto gestionado por 202 Agency','3','livingroom.jpg','livingroom_s.jpg'],
  ['Facturación y logística','Facturamos nosotros directamente desde 202 Agency y coordinamos toda la logística desde fábrica hasta el showroom o la obra, sin trámites internacionales.',
   '','Coordinación logística y facturación directa en Europa, España y Portugal','4','europe.jpg','europe_s.jpg'],
  ['Servicio de posventa','Acompañamos al profesional y al showroom desde el inicio hasta el final: soporte técnico en obra, garantías, incidencias y relación a largo plazo.',
