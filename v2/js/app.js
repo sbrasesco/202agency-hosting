@@ -155,9 +155,10 @@ const scene=()=>{
       sheetEls.forEach((el,i)=>{const cx=el.offsetLeft+el.offsetWidth/2+tx, d=Math.abs(cx-vc);if(d<dist){dist=d;best=i}});
       setSheet(dist<=shW*.48?best:-1, best);
     }else{
+      const target=vh*.38, band=Math.max(70,Math.min(vh*.15,110));
       let best=0, dist=1e9;
-      sheetEls.forEach((el,i)=>{const b=el.getBoundingClientRect(), d=Math.abs(b.top+b.height/2-vh*.45);if(d<dist){dist=d;best=i}});
-      setSheet(best, best);
+      sheetEls.forEach((el,i)=>{const b=el.getBoundingClientRect(), d=Math.abs(b.top+b.height/2-target);if(d<dist){dist=d;best=i}});
+      setSheet(dist<=band?best:-1, best);
     }
   }
   vScene();
