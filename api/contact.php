@@ -80,19 +80,24 @@ try {
     smtp_expect($fp, 235);
 
     $from = $cfg['from'];
+    $to   = $cfg['to'];
     fwrite($fp, "MAIL FROM:<$from>\r\n");
     smtp_expect($fp, 250);
-    fwrite($fp, "RCPT TO:<" . $cfg['to'] . ">\r\n");
+    fwrite($fp, "RCPT TO:<$to>\r\n");
     smtp_expect($fp, 250);
     fwrite($fp, "DATA\r\n");
     smtp_expect($fp, 354);
 
-    $subject = 'Nuevo contacto web: ' . $name;
+    $safeName = str_replace(["\r", "\n"], '', $name);
+    $safeBody = preg_replace('/^\./m', '..', str_replace(["\r\n", "\r"], "\n", $body));
+    $safeBody = str_replace("\n", "\r\n", $safeBody);
+    $subject = 'Nuevo contacto web: ' . $safeName;
     $headers  = "From: " . $cfg['from_name'] . " <$from>\r\n";
+    $headers .= "To: <$to>\r\n";
     $headers .= "Reply-To: $email\r\n";
     $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
     $headers .= "Content-Transfer-Encoding: 8bit\r\n";
-    $payload = "Subject: $subject\r\n" . $headers . "\r\n" . $body . "\r\n.\r\n";
+    $payload = "Subject: $subject\r\n" . $headers . "\r\n" . $safeBody . "\r\n.\r\n";
     fwrite($fp, $payload);
     smtp_expect($fp, 250);
 

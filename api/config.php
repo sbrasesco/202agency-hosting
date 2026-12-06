@@ -5,7 +5,7 @@ return [
     'smtp_port' => 465,
     'smtp_user' => 'contact@202agency.com', // usuario completo
     'smtp_pass' => 'CAMBIAR_PASSWORD',
-    'to'        => 'lorenzo@202agency.com', // destino del formulario
+    'to'        => 'contact@202agency.com', // destino del formulario
     'from'      => 'contact@202agency.com',
     'from_name' => '202 Agency - Web',
 ];

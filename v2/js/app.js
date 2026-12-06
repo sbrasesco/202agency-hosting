@@ -236,15 +236,37 @@ if(form){
   seg.forEach(b=>b.addEventListener('click',()=>setP(b.dataset.p)));
   $$('[data-perfil]').forEach(a=>a.addEventListener('click',()=>setP(a.dataset.perfil)));
   if(form.dataset.defaultPerfil)setP(form.dataset.defaultPerfil);
-  form.addEventListener('submit',e=>{
+  form.addEventListener('submit',async e=>{
     e.preventDefault();
-    const f=e.target, note=$('#note'), st=$('#stamp');
-    if(!f.name.value.trim()||!f.email.value.trim()||!f.email.checkValidity()){note.textContent='Falta tu nombre o el email no es válido. Revísalos y vuelve a enviar.';note.classList.add('err');st.classList.remove('on');return}
+    const f=e.target, note=$('#note'), st=$('#stamp'), btn=f.querySelector('button[type="submit"]');
+    const name=f.name.value.trim(), company=f.company.value.trim(), email=f.email.value.trim(), message=f.msg.value.trim();
+    const perfil=($('#f-perfil')?.value||'marca');
+    if(!name||!email||!f.email.checkValidity()||!message){
+      note.textContent='Completa tu nombre, un email válido y tu mensaje para enviar.';
+      note.classList.add('err');st.classList.remove('on');return;
+    }
     note.classList.remove('err');
-    // Formulario conectado (por ejemplo, Netlify Forms o Formspree): se envía de verdad.
-    if(f.dataset.netlify==='true'||f.getAttribute('action')){f.submit();return}
-    note.textContent='Prototipo: no se ha enviado nada. Conecta el formulario siguiendo la GUIA_EDICION.';
-    st.classList.remove('on');void st.offsetWidth;st.classList.add('on');
+    note.textContent='Enviando mensaje...';
+    if(btn){btn.disabled=true;btn.textContent='Enviando...'}
+    try{
+      const res=await fetch('/api/contact',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name,company,email,role:perfil==='marca'?'Marca':'Profesional',message,privacy:true})
+      });
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok||!data.ok)throw new Error(data.error||'No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.');
+      note.textContent='Mensaje enviado. Gracias por escribirnos.';
+      st.classList.remove('on');void st.offsetWidth;st.classList.add('on');
+      f.reset();
+      setP(perfil);
+    }catch(err){
+      note.textContent=err.message||'No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.';
+      note.classList.add('err');
+      st.classList.remove('on');
+    }finally{
+      if(btn){btn.disabled=false;btn.textContent='Enviar'}
+    }
   });
 }
 }
