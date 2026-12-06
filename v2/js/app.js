@@ -235,7 +235,7 @@ if(vbg&&vsec&&!reduce){vbg.defaultPlaybackRate=.6;vbg.playbackRate=.6;vbg.addEve
 const cur=$('#cur'), curt=$('#curt');
 if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
   let x=-100,y=-100,cx=-100,cy=-100;
-  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const t=e.target.closest('[data-cur]');cur.classList.toggle('big',!!t);if(t&&curt)curt.textContent=t.dataset.cur;cur.classList.toggle('dark',!!e.target.closest('.hero,.subhero,.contact,.guia,.vall,footer,.figs'))});
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const t=e.target.closest('[data-cur]');cur.classList.toggle('big',!!t);if(t&&curt)curt.textContent=t.dataset.cur;cur.classList.toggle('dark',!!e.target.closest('.hero,.subhero,.contact,.guia,.vall,.voices,footer,.figs'))});
   const loop=()=>{cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(loop)};loop();
 } else if(cur)cur.remove();
 

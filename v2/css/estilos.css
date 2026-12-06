@@ -254,16 +254,16 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 @media(max-width:760px){.opt button{grid-template-columns:40px minmax(0,1fr) 44px}.opt .tag{display:none}.opt .inner{grid-template-columns:1fr;padding-left:60px}}
 
 /* 7 · FOUNDERS + FAQ MODAL */
-.voices{background:#EDE6DC}
-.voices .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.2vw,44px);padding-block:clamp(80px,9vw,130px)}
-.quote{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;max-height:760px;width:100%;overflow:hidden;background:#0e0c0c;color:var(--bg)}
+.voices{background:#0d0d0d;color:var(--bg)}
+.voices .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding-block:0}
+.quote{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:clamp(560px,88svh,820px);width:100%;overflow:hidden;background:#0d0d0d;color:var(--bg)}
 .quote .qbg{position:absolute;inset:0;width:100%;height:100%}
-.quote .qbg img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block}
-.quote::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,11,0) 36%,rgba(11,11,11,.48) 60%,rgba(11,11,11,.94) 100%)}
-.quote.placeholder{background:linear-gradient(180deg,#201a18 0%,#120f0e 100%)}
-.quote.placeholder .qph{position:absolute;inset:0 0 42%;display:grid;place-items:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(227,201,168,.42);pointer-events:none}
-.quote .qcopy{position:relative;z-index:2;padding:clamp(26px,3.4vw,44px);text-shadow:0 2px 18px rgba(0,0,0,.55)}
-.quote .mark{font-family:Lora,serif;font-size:96px;line-height:.65;color:var(--sand);opacity:.82;display:block;height:36px;margin-bottom:6px}
+.quote .qbg img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}
+.quote::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(13,13,13,0) 40%,rgba(13,13,13,.52) 64%,rgba(13,13,13,.95) 100%)}
+.quote.placeholder{background:#0d0d0d}
+.quote.placeholder .qph{position:absolute;inset:0 0 42%;display:grid;place-items:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(227,201,168,.35);pointer-events:none}
+.quote .qcopy{position:relative;z-index:2;padding:clamp(28px,3.6vw,48px);text-shadow:0 2px 18px rgba(0,0,0,.65)}
+.quote .mark{font-family:Lora,serif;font-size:96px;line-height:.65;color:var(--sand);opacity:.85;display:block;height:36px;margin-bottom:6px}
 .quote p{font-family:Lora,serif;font-size:clamp(20px,1.9vw,27px);line-height:1.34;margin:0;color:var(--bg);text-wrap:balance}
 .who{display:flex;gap:14px;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(227,201,168,.28)}
 .who b{display:block;font-weight:600;color:var(--bg);font-size:15px}
@@ -286,7 +286,7 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .faq-close:hover{background:var(--wine);border-color:var(--wine);color:var(--bg)}
 .faq-body{padding:8px 26px 26px;overflow-y:auto}
 .faq-body .qa{border-top:0}
-@media(max-width:860px){.voices .wrap{grid-template-columns:1fr}.quote{aspect-ratio:3/4;max-height:none}}
+@media(max-width:860px){.voices .wrap{grid-template-columns:1fr}.quote{height:auto;aspect-ratio:3/4}}
 
 /* 8 · CONTACT: cajetín */
 .contact{background:var(--wine);color:var(--bg);position:relative;overflow:hidden}
