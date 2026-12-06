@@ -253,25 +253,37 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .opt .inner .cta{align-self:end}
 @media(max-width:760px){.opt button{grid-template-columns:40px minmax(0,1fr) 44px}.opt .tag{display:none}.opt .inner{grid-template-columns:1fr;padding-left:60px}}
 
-/* 7 · FOUNDER + FAQ */
+/* 7 · FOUNDERS + FAQ MODAL */
 .voices{background:#EDE6DC}
-.voices .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,7vw,110px);padding-block:clamp(90px,10vw,140px)}
-.quote{position:relative}
-.quote .mark{font-family:Lora,serif;font-size:160px;line-height:.6;color:var(--wine);opacity:.18;display:block;height:60px}
-.quote p{font-family:Lora,serif;font-size:clamp(26px,2.8vw,38px);line-height:1.28;margin:0;color:#2B1A16;text-wrap:balance}
-.who{display:flex;gap:16px;align-items:center;margin-top:30px}
-.who .ph{width:64px;height:64px;border-radius:50%;background:#D9CFC3;display:grid;place-items:center;font-size:10px;color:var(--soft);text-align:center;line-height:1.1}
+.voices .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,88px);padding-block:clamp(90px,10vw,140px)}
+.quote{position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.voices .quote+.quote{border-left:1px solid var(--line);padding-left:clamp(32px,4.5vw,64px)}
+.quote .mark{font-family:Lora,serif;font-size:140px;line-height:.6;color:var(--wine);opacity:.18;display:block;height:52px}
+.quote p{font-family:Lora,serif;font-size:clamp(22px,2.2vw,31px);line-height:1.32;margin:0;color:#2B1A16;text-wrap:balance}
+.who{display:flex;gap:16px;align-items:center;margin-top:32px}
+.who .ph{width:72px;height:72px;border-radius:50%;background:#D9CFC3;display:grid;place-items:center;font-size:11px;color:var(--soft);text-align:center;line-height:1.1;overflow:hidden;flex-shrink:0}
+.who .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .who b{display:block;font-weight:600}
 .who span{font-size:14px;color:var(--soft)}
 .qs h2{font-size:clamp(30px,3vw,40px);margin:0 0 18px;color:var(--wine)}
 .qa{border-top:1px solid var(--ink)}
 .qa details{border-bottom:1px solid var(--line)}
-.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:17px;font-weight:500;align-items:center}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:16.5px;font-weight:500;align-items:center;color:var(--ink)}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"";flex:none;width:12px;height:12px;border-right:1.5px solid var(--wine);border-bottom:1.5px solid var(--wine);transform:rotate(45deg) translate(-2px,-2px);transition:transform .35s var(--ease)}
+.qa summary::after{content:"";flex:none;width:11px;height:11px;border-right:1.5px solid var(--wine);border-bottom:1.5px solid var(--wine);transform:rotate(45deg) translate(-2px,-2px);transition:transform .35s var(--ease)}
 .qa details[open] summary::after{transform:rotate(-135deg)}
-.qa details p{margin:0 0 22px;color:var(--soft);max-width:60ch}
-@media(max-width:860px){.voices .wrap{grid-template-columns:1fr}}
+.qa details p{margin:0 0 20px;color:var(--soft);max-width:60ch;font-size:15px}
+.faq-modal{padding:0;border:1px solid var(--ink);background:var(--paper);color:var(--ink);width:min(92vw,680px);max-height:86svh;overflow:hidden;box-shadow:0 36px 80px -24px rgba(26,8,10,.5)}
+.faq-modal::backdrop{background:rgba(26,8,10,.62);backdrop-filter:blur(4px)}
+.faq-modal[open]{display:flex;flex-direction:column;animation:faq-in .28s var(--ease)}
+@keyframes faq-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.faq-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 26px;border-bottom:1px solid var(--ink);background:var(--bg)}
+.faq-head h2{margin:0;font-family:Lora,Georgia,serif;font-weight:400;font-size:clamp(24px,2.4vw,30px);color:var(--wine);line-height:1.1}
+.faq-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--wine);display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:background .2s,color .2s,border-color .2s}
+.faq-close:hover{background:var(--wine);border-color:var(--wine);color:var(--bg)}
+.faq-body{padding:8px 26px 26px;overflow-y:auto}
+.faq-body .qa{border-top:0}
+@media(max-width:860px){.voices .wrap{grid-template-columns:1fr}.voices .quote+.quote{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:40px}}
 
 /* 8 · CONTACT: cajetín */
 .contact{background:var(--wine);color:var(--bg);position:relative;overflow:hidden}

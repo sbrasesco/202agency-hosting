@@ -47,9 +47,18 @@ if(optsEl&&typeof opts!=='undefined'){
   });
 }
 
+const faqHtml=typeof qs!=='undefined'?qs.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join(''):'';
 const qaEl=$('#qa');
-if(qaEl&&typeof qs!=='undefined'){
-  qaEl.innerHTML=qs.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+if(qaEl&&faqHtml)qaEl.innerHTML=faqHtml;
+const faqTriggers=$$('[data-faq]');
+if(faqTriggers.length&&faqHtml){
+  const dlg=document.createElement('dialog');
+  dlg.className='faq-modal';dlg.id='faq-modal';dlg.setAttribute('aria-labelledby','faq-title');dlg.setAttribute('data-lenis-prevent','');
+  dlg.innerHTML=`<div class="faq-head"><h2 id="faq-title">Preguntas frecuentes</h2><button type="button" class="faq-close" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="faq-body"><div class="qa">${faqHtml}</div></div>`;
+  document.body.appendChild(dlg);
+  dlg.querySelector('.faq-close').addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  faqTriggers.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(!dlg.open)dlg.showModal()}));
 }
 
 // ---------- hero & nav ----------
