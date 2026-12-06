@@ -255,16 +255,19 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 
 /* 7 · FOUNDERS + FAQ MODAL */
 .voices{background:#EDE6DC}
-.voices .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,6vw,88px);padding-block:clamp(90px,10vw,140px)}
-.quote{position:relative;display:flex;flex-direction:column;justify-content:space-between}
-.voices .quote+.quote{border-left:1px solid var(--line);padding-left:clamp(32px,4.5vw,64px)}
-.quote .mark{font-family:Lora,serif;font-size:140px;line-height:.6;color:var(--wine);opacity:.18;display:block;height:52px}
-.quote p{font-family:Lora,serif;font-size:clamp(22px,2.2vw,31px);line-height:1.32;margin:0;color:#2B1A16;text-wrap:balance}
-.who{display:flex;gap:16px;align-items:center;margin-top:32px}
-.who .ph{width:72px;height:72px;border-radius:50%;background:#D9CFC3;display:grid;place-items:center;font-size:11px;color:var(--soft);text-align:center;line-height:1.1;overflow:hidden;flex-shrink:0}
-.who .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.who b{display:block;font-weight:600}
-.who span{font-size:14px;color:var(--soft)}
+.voices .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.2vw,44px);padding-block:clamp(80px,9vw,130px)}
+.quote{position:relative;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;max-height:760px;width:100%;overflow:hidden;background:#0e0c0c;color:var(--bg)}
+.quote .qbg{position:absolute;inset:0;width:100%;height:100%}
+.quote .qbg img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block}
+.quote::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,11,0) 36%,rgba(11,11,11,.48) 60%,rgba(11,11,11,.94) 100%)}
+.quote.placeholder{background:linear-gradient(180deg,#201a18 0%,#120f0e 100%)}
+.quote.placeholder .qph{position:absolute;inset:0 0 42%;display:grid;place-items:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(227,201,168,.42);pointer-events:none}
+.quote .qcopy{position:relative;z-index:2;padding:clamp(26px,3.4vw,44px);text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.quote .mark{font-family:Lora,serif;font-size:96px;line-height:.65;color:var(--sand);opacity:.82;display:block;height:36px;margin-bottom:6px}
+.quote p{font-family:Lora,serif;font-size:clamp(20px,1.9vw,27px);line-height:1.34;margin:0;color:var(--bg);text-wrap:balance}
+.who{display:flex;gap:14px;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(227,201,168,.28)}
+.who b{display:block;font-weight:600;color:var(--bg);font-size:15px}
+.who span{display:block;font-size:13.5px;color:var(--sand);margin-top:2px}
 .qs h2{font-size:clamp(30px,3vw,40px);margin:0 0 18px;color:var(--wine)}
 .qa{border-top:1px solid var(--ink)}
 .qa details{border-bottom:1px solid var(--line)}
@@ -283,7 +286,7 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .faq-close:hover{background:var(--wine);border-color:var(--wine);color:var(--bg)}
 .faq-body{padding:8px 26px 26px;overflow-y:auto}
 .faq-body .qa{border-top:0}
-@media(max-width:860px){.voices .wrap{grid-template-columns:1fr}.voices .quote+.quote{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:40px}}
+@media(max-width:860px){.voices .wrap{grid-template-columns:1fr}.quote{aspect-ratio:3/4;max-height:none}}
 
 /* 8 · CONTACT: cajetín */
 .contact{background:var(--wine);color:var(--bg);position:relative;overflow:hidden}
