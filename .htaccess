@@ -16,6 +16,8 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # NC incluye también /V2, que en Linux no existe como carpeta.
 RewriteRule ^v2$ /v2/ [R=301,L,NC]
 RewriteRule ^v2/index\.html$ /v2/ [R=301,L,NC]
+RewriteRule ^v2/(en|pt)$ /v2/$1/ [R=301,L,NC]
+RewriteRule ^v2/(en|pt)/index\.html$ /v2/$1/ [R=301,L,NC]
 RewriteRule ^v3$ /v3/ [R=301,L,NC]
 RewriteRule ^v3/index\.html$ /v3/ [R=301,L,NC]
 

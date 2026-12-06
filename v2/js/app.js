@@ -1,35 +1,51 @@
-/* 202 Agency · comportamiento de la página (animaciones, scroll, plano, test, formulario).
-   Para cambiar textos no hace falta tocar este archivo: usa js/contenido.js e index.html. */
+/* 202 Agency · comportamiento de la página (animaciones, scroll, plano, test, formulario, idiomas).
+   Para cambiar textos no hace falta tocar este archivo: usa js/contenido.js (ES), js/contenido.en.js (EN) o js/contenido.pt.js (PT) y los HTML de cada idioma. */
 
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const root=document.documentElement.dataset.root||'';
+const U=Object.assign({
+  stage:'Etapa', of:'de', room:'Estancia', planLabel:'202A · Planta general',
+  founded:'Fundación', yearTbd:'[año]', hq:'Sede', cityTbd:'[ciudad]', scope:'Ámbito', scopeVal:'ES · PT',
+  durationHint:'duración orientativa', includes:'Incluye', deliverable:'Entregable', startHere:'Empezar por aquí',
+  faqTitle:'Preguntas frecuentes', close:'Cerrar', selectLang:'Seleccionar idioma',
+  phases:['Boceto','Plano','Showroom','Obra'], sample:'Muestra',
+  pauseVideo:'Pausar vídeo', playVideo:'Reproducir vídeo',
+  brandLabel:'Marca', brandPh:'Nombre de la marca', brandMsgPh:'Qué vendéis y qué buscáis en España y Portugal',
+  proLabel:'Estudio', proPh:'Estudio o empresa', proMsgPh:'Qué marca te interesa y para qué proyecto',
+  roleBrand:'Marca', rolePro:'Profesional',
+  errFields:'Completa tu nombre, un email válido y tu mensaje para enviar.',
+  sending:'Enviando mensaje...', sendingBtn:'Enviando...', sendBtn:'Enviar',
+  sentOk:'Mensaje enviado. Gracias por escribirnos.',
+  sendErr:'No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.'
+}, typeof ui!=='undefined'?ui:{});
 
 // ---------- content ----------
 const sheetPic=(base,cls,alt,bnFile)=>{
   if(bnFile){
     const file=cls==='sk'?bnFile:base;
     const stem=file.replace(/\.[^.]+$/,'');
-    return `<picture><source type="image/webp" srcset="img/${stem}.webp"><img class="${cls}" src="img/${file}" alt="${alt}" loading="lazy" decoding="async" width="1200" height="797"></picture>`;
+    return `<picture><source type="image/webp" srcset="${root}img/${stem}.webp"><img class="${cls}" src="${root}img/${file}" alt="${alt}" loading="lazy" decoding="async" width="1200" height="797"></picture>`;
   }
   if(base.startsWith('lam')){
     const n=cls==='sk'?base+'_s':base;
-    return `<picture><source type="image/avif" srcset="img/${n}-640.avif 640w,img/${n}-768.avif 768w" sizes="(max-width:760px) 90vw,760px"><source type="image/webp" srcset="img/${n}-640.webp 640w,img/${n}-768.webp 768w" sizes="(max-width:760px) 90vw,760px"><img class="${cls}" src="img/${n}.jpg" alt="${alt}" loading="lazy" decoding="async" width="1024" height="768"></picture>`;
+    return `<picture><source type="image/avif" srcset="${root}img/${n}-640.avif 640w,${root}img/${n}-768.avif 768w" sizes="(max-width:760px) 90vw,760px"><source type="image/webp" srcset="${root}img/${n}-640.webp 640w,${root}img/${n}-768.webp 768w" sizes="(max-width:760px) 90vw,760px"><img class="${cls}" src="${root}img/${n}.jpg" alt="${alt}" loading="lazy" decoding="async" width="1024" height="768"></picture>`;
   }
   const n=cls==='sk'?base+'_sketch':base;
-  return `<picture><source type="image/avif" srcset="img/${n}.avif"><source type="image/webp" srcset="img/${n}.webp"><img class="${cls}" src="img/${n}.jpg" alt="${alt}" loading="lazy" decoding="async" width="1024" height="768"></picture>`;
+  return `<picture><source type="image/avif" srcset="${root}img/${n}.avif"><source type="image/webp" srcset="${root}img/${n}.webp"><img class="${cls}" src="${root}img/${n}.jpg" alt="${alt}" loading="lazy" decoding="async" width="1024" height="768"></picture>`;
 };
 const track=$('#track');
 if(track&&typeof sheets!=='undefined'){
-  track.innerHTML=sheets.map((s,i)=>{const code=s[4]||String(i+1), img=s[5]||`lam${i+1}`, bn=s[6]||'';return `<article class="sheet"><div class="ph"><span class="tag">Etapa ${code} de ${sheets.length}</span>${sheetPic(img,'sk','',bn)}${sheetPic(img,'ok',s[3],bn)}</div><div class="cart"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="no">Etapa<b>${code}</b>de ${sheets.length}</div></div></article>`}).join('');
+  track.innerHTML=sheets.map((s,i)=>{const code=s[4]||String(i+1), img=s[5]||`lam${i+1}`, bn=s[6]||'';return `<article class="sheet"><div class="ph"><span class="tag">${U.stage} ${code} ${U.of} ${sheets.length}</span>${sheetPic(img,'sk','',bn)}${sheetPic(img,'ok',s[3],bn)}</div><div class="cart"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="no">${U.stage}<b>${code}</b>${U.of} ${sheets.length}</div></div></article>`}).join('');
 }
 const sheetEls=$$('#track .sheet');
 
 const roomsEl=$('#rooms'), rcard=$('#rcard'), rms=$$('.plan .rm');
 if(roomsEl&&rcard&&typeof rooms!=='undefined'){
   roomsEl.innerHTML=rooms.map((r,i)=>`<button type="button" data-r="${i}" aria-pressed="${!i}">${String(i+1).padStart(2,'0')} · ${r[0]}</button>`).join('');
-  const showRoom=i=>{const r=rooms[i];rcard.innerHTML=`<div class="hd"><span>Estancia ${String(i+1).padStart(2,'0')} de 06</span><span>202A · Planta general</span></div><div class="bd swap"><div class="num">${String(i+1).padStart(2,'0')}</div><h3>${r[0]} · ${r[1]}</h3><p>${r[2]}</p><dl>${r[3].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div><div class="ft"><span>Fundación<b class="tbd">[año]</b></span><span>Sede<b class="tbd">[ciudad]</b></span><span>Ámbito<b>ES · PT</b></span></div>`;
+  const showRoom=i=>{const r=rooms[i];rcard.innerHTML=`<div class="hd"><span>${U.room} ${String(i+1).padStart(2,'0')} ${U.of} 06</span><span>${U.planLabel}</span></div><div class="bd swap"><div class="num">${String(i+1).padStart(2,'0')}</div><h3>${r[0]} · ${r[1]}</h3><p>${r[2]}</p><dl>${r[3].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div><div class="ft"><span>${U.founded}<b class="tbd">${U.yearTbd}</b></span><span>${U.hq}<b class="tbd">${U.cityTbd}</b></span><span>${U.scope}<b>${U.scopeVal}</b></span></div>`;
     rms.forEach(x=>x.classList.toggle('on',x.dataset.r==i));$$('#rooms button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==i))};
   roomsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showRoom(+b.dataset.r)});
   rms.forEach(x=>{x.addEventListener('click',()=>showRoom(+x.dataset.r));x.addEventListener('pointerenter',()=>showRoom(+x.dataset.r))});
@@ -38,7 +54,7 @@ if(roomsEl&&rcard&&typeof rooms!=='undefined'){
 
 const optsEl=$('#opts');
 if(optsEl&&typeof opts!=='undefined'){
-  optsEl.innerHTML=opts.map((o,i)=>`<div class="opt${i?'':' open'} rv"><button type="button" aria-expanded="${!i}" aria-controls="op${i}"><span class="k">${o[0]}</span><h3>${o[1]}</h3><span class="tag">${o[2]} · duración orientativa</span><span class="pm"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1V13M1 7H13"/></svg></span></button><div class="body" id="op${i}"><div><div class="inner"><span></span><div><h4>Incluye</h4><ul>${o[3].map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>Entregable</h4><p>${o[4]}</p></div><a class="btn wine cta" href="marcas.html#contacto">Empezar por aquí</a></div></div></div></div>`).join('');
+  optsEl.innerHTML=opts.map((o,i)=>`<div class="opt${i?'':' open'} rv"><button type="button" aria-expanded="${!i}" aria-controls="op${i}"><span class="k">${o[0]}</span><h3>${o[1]}</h3><span class="tag">${o[2]} · ${U.durationHint}</span><span class="pm"><svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 1V13M1 7H13"/></svg></span></button><div class="body" id="op${i}"><div><div class="inner"><span></span><div><h4>${U.includes}</h4><ul>${o[3].map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>${U.deliverable}</h4><p>${o[4]}</p></div><a class="btn wine cta" href="marcas.html#contacto">${U.startHere}</a></div></div></div></div>`).join('');
   optsEl.addEventListener('click',e=>{
     const b=e.target.closest('.opt button'); if(!b)return;
     const o=b.parentElement, open=!o.classList.contains('open');
@@ -54,7 +70,7 @@ const faqTriggers=$$('[data-faq]');
 if(faqTriggers.length&&faqHtml){
   const dlg=document.createElement('dialog');
   dlg.className='faq-modal';dlg.id='faq-modal';dlg.setAttribute('aria-labelledby','faq-title');dlg.setAttribute('data-lenis-prevent','');
-  dlg.innerHTML=`<div class="faq-head"><h2 id="faq-title">Preguntas frecuentes</h2><button type="button" class="faq-close" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="faq-body"><div class="qa">${faqHtml}</div></div>`;
+  dlg.innerHTML=`<div class="faq-head"><h2 id="faq-title">${U.faqTitle}</h2><button type="button" class="faq-close" aria-label="${U.close}"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="faq-body"><div class="qa">${faqHtml}</div></div>`;
   document.body.appendChild(dlg);
   dlg.querySelector('.faq-close').addEventListener('click',()=>dlg.close());
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -75,23 +91,26 @@ if(burger&&links){
   links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
 }
 
-// ---------- selector de idioma (mismo comportamiento que la web actual) ----------
+// ---------- selector de idioma ----------
 const flags={
   en:`<svg viewBox='0 0 60 40' width='100%' height='100%'><rect width='60' height='40' fill='#012169'/><path d='M0 0l60 40M60 0L0 40' stroke='#fff' stroke-width='8'/><path d='M0 0l60 40M60 0L0 40' stroke='#c8102e' stroke-width='4'/><path d='M30 0v40M0 20h60' stroke='#fff' stroke-width='13'/><path d='M30 0v40M0 20h60' stroke='#c8102e' stroke-width='8'/></svg>`,
   es:`<svg viewBox='0 0 3 2' width='100%' height='100%'><rect width='3' height='2' fill='#c60b1e'/><rect y='0.5' width='3' height='1' fill='#ffc400'/></svg>`,
   pt:`<svg viewBox='0 0 3 2' width='100%' height='100%'><rect width='3' height='2' fill='#da291c'/><rect width='1.2' height='2' fill='#046a38'/><circle cx='1.2' cy='1' r='0.42' fill='#ffe900' stroke='#046a38' stroke-width='0.08'/></svg>`
 };
-const base=location.pathname.startsWith('/v2/')?'/v2/':'/';
+const path=location.pathname;
+const base=path.startsWith('/v2/')?'/v2/':'/';
+const pageFile=path.endsWith('/marcas.html')?'marcas.html':path.endsWith('/profesionales.html')?'profesionales.html':'';
 const langs=[
-  {code:'es',name:'Español',href:base},
-  {code:'en',name:'English',href:'/en/'},
-  {code:'pt',name:'Português',href:'/pt/'}
+  {code:'es',name:'Español',href:base+pageFile},
+  {code:'en',name:'English',href:base+'en/'+pageFile},
+  {code:'pt',name:'Português',href:base+'pt/'+pageFile}
 ];
-const current=location.pathname.startsWith('/en/')?'en':location.pathname.startsWith('/pt/')?'pt':'es';
+const docLang=(document.documentElement.lang||'es').slice(0,2).toLowerCase();
+const current=langs.some(l=>l.code===docLang)?docLang:'es';
 const closeLangs=()=>$$('[data-lang] .lang-menu').forEach(m=>{m.hidden=true;m.previousElementSibling.setAttribute('aria-expanded','false')});
 $$('[data-lang]').forEach(slot=>{
   const cur=langs.find(l=>l.code===current);
-  slot.innerHTML=`<button class="lang-btn" type="button" aria-label="Seleccionar idioma: ${cur.name}" aria-haspopup="menu" aria-expanded="false" title="${cur.name}"><span class="flag" aria-hidden="true">${flags[cur.code]}</span></button><div class="lang-menu" role="menu" hidden>${langs.map(l=>`<a role="menuitem" href="${l.href}"${l.code===current?' aria-current="true"':''}><span class="flag" aria-hidden="true">${flags[l.code]}</span><span>${l.name}</span></a>`).join('')}</div>`;
+  slot.innerHTML=`<button class="lang-btn" type="button" aria-label="${U.selectLang}: ${cur.name}" aria-haspopup="menu" aria-expanded="false" title="${cur.name}"><span class="flag" aria-hidden="true">${flags[cur.code]}</span></button><div class="lang-menu" role="menu" hidden>${langs.map(l=>`<a role="menuitem" href="${l.href}"${l.code===current?' aria-current="true"':''}><span class="flag" aria-hidden="true">${flags[l.code]}</span><span>${l.name}</span></a>`).join('')}</div>`;
   const btn=slot.querySelector('.lang-btn'), menu=slot.querySelector('.lang-menu');
   btn.addEventListener('click',()=>{
     const open=menu.hidden;
@@ -105,7 +124,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-lang]'))closeL
 
 // ---------- scroll scenes ----------
 const travel=$('#travel'), beats=$$('#beats li'), pics=$$('.frame .pic'), closing=$('#closing'), tbn=$('#tbn'), tbt=$('#tbt');
-const phases=['Boceto','Plano','Showroom','Obra'];
+const phases=U.phases;
 const sheetsSec=$('#proceso'), count=$('#count'), prog=$('#prog');
 const wide=()=>innerWidth>760&&!reduce;
 let shStart=0, shEnd=0, shW=760;
@@ -179,9 +198,9 @@ halves.forEach(h=>{h.addEventListener('pointerenter',()=>act(h));h.addEventListe
 // ---------- muestrario ----------
 const chips=$('#chips'), card=$('#mcard');
 if(chips&&card&&typeof mats!=='undefined'){
-  const bg=n=>`image-set(url(img/${n}.avif) type('image/avif'),url(img/${n}.webp) type('image/webp'),url(img/${n}.jpg) type('image/jpeg'))`;
-  const matHtml=(m,i)=>`<div class="big swap" style="background-image:url(img/${m[0]}.jpg);background-image:${bg(m[0])}" data-n="Muestra ${i+1} / ${mats.length}"></div><div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
-  chips.innerHTML=mats.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}"><i style="background-image:url(img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>${m[1]}</button>`).join('');
+  const bg=n=>`image-set(url(${root}img/${n}.avif) type('image/avif'),url(${root}img/${n}.webp) type('image/webp'),url(${root}img/${n}.jpg) type('image/jpeg'))`;
+  const matHtml=(m,i)=>`<div class="big swap" style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}" data-n="${U.sample} ${i+1} / ${mats.length}"></div><div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
+  chips.innerHTML=mats.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}"><i style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>${m[1]}</button>`).join('');
   const showMat=i=>{card.innerHTML=matHtml(mats[i],i);$$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i))};
   chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
   chips.addEventListener('pointerover',e=>{const c=e.target.closest('.chip');if(c&&e.pointerType!=='touch')showMat(+c.dataset.i)});
@@ -202,8 +221,8 @@ if(film&&fbox&&fvid){
   const cuts=[...chap].map(li=>+li.dataset.t);
   let userPaused=false;
   if(fpp)fpp.addEventListener('click',()=>{if(fvid.paused){fvid.play();userPaused=false}else{fvid.pause();userPaused=true}});
-  fvid.addEventListener('play',()=>{if(fico)fico.setAttribute('d','M4 2h3v12H4zM9 2h3v12H9z');if(fpp)fpp.setAttribute('aria-label','Pausar vídeo')});
-  fvid.addEventListener('pause',()=>{if(fico)fico.setAttribute('d','M4 2l10 6-10 6z');if(fpp)fpp.setAttribute('aria-label','Reproducir vídeo')});
+  fvid.addEventListener('play',()=>{if(fico)fico.setAttribute('d','M4 2h3v12H4zM9 2h3v12H9z');if(fpp)fpp.setAttribute('aria-label',U.pauseVideo)});
+  fvid.addEventListener('pause',()=>{if(fico)fico.setAttribute('d','M4 2l10 6-10 6z');if(fpp)fpp.setAttribute('aria-label',U.playVideo)});
   fvid.addEventListener('timeupdate',()=>{const t=fvid.currentTime;let k=0;cuts.forEach((c,i)=>{if(t>=c)k=i});chap.forEach((li,i)=>li.classList.toggle('on',i===k))});
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!userPaused&&!reduce)fvid.play().catch(()=>{});else if(!e.isIntersecting)fvid.pause()}),{threshold:.25}).observe(fbox);
   const filmScene=()=>{if(innerWidth<=760||reduce)return;const r=film.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight)/.75);fbox.style.transform=`scale(${.62+.38*p})`;fbox.style.borderRadius=`${28*(1-p)}px`};
@@ -232,8 +251,8 @@ const form=$('#form');
 if(form){
   const seg=$$('.seg button'), col=$('#f-col'), co=$('#f-co'), msg=$('#f-msg');
   const setP=p=>{seg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));const hp=$('#f-perfil');if(hp)hp.value=p;
-    if(p==='marca'){col.textContent='Marca';co.placeholder='Nombre de la marca';msg.placeholder='Qué vendéis y qué buscáis en España y Portugal'}
-    else{col.textContent='Estudio';co.placeholder='Estudio o empresa';msg.placeholder='Qué marca te interesa y para qué proyecto'}};
+    if(p==='marca'){col.textContent=U.brandLabel;co.placeholder=U.brandPh;msg.placeholder=U.brandMsgPh}
+    else{col.textContent=U.proLabel;co.placeholder=U.proPh;msg.placeholder=U.proMsgPh}};
   seg.forEach(b=>b.addEventListener('click',()=>setP(b.dataset.p)));
   $$('[data-perfil]').forEach(a=>a.addEventListener('click',()=>setP(a.dataset.perfil)));
   if(form.dataset.defaultPerfil)setP(form.dataset.defaultPerfil);
@@ -243,30 +262,30 @@ if(form){
     const name=f.name.value.trim(), company=f.company.value.trim(), email=f.email.value.trim(), message=f.msg.value.trim();
     const perfil=($('#f-perfil')?.value||'marca');
     if(!name||!email||!f.email.checkValidity()||!message){
-      note.textContent='Completa tu nombre, un email válido y tu mensaje para enviar.';
+      note.textContent=U.errFields;
       note.classList.add('err');st.classList.remove('on');return;
     }
     note.classList.remove('err');
-    note.textContent='Enviando mensaje...';
-    if(btn){btn.disabled=true;btn.textContent='Enviando...'}
+    note.textContent=U.sending;
+    if(btn){btn.disabled=true;btn.textContent=U.sendingBtn}
     try{
       const res=await fetch('/api/contact',{
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({name,company,email,role:perfil==='marca'?'Marca':'Profesional',message,privacy:true})
+        body:JSON.stringify({name,company,email,role:perfil==='marca'?U.roleBrand:U.rolePro,message,privacy:true})
       });
       const data=await res.json().catch(()=>({}));
-      if(!res.ok||!data.ok)throw new Error(data.error||'No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.');
-      note.textContent='Mensaje enviado. Gracias por escribirnos.';
+      if(!res.ok||!data.ok)throw new Error(data.error||U.sendErr);
+      note.textContent=U.sentOk;
       st.classList.remove('on');void st.offsetWidth;st.classList.add('on');
       f.reset();
       setP(perfil);
     }catch(err){
-      note.textContent=err.message||'No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.';
+      note.textContent=err.message||U.sendErr;
       note.classList.add('err');
       st.classList.remove('on');
     }finally{
-      if(btn){btn.disabled=false;btn.textContent='Enviar'}
+      if(btn){btn.disabled=false;btn.textContent=U.sendBtn}
     }
   });
 }

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<!-- 202 Agency · English home. Dynamic texts live in ../js/contenido.en.js -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Prototipo en /v2: quitar este noindex cuando la V2 pase a la raíz -->
+<meta name="robots" content="noindex,nofollow">
+<title>202 Agency · Where Brands and Professionals Meet</title>
+<meta name="description" content="202 Agency is a consulting and commercial representation agency connecting international interior design brands with architects, studios and showrooms worldwide.">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/lora-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/inter-400.woff2" crossorigin>
+<link rel="preload" as="image" href="../img/apartment_sketch.webp" type="image/webp" fetchpriority="high">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="../css/estilos.css?v=29">
+</head>
+<body>
+
+<header class="nav" id="nav">
+<div class="wrap">
+<a class="logo" href="#top" aria-label="202 Agency — Home"><picture><source srcset="../img/logo-202a.webp" type="image/webp"><img src="../img/logo-202a.png" alt="202 Agency" width="213" height="92"></picture></a>
+<nav class="links" id="links" aria-label="Main">
+<a href="marcas.html">Brands</a>
+<a href="profesionales.html">Professionals</a>
+<a href="#proceso">How we work</a>
+<a href="#consultoria">Consulting</a>
+<div class="lang-slot" data-lang></div>
+<a class="btn light" href="#contacto">Let's talk</a>
+</nav>
+<div class="lang-slot mobile-lang" data-lang></div>
+<button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+</div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+<div class="layer sketch kb" aria-hidden="true"></div>
+<div class="layer built" aria-hidden="true"></div>
+<div class="shade" aria-hidden="true"></div>
+<div class="layer spot kb" aria-hidden="true"></div>
+<div class="wrap">
+<p class="label in">Consulting &amp; Commercial Agency</p>
+<h1><span class="ln"><span>Where brands</span></span><span class="ln"><span>and professionals</span></span><span class="ln"><span><em>meet.</em></span></span></h1>
+<p class="lead in d2">Connecting brands from around the world with the professionals shaping the future of interiors. Technology extends our reach, allowing us to connect with professionals across every market.</p>
+<div class="ctas in d3">
+<a class="btn light" href="marcas.html">I'm a brand</a>
+<a class="btn ghost" href="profesionales.html">I'm a professional</a>
+</div>
+</div>
+</section>
+
+
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"><span id="curt">View</span></div>
+
+<!-- 1 · two sides -->
+<section class="split" id="lados" aria-label="One House. Two sides of the market.">
+<div class="split-head">
+<div class="wrap">
+<h2 class="serif">One House. Two sides of the market.</h2>
+<p>202 Agency creates value for carefully selected international brands and the professional community shaping interiors across Spain and Portugal.</p>
+</div>
+</div>
+<a class="half act" href="marcas.html" data-cur="Brands">
+<picture><source type="image/webp" srcset="../img/lapiz_bn2.webp"><img src="../img/lapiz_bn2.jpeg" alt="Building market presence for international interior design brands" loading="lazy" decoding="async" width="1600" height="1066"></picture>
+<div class="txt">
+<h3 class="serif"><small>For international brands</small>Building presence</h3>
+<div class="sdesc"><div><p>We help selected international brands develop meaningful market presence through commercial representation, strategic relationships, regional agents and long-term business development.</p></div></div>
+<span class="go">Partner with us <span>→</span></span>
+</div>
+</a>
+<a class="half" href="profesionales.html" data-cur="Studios">
+<picture><source type="image/webp" srcset="../img/presencia_bn.webp"><img src="../img/presencia_bn.jpeg" alt="Interior design space for architects and design professionals" loading="lazy" decoding="async" width="1920" height="990"></picture>
+<div class="txt">
+<h3 class="serif"><small>For professionals</small>Access to carefully selected brands</h3>
+<div class="sdesc"><div><p>We give architects, interior designers, showrooms, developers and hospitality professionals access to distinctive international brands, trusted support and products selected with intention.</p></div></div>
+<span class="go">Explore our brands <span>→</span></span>
+</div>
+</a>
+</section>
+
+<!-- 2 · consulting -->
+<section class="consult" id="consultoria">
+<div class="wrap">
+<div class="top rv"><h2 class="serif">Consulting</h2><p>For brands looking to validate new markets before committing to full commercial representation.</p></div>
+<div id="opts"></div>
+</div>
+</section>
+
+<!-- 3 · process sheets -->
+<section class="sheets" id="proceso">
+<div class="stick">
+<div class="wrap top">
+<h2 class="serif">Five stages,<br>one interlocutor.</h2>
+<p>From brand presentation to after-sales support. <span class="count" id="count">1 / 5</span></p>
+</div>
+<div class="track" id="track"></div>
+</div>
+</section>
+
+<!-- 4 · floor plan -->
+<section class="planta" id="ficha">
+<div class="wrap">
+<div class="planta-head rv"><h2 class="serif">The agency, in plan.</h2><p class="lead">Six rooms, six ways of working for a brand. Step inside each one to see what happens.</p></div>
+<div>
+<div class="plan" id="plan">
+<svg viewBox="0 0 820 590" fill="none" stroke="currentColor" role="img" aria-label="Agency floor plan with six rooms: reception, showroom, studio, archive, office and workshop">
+<g class="fur">
+<path class="draw" pathLength="1" d="M80 205 Q170 168 260 205"/><rect class="draw" pathLength="1" x="72" y="64" width="128" height="34"/><circle class="draw" pathLength="1" cx="236" cy="82" r="16"/>
+<rect class="draw" pathLength="1" x="330" y="72" width="64" height="64"/><ellipse class="draw" pathLength="1" cx="362" cy="104" rx="22" ry="15"/>
+<rect class="draw" pathLength="1" x="466" y="72" width="64" height="64"/><ellipse class="draw" pathLength="1" cx="498" cy="104" rx="22" ry="15"/>
+<rect class="draw" pathLength="1" x="330" y="196" width="64" height="64"/><ellipse class="draw" pathLength="1" cx="362" cy="228" rx="22" ry="15"/>
+<rect class="draw" pathLength="1" x="466" y="196" width="64" height="64"/><ellipse class="draw" pathLength="1" cx="498" cy="228" rx="22" ry="15"/>
+<rect class="draw" pathLength="1" x="592" y="70" width="160" height="56"/><rect class="draw" pathLength="1" x="592" y="176" width="160" height="56"/>
+<circle class="draw" pathLength="1" cx="636" cy="148" r="10"/><circle class="draw" pathLength="1" cx="708" cy="148" r="10"/><circle class="draw" pathLength="1" cx="636" cy="254" r="10"/><circle class="draw" pathLength="1" cx="708" cy="254" r="10"/>
+<path class="draw" pathLength="1" d="M70 300H270M70 336H270M70 372H270M70 408H270M70 444H270"/><path class="draw" pathLength="1" d="M70 296V448M270 296V448"/>
+<rect class="draw" pathLength="1" x="342" y="362" width="116" height="66" rx="6"/>
+<circle class="draw" pathLength="1" cx="370" cy="346" r="9"/><circle class="draw" pathLength="1" cx="430" cy="346" r="9"/><circle class="draw" pathLength="1" cx="370" cy="444" r="9"/><circle class="draw" pathLength="1" cx="430" cy="444" r="9"/>
+<rect class="draw" pathLength="1" x="532" y="330" width="216" height="40"/><rect class="draw" pathLength="1" x="540" y="420" width="44" height="44"/><rect class="draw" pathLength="1" x="594" y="426" width="38" height="38"/><path class="draw" pathLength="1" d="M540 420L584 464M584 420L540 464"/>
+</g>
+<g class="door">
+<path class="draw" pathLength="1" d="M36 110H106A70 70 0 0 1 36 180"/>
+<path class="draw" pathLength="1" d="M300 140H350A50 50 0 0 1 300 190"/>
+<path class="draw" pathLength="1" d="M560 120H610A50 50 0 0 1 560 170"/>
+<path class="draw" pathLength="1" d="M150 260V310A50 50 0 0 0 200 260"/>
+<path class="draw" pathLength="1" d="M380 300V350A50 50 0 0 0 430 300"/>
+<path class="draw" pathLength="1" d="M640 300V350A50 50 0 0 0 690 300"/>
+<path class="draw" pathLength="1" d="M300 360H250A50 50 0 0 0 300 410"/>
+<path class="draw" pathLength="1" d="M500 380H550A50 50 0 0 1 500 430"/>
+</g>
+<path class="wall draw" pathLength="1" d="M36 180V504H784V36H36V110"/>
+<g class="iw">
+<path class="draw" pathLength="1" d="M300 40V140M300 190V360M300 410V500"/>
+<path class="draw" pathLength="1" d="M560 40V120M560 170V300"/>
+<path class="draw" pathLength="1" d="M40 260H150M200 260H300"/>
+<path class="draw" pathLength="1" d="M300 300H380M430 300H640M690 300H780"/>
+<path class="draw" pathLength="1" d="M500 300V380M500 430V500"/>
+</g>
+<g>
+<rect class="rm" data-r="0" x="40" y="40" width="260" height="220"/><rect class="rm" data-r="1" x="300" y="40" width="260" height="260"/><rect class="rm" data-r="2" x="560" y="40" width="220" height="260"/>
+<rect class="rm" data-r="3" x="40" y="260" width="260" height="240"/><rect class="rm" data-r="4" x="300" y="300" width="200" height="200"/><rect class="rm" data-r="5" x="500" y="300" width="280" height="200"/>
+</g>
+<text class="rn" x="124" y="140">01 · ENTRY</text><text class="rl" x="124" y="160">Reception</text>
+<text class="rn" x="430" y="160" text-anchor="middle">02</text><text class="rl" x="430" y="180" text-anchor="middle">Showroom</text>
+<text class="rn" x="770" y="150" text-anchor="end">03</text><text class="rl" x="770" y="170" text-anchor="end">Studio</text>
+<text class="rn" x="70" y="476">04</text><text class="rl" x="70" y="494" dy="-2">Archive</text>
+<text class="rn" x="316" y="482">05</text><text class="rl" x="350" y="482">Office</text>
+<text class="rn" x="660" y="410">06</text><text class="rl" x="660" y="430">Workshop</text>
+<path d="M8 145H26M20 139L26 145L20 151" stroke-width="1.2"/>
+<g stroke-width="1"><path d="M36 540H236M36 534V546M86 536V544M136 534V546M186 536V544M236 534V546"/></g>
+<text class="an" x="36" y="562">0</text><text class="an" x="128" y="562">5 m</text><text class="an" x="226" y="562">10 m</text>
+<g transform="translate(756 548)" stroke-width="1"><circle r="18"/><path d="M0 -14L6 8L0 3L-6 8Z" fill="currentColor"/></g><text class="an" x="752" y="586">N</text>
+<text class="an" x="300" y="562">202A · General plan · conceptual drawing</text>
+</svg>
+</div>
+<div class="rooms" id="rooms" role="group" aria-label="Rooms"></div>
+</div>
+<article class="rcard rv" id="rcard" aria-live="polite"></article>
+</div>
+</section>
+
+<!-- 5 · VALLONE -->
+<section class="vall vall3" id="marcas">
+<video class="vall-bg" id="vbg" src="../video/vallone-bg.mp4" autoplay loop muted playsinline preload="none" aria-hidden="true"></video>
+<div class="vall-shade" aria-hidden="true"></div>
+<div class="vmarq" aria-hidden="true"><svg class="vdefs" aria-hidden="true"><symbol id="vallone-word" viewBox="-4 0 668.5 107.4"><path vector-effect="non-scaling-stroke" d="M90.77,7.36H69.2L45.32,62.81,21.57,7.36H0l45.06,95.76h.52L90.77,7.36Zm43.65-1.67h-.52l-45.57,96h21.56l6.17-14.64h36.2l6.16,14.64H180l-45.57-96Zm-.26,37.87L146.1,71.81H122.22l11.94-28.25Zm89.6-36.2H204.14v94.35H264V84.52H223.76V7.36Zm84.22,0H288.35v94.35h59.81V84.52H308V7.36ZM414,5.69c-27.86,0-48.39,20.66-48.39,49,0,28.13,20.53,48.66,48.39,48.66s48.52-20.53,48.52-48.66c0-28.37-20.78-49-48.52-49Zm0,17.83c16.83,0,28.64,13,28.64,31.2,0,18-11.81,30.83-28.64,30.83S385.4,72.7,385.4,54.72c0-18.23,11.81-31.2,28.63-31.2ZM565.65,7.36H546V60L490.3,5.69h-.51v96h19.62V49.08l55.72,54.3h.52v-96Zm93.84,0h-61v94.35h62V83.88H618.15V62.16H654V45.62H618.15V25.19h41.34V7.36Z"/></symbol></svg><div class="tr" id="vtr"><span><svg viewBox="-4 0 668.5 107.4"><use href="#vallone-word"/></svg></span><span class="o"><svg viewBox="-4 0 668.5 107.4"><use href="#vallone-word"/></svg></span><span><svg viewBox="-4 0 668.5 107.4"><use href="#vallone-word"/></svg></span><span class="o"><svg viewBox="-4 0 668.5 107.4"><use href="#vallone-word"/></svg></span><span><svg viewBox="-4 0 668.5 107.4"><use href="#vallone-word"/></svg></span></div></div>
+<div class="wrap vgrid" id="vgrid">
+<div class="vtext rv">
+<span class="vtag">Partner brand</span>
+<h2 class="vlogo"><svg viewBox="0 0 41.02 40.598" aria-hidden="true" class="vmark"><path d="M8.4 40.6l-.022-.1L0 0h4.908l8.4 40.6zM27.133.157L18.762 40.6h-4.907L22.257 0h4.908zM36.091 40.5L27.709 0h4.909l.02.1 8.382 40.5h-4.908z"/></svg><svg viewBox="0 0 721.42 103.38" role="img" aria-label="VALLONE" class="vword"><path d="M90.77,7.36H69.2L45.32,62.81,21.57,7.36H0l45.06,95.76h.52L90.77,7.36Zm43.65-1.67h-.52l-45.57,96h21.56l6.17-14.64h36.2l6.16,14.64H180l-45.57-96Zm-.26,37.87L146.1,71.81H122.22l11.94-28.25Zm89.6-36.2H204.14v94.35H264V84.52H223.76V7.36Zm84.22,0H288.35v94.35h59.81V84.52H308V7.36ZM414,5.69c-27.86,0-48.39,20.66-48.39,49,0,28.13,20.53,48.66,48.39,48.66s48.52-20.53,48.52-48.66c0-28.37-20.78-49-48.52-49Zm0,17.83c16.83,0,28.64,13,28.64,31.2,0,18-11.81,30.83-28.64,30.83S385.4,72.7,385.4,54.72c0-18.23,11.81-31.2,28.63-31.2ZM565.65,7.36H546V60L490.3,5.69h-.51v96h19.62V49.08l55.72,54.3h.52v-96Zm93.84,0h-61v94.35h62V83.88H618.15V62.16H654V45.62H618.15V25.19h41.34V7.36Zm42-7.36c-11.46,0-19.84,8.76-19.84,20.42s8.38,20.29,19.84,20.29,19.91-8.5,19.91-20.29S712.91,0,701.51,0Zm0,4.38c8.76,0,15.2,7,15.2,16s-6.44,16-15.2,16-15.13-6.82-15.13-16,6.31-16,15.13-16Zm-7.92,4.9V31.11h4.64V23.7h2.83l4.45,7.41h5.34l-5-8.31a6.9,6.9,0,0,0,3.93-6.44c0-4.51-3.6-7.08-7.86-7.08Zm7.92,4.25c2.26,0,3.67.9,3.67,3s-1.41,3-3.67,3h-3.28V13.53Z"/></svg></h2>
+<p>VALLONE brings a refined and contemporary approach to bathroom design. As the first partner brand represented by 202 Agency across Spain and Portugal, it reflects the standards of product, positioning and long-term partnership that define The House.</p>
+<dl>
+<dt>Origin</dt><dd>Germany</dd>
+<dt>Category</dt><dd>Design basins and bathtubs</dd>
+<dt>Territory</dt><dd>Spain &amp; Portugal</dd>
+<dt>For your project</dt><dd>Catalogue, technical data sheet, BIM/CAD and samples</dd>
+</dl>
+<div class="vbtns">
+<a class="btn light" href="https://www.vallone.de/en" target="_blank" rel="noopener noreferrer">Discover VALLONE</a>
+<a class="btn ghost" href="profesionales.html#contacto">Request information</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- READINESS CHECKLIST -->
+<section class="guia" id="guia">
+<div class="wrap">
+<div class="intro rv">
+<h2 class="serif">Is your brand ready to expand into new markets?</h2>
+<p>What an architect or contractor typically asks before specifying an international product. Check what you already have.</p>
+<div class="meter" aria-live="polite"><div class="n" id="score">0<small> / 7</small></div><div class="bar"><i id="sbar"></i></div><p id="smsg">Start checking items and we will tell you where to begin.</p><a class="btn light" href="marcas.html#contacto">Review it with 202 Agency</a></div>
+</div>
+<ul class="checks rv" id="checks"></ul>
+</div>
+</section>
+
+<!-- 7 · founders -->
+<section class="voices">
+<div class="wrap">
+<div class="quote rv">
+<div>
+<span class="mark serif" aria-hidden="true">“</span>
+<p>[Founder quote: why 202 Agency exists and what it promises partner brands, in first person in one or two lines.]</p>
+</div>
+<div class="who"><div class="ph">Photo 1</div><div><b>[Founder name]</b><span>Founder · [years] in the industry · LinkedIn</span></div></div>
+</div>
+<div class="quote rv">
+<div>
+<span class="mark serif" aria-hidden="true">“</span>
+<p>[Co-founder quote: shared vision on interiors, design studios and international brands, in one or two lines.]</p>
+</div>
+<div class="who"><div class="ph">Photo 2</div><div><b>[Co-founder name]</b><span>Co-founder · [years] in the industry · LinkedIn</span></div></div>
+</div>
+</div>
+</section>
+
+<!-- 8 · contact -->
+<section class="contact" id="contacto">
+<div class="wrap">
+<div class="rv">
+<h2 class="serif">Your brand, <em>on the next plan?</em></h2>
+</div>
+<form class="sheetform rv" id="form" name="contacto" method="POST" novalidate>
+<input type="hidden" name="perfil" id="f-perfil" value="marca">
+<div class="hd"><b>Start a project</b><span>Sheet 1 / 1</span></div>
+<div class="seg" role="group" aria-label="Profile">
+<button type="button" data-p="marca" aria-pressed="true">I'm a brand</button>
+<button type="button" data-p="profesional" aria-pressed="false">I'm a professional</button>
+</div>
+<div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" placeholder="Your name"></div>
+<div class="fld"><label for="f-co" id="f-col">Brand</label><input id="f-co" name="company" autocomplete="organization" placeholder="Brand name"></div>
+<div class="fld"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" placeholder="name@company.com"></div>
+<div class="fld"><label for="f-msg">Message</label><textarea id="f-msg" name="msg" rows="3" placeholder="What you make and which markets you want to reach"></textarea></div>
+<div class="send"><p class="note" id="note" role="status">We will get back to you shortly.</p><button class="btn wine" type="submit">Send</button></div>
+<div class="stamp" id="stamp" aria-hidden="true"><span>202A</span><b>Sent</b><span>message received</span></div>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="footer-left">
+<h3>202 Agency</h3>
+<a class="logo-footer" href="#top" aria-label="202 Agency — Home"><picture><source srcset="../img/logo-202a.webp" type="image/webp"><img src="../img/logo-202a.png" alt="202 Agency" width="213" height="92"></picture></a>
+<p style="margin:0;max-width:34ch;color:rgba(255,255,255,.6);font-size:12px;letter-spacing:.1em;text-transform:uppercase">Commercial representation agency for international interior design brands.</p>
+</div>
+<nav class="footer-links" aria-label="Footer navigation">
+<div class="cols">
+<div><h4>Company</h4><a href="#ficha">About</a><a href="#consultoria">Consulting</a><a href="marcas.html">Partner with us</a><a href="#faq" data-faq role="button">FAQ</a></div>
+<div><h4>Brands</h4><a href="#marcas">Our brands</a><a href="marcas.html#contacto">Propose a brand</a></div>
+<div><h4>Links</h4><a href="marcas.html">For brands</a><a href="profesionales.html">For professionals</a><a href="#proceso">How we work</a><a href="profesionales.html#muestrario">Samples</a></div>
+<div><h4>Contact</h4><a href="https://www.linkedin.com/company/202-agency-spain-portugal/home/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span>ES · EN · PT</span></div>
+</div>
+</nav>
+<div class="footer-bottom">
+<div class="legal"><span>© 2026 202 Agency</span><span>Privacy · Legal Notice · Cookies</span></div>
+</div>
+</div>
+</footer>
+<script src="../js/contenido.en.js?v=1"></script>
+<script src="../js/app.js?v=15"></script>
+</body>
+</html>
