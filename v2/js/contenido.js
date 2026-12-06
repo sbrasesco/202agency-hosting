@@ -59,7 +59,7 @@ const checks=[
  ['Marcado CE y Declaración de Prestaciones','Obligatorio para productos de construcción en la UE (Reglamento UE 305/2011).'],
  ['Reacción al fuego (Euroclases)','Clasificación según UNE-EN 13501-1; imprescindible en hoteles y contract.'],
  ['Resbaladicidad para suelos','El Código Técnico (CTE DB-SUA) exige clase 1, 2 o 3 según la zona.'],
- ['Fichas y catálogo en español y portugués','El estudio especifica en su idioma y lo traslada a la constructora.'],
+ ['Fichas y catálogo en inglés, español y portugués','El estudio especifica en su idioma y lo traslada a la constructora.'],
  ['Archivos BIM y CAD descargables','Para incluir el producto directamente en el proyecto.'],
  ['Muestras en menos de una semana','Stock de muestras en la península para no frenar decisiones.'],
  ['Garantía y servicio posventa local','Quién responde en obra si hay una incidencia.']];
