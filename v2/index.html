@@ -12,7 +12,7 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/inter-400.woff2" crossorigin>
 <link rel="preload" as="image" href="img/apartment_sketch.webp" type="image/webp" fetchpriority="high">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="css/estilos.css?v=31">
+<link rel="stylesheet" href="css/estilos.css?v=32">
 </head>
 <body>
 
@@ -196,24 +196,34 @@
 </section>
 
 <!-- 7 · fundadores -->
-<section class="voices">
+<section class="voices" aria-label="Fundadores">
 <div class="wrap">
-<article class="quote rv">
-<picture class="qbg"><source type="image/webp" srcset="img/founder.webp"><img src="img/founder.jpeg" alt="Fundador de 202 Agency" loading="lazy" decoding="async" width="1075" height="1463"></picture>
-<div class="qcopy">
+<div class="vcar" id="vcar" role="region" aria-roledescription="carousel" aria-label="Equipo fundador">
+<div class="vslides">
+<article class="vslide on" aria-hidden="false">
+<div class="vmedia fit-contain"><picture><source type="image/webp" srcset="img/founder.webp"><img src="img/founder.jpeg" alt="Fundador de 202 Agency" loading="lazy" decoding="async" width="1075" height="1463"></picture></div>
+<div class="vcopy">
+<p class="vnum">01 / 02 · Fundador</p>
 <span class="mark serif" aria-hidden="true">“</span>
 <p>[Frase del fundador: por qué existe 202 Agency y qué promete a las marcas, en primera persona y en una o dos líneas.]</p>
 <div class="who"><div><b>[Nombre del fundador]</b><span>Fundador · [años] en el sector · LinkedIn</span></div></div>
 </div>
 </article>
-<article class="quote rv">
-<picture class="qbg"><source type="image/webp" srcset="img/cofounder.webp"><img src="img/cofounder.jpg" alt="Cofundador de 202 Agency" loading="lazy" decoding="async" width="824" height="1024"></picture>
-<div class="qcopy">
+<article class="vslide" aria-hidden="true">
+<div class="vmedia"><picture><source type="image/webp" srcset="img/cofounder.webp"><img src="img/cofounder.jpg" alt="Cofundador de 202 Agency" loading="lazy" decoding="async" width="824" height="1024"></picture></div>
+<div class="vcopy">
+<p class="vnum">02 / 02 · Cofundador</p>
 <span class="mark serif" aria-hidden="true">“</span>
 <p>[Frase del cofundador: la visión sobre el diseño, los estudios y las marcas internacionales, en primera persona y en una o dos líneas.]</p>
 <div class="who"><div><b>[Nombre del cofundador]</b><span>Cofundador · [años] en el sector · LinkedIn</span></div></div>
 </div>
 </article>
+</div>
+<div class="vctrl">
+<div class="vdots" role="tablist" aria-label="Elegir fundador"><button type="button" role="tab" aria-selected="true" aria-label="Fundador"></button><button type="button" role="tab" aria-selected="false" aria-label="Cofundador"></button></div>
+<div class="varrows"><button type="button" data-vprev aria-label="Anterior">←</button><button type="button" data-vnext aria-label="Siguiente">→</button></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -263,6 +273,6 @@
 </div>
 </footer>
 <script src="js/contenido.js?v=14"></script>
-<script src="js/app.js?v=16"></script>
+<script src="js/app.js?v=17"></script>
 </body>
 </html>

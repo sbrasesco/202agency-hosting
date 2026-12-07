@@ -231,6 +231,33 @@ if(film&&fbox&&fvid){
 const vbg=$('#vbg');
 if(vbg&&vsec&&!reduce){vbg.defaultPlaybackRate=.6;vbg.playbackRate=.6;vbg.addEventListener('loadedmetadata',()=>{vbg.playbackRate=.6});new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){vbg.playbackRate=.6;vbg.play().catch(()=>{})}else vbg.pause()}),{rootMargin:'300px 0px'}).observe(vsec)}
 
+// ---------- founders carousel ----------
+const vcar=$('#vcar');
+if(vcar){
+  const vslides=[...vcar.querySelectorAll('.vslide')], vdots=[...vcar.querySelectorAll('.vdots button')];
+  let vi=0, vtimer=null, vvis=false;
+  const vgo=n=>{
+    vi=(n+vslides.length)%vslides.length;
+    vslides.forEach((s,i)=>{const a=i===vi;s.classList.toggle('on',a);s.setAttribute('aria-hidden',a?'false':'true')});
+    vdots.forEach((d,i)=>d.setAttribute('aria-selected',i===vi?'true':'false'));
+  };
+  const vstop=()=>{if(vtimer){clearInterval(vtimer);vtimer=null}};
+  const vstart=()=>{if(reduce||vslides.length<2||!vvis)return;vstop();vtimer=setInterval(()=>vgo(vi+1),7500)};
+  vcar.querySelector('[data-vprev]')?.addEventListener('click',()=>{vgo(vi-1);vstart()});
+  vcar.querySelector('[data-vnext]')?.addEventListener('click',()=>{vgo(vi+1);vstart()});
+  vdots.forEach((d,i)=>d.addEventListener('click',()=>{vgo(i);vstart()}));
+  vcar.addEventListener('pointerenter',vstop);
+  vcar.addEventListener('pointerleave',vstart);
+  vcar.addEventListener('focusin',vstop);
+  vcar.addEventListener('focusout',vstart);
+  vcar.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){vgo(vi-1);vstart()}else if(e.key==='ArrowRight'){vgo(vi+1);vstart()}});
+  let tx0=null;
+  vcar.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
+  vcar.addEventListener('touchend',e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>45){vgo(dx<0?vi+1:vi-1);vstart()}},{passive:true});
+  new IntersectionObserver(es=>es.forEach(e=>{vvis=e.isIntersecting;if(vvis)vstart();else vstop()}),{threshold:.25}).observe(vcar);
+  vgo(0);
+}
+
 // ---------- cursor ----------
 const cur=$('#cur'), curt=$('#curt');
 if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
