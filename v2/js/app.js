@@ -140,6 +140,16 @@ const sizeSheets=()=>{
     sheetsSec.style.height='auto';
   }
 };
+const voicesSec=$('#voices'), vtrack=$('#vtrack');
+const vslides=vtrack?[...vtrack.querySelectorAll('.vslide')]:[], vdots=voicesSec?[...voicesSec.querySelectorAll('.vdots button')]:[];
+if(voicesSec&&vdots.length){
+  vdots.forEach((d,i)=>d.addEventListener('click',()=>{
+    if(!wide())return;
+    const top=voicesSec.getBoundingClientRect().top+scrollY;
+    const targetP=i===0?.06:.94;
+    scrollTo({top:top+targetP*(voicesSec.offsetHeight-innerHeight),behavior:'smooth'});
+  }));
+}
 const vsec=$('#marcas'), vtr=$('#vtr'), tech=$('#tech'), tds=$$('#tech .td');
 tds.forEach(p=>{p.style.strokeDasharray=p.getAttribute('stroke-dasharray')?'':'1';if(!p.getAttribute('stroke-dasharray'))p.style.strokeDashoffset='1'});
 const vScene=()=>{
@@ -178,6 +188,20 @@ const scene=()=>{
       let best=0, dist=1e9;
       sheetEls.forEach((el,i)=>{const b=el.getBoundingClientRect(), d=Math.abs(b.top+b.height/2-target);if(d<dist){dist=d;best=i}});
       setSheet(dist<=band?best:-1, best);
+    }
+  }
+  if(voicesSec&&vtrack&&vslides.length>1){
+    if(wide()){
+      const r=voicesSec.getBoundingClientRect(), p=clamp(-r.top/Math.max(1,r.height-vh));
+      const q=clamp((p-.14)/.72);
+      const maxX=(vslides.length-1)*innerWidth;
+      vtrack.style.transform=`translate3d(${-q*maxX}px,0,0)`;
+      const idx=Math.round(q*(vslides.length-1));
+      vslides.forEach((s,i)=>s.classList.toggle('on',i===idx));
+      vdots.forEach((d,i)=>d.setAttribute('aria-selected',i===idx?'true':'false'));
+    }else{
+      vtrack.style.transform='';
+      vslides.forEach(s=>s.classList.add('on'));
     }
   }
   vScene();
@@ -230,33 +254,6 @@ if(film&&fbox&&fvid){
 }
 const vbg=$('#vbg');
 if(vbg&&vsec&&!reduce){vbg.defaultPlaybackRate=.6;vbg.playbackRate=.6;vbg.addEventListener('loadedmetadata',()=>{vbg.playbackRate=.6});new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){vbg.playbackRate=.6;vbg.play().catch(()=>{})}else vbg.pause()}),{rootMargin:'300px 0px'}).observe(vsec)}
-
-// ---------- founders carousel ----------
-const vcar=$('#vcar');
-if(vcar){
-  const vslides=[...vcar.querySelectorAll('.vslide')], vdots=[...vcar.querySelectorAll('.vdots button')];
-  let vi=0, vtimer=null, vvis=false;
-  const vgo=n=>{
-    vi=(n+vslides.length)%vslides.length;
-    vslides.forEach((s,i)=>{const a=i===vi;s.classList.toggle('on',a);s.setAttribute('aria-hidden',a?'false':'true')});
-    vdots.forEach((d,i)=>d.setAttribute('aria-selected',i===vi?'true':'false'));
-  };
-  const vstop=()=>{if(vtimer){clearInterval(vtimer);vtimer=null}};
-  const vstart=()=>{if(reduce||vslides.length<2||!vvis)return;vstop();vtimer=setInterval(()=>vgo(vi+1),7500)};
-  vcar.querySelector('[data-vprev]')?.addEventListener('click',()=>{vgo(vi-1);vstart()});
-  vcar.querySelector('[data-vnext]')?.addEventListener('click',()=>{vgo(vi+1);vstart()});
-  vdots.forEach((d,i)=>d.addEventListener('click',()=>{vgo(i);vstart()}));
-  vcar.addEventListener('pointerenter',vstop);
-  vcar.addEventListener('pointerleave',vstart);
-  vcar.addEventListener('focusin',vstop);
-  vcar.addEventListener('focusout',vstart);
-  vcar.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){vgo(vi-1);vstart()}else if(e.key==='ArrowRight'){vgo(vi+1);vstart()}});
-  let tx0=null;
-  vcar.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
-  vcar.addEventListener('touchend',e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>45){vgo(dx<0?vi+1:vi-1);vstart()}},{passive:true});
-  new IntersectionObserver(es=>es.forEach(e=>{vvis=e.isIntersecting;if(vvis)vstart();else vstop()}),{threshold:.25}).observe(vcar);
-  vgo(0);
-}
 
 // ---------- cursor ----------
 const cur=$('#cur'), curt=$('#curt');

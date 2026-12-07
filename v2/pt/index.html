@@ -12,7 +12,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-400.woff2" crossorigin>
 <link rel="preload" as="image" href="../img/apartment_sketch.webp" type="image/webp" fetchpriority="high">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="../css/estilos.css?v=32">
+<link rel="stylesheet" href="../css/estilos.css?v=33">
 </head>
 <body>
 
@@ -196,11 +196,11 @@
 </section>
 
 <!-- 7 · fundadores -->
-<section class="voices" aria-label="Fundadores">
+<section class="voices" id="voices" aria-label="Fundadores">
+<div class="vstick">
+<div class="vtrack" id="vtrack">
+<article class="vslide on">
 <div class="wrap">
-<div class="vcar" id="vcar" role="region" aria-roledescription="carousel" aria-label="Equipa fundadora">
-<div class="vslides">
-<article class="vslide on" aria-hidden="false">
 <div class="vmedia fit-contain"><picture><source type="image/webp" srcset="../img/founder.webp"><img src="../img/founder.jpeg" alt="Fundador da 202 Agency" loading="lazy" decoding="async" width="1075" height="1463"></picture></div>
 <div class="vcopy">
 <p class="vnum">01 / 02 · Fundador</p>
@@ -208,8 +208,10 @@
 <p>[Frase do fundador: por que razão existe a 202 Agency e o que promete às marcas, na primeira pessoa, numa ou duas linhas.]</p>
 <div class="who"><div><b>[Nome do fundador]</b><span>Fundador · [anos] no setor · LinkedIn</span></div></div>
 </div>
+</div>
 </article>
-<article class="vslide" aria-hidden="true">
+<article class="vslide">
+<div class="wrap">
 <div class="vmedia"><picture><source type="image/webp" srcset="../img/cofounder.webp"><img src="../img/cofounder.jpg" alt="Cofundador da 202 Agency" loading="lazy" decoding="async" width="824" height="1024"></picture></div>
 <div class="vcopy">
 <p class="vnum">02 / 02 · Cofundador</p>
@@ -217,12 +219,11 @@
 <p>[Frase do cofundador: a visão sobre o design, os estúdios e as marcas internacionais, na primeira pessoa, numa ou duas linhas.]</p>
 <div class="who"><div><b>[Nome do cofundador]</b><span>Cofundador · [anos] no setor · LinkedIn</span></div></div>
 </div>
+</div>
 </article>
 </div>
 <div class="vctrl">
 <div class="vdots" role="tablist" aria-label="Escolher fundador"><button type="button" role="tab" aria-selected="true" aria-label="Fundador"></button><button type="button" role="tab" aria-selected="false" aria-label="Cofundador"></button></div>
-<div class="varrows"><button type="button" data-vprev aria-label="Anterior">←</button><button type="button" data-vnext aria-label="Seguinte">→</button></div>
-</div>
 </div>
 </div>
 </section>
@@ -272,6 +273,6 @@
 </div>
 </footer>
 <script src="../js/contenido.pt.js?v=1"></script>
-<script src="../js/app.js?v=17"></script>
+<script src="../js/app.js?v=18"></script>
 </body>
 </html>
