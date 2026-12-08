@@ -22,18 +22,14 @@ const ui={
   sendErr:'Could not send the message. Please try again later.'
 };
 
-/* PROCESS SHEETS ("Five stages"): [title, text, unused, image alt, stage code, colour image, optional sketch image] */
+/* PROCESS SHEETS ("One point of contact"): [title, text, unused, image alt, stage code, colour image, optional sketch image] */
 const sheets=[
- ['Presentation · Catalogue & pricing','We introduce the brand face-to-face to architecture studios, showrooms and retailers across Spain and Portugal, with full catalogues, trade pricing and local positioning.',
+ ['Presentation','We introduce the brand and its collections in person to studios, showrooms and other interiors professionals. We bring catalogues, samples, technical documentation and price lists so they can assess which products suit their projects.',
   '','Catalogues, trade pricing and samples of international brands presented by 202 Agency','1','catalogue2.jpg','catalogue2_s.jpg'],
- ['Samples & technical documentation','No delays or endless back-and-forth with the factory. We deliver physical samples, technical data sheets, compliance documentation and BIM/CAD files so professionals can specify with confidence.',
-  '','Architect hands holding a marble sample beside a bathroom elevation drawing','2','lam3'],
- ['Orders & quotations','We prepare tailored quotations, resolve technical queries with the studio or showroom and manage the complete order directly with the factory.',
-  '','Interior design project specification managed by 202 Agency','3','livingroom.jpg','livingroom_s.jpg'],
- ['Invoicing & logistics','We invoice directly through 202 Agency and coordinate the full logistics chain from factory to showroom or project site, removing cross-border friction.',
-  '','Logistics coordination and direct invoicing across Europe, Spain and Portugal','4','europe.jpg','europe_s.jpg'],
- ['After-sales service','We stay beside the professional and showroom from start to finish: on-site technical support, warranties, incident resolution and long-term partnership.',
-  '','Interior design showroom in a historic building with two architects and an agent','5','lam2']
+ ['From quotation to delivery','We support the client in their language and coordinate the quotation, order, invoicing and logistics with the manufacturer. We arrange the samples each project requires and follow up until they arrive. We clarify the terms, timings and what each party needs to do, taking into account how business is done in each market.',
+  '','Interior design project specification managed by 202 Agency','2','livingroom.jpg','livingroom_s.jpg'],
+ ['Customer support','After delivery, we remain the client’s point of contact. We answer queries and coordinate technical support, issues and warranty claims with the manufacturer.',
+  '','Interior design showroom in a historic building with two architects and an agent','3','lam2']
 ];
 
 /* FLOOR PLAN ROOMS ("The agency, in plan"): [name, service, description, data rows [label, value]] */

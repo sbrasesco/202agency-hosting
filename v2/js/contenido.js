@@ -12,18 +12,14 @@
      por el dato real y quita el <span ...> y el </span>.
    ============================================================ */
 
-/* LÁMINAS DEL PROCESO (sección «Cinco etapas»): [título, texto, dibujo antiguo sin uso, texto alternativo de la foto, código de etapa, imagen color, imagen B/N opcional]. */
+/* LÁMINAS DEL PROCESO (sección «Un solo interlocutor»): [título, texto, dibujo antiguo sin uso, texto alternativo de la foto, código de etapa, imagen color, imagen boceto opcional]. */
 const sheets=[
- ['Presentación · Catálogo y precios','Llevamos la marca cara a cara al estudio, al showroom y al punto de venta en España y Portugal, con catálogo, tarifas y posicionamiento local.',
+ ['Presentación','Presentamos la marca y sus colecciones en persona a estudios, showrooms y otros profesionales del interiorismo. Llevamos catálogos, muestras, documentación técnica y tarifas para que puedan valorar qué productos encajan en sus proyectos.',
   '','Catálogo, tarifas y muestras de marcas internacionales presentadas por 202 Agency','1','catalogue2.jpg','catalogue2_s.jpg'],
- ['Muestras e información técnica','Sin esperas ni idas y vueltas con fábrica. Entregamos muestras físicas, fichas técnicas, normativa y archivos BIM/CAD para especificar con seguridad.',
-  '','Manos de una arquitecta con una muestra de mármol junto a un alzado de baño','2','lam3'],
- ['Pedido y presupuesto','Preparamos presupuestos a medida, resolvemos dudas técnicas con el estudio o showroom y gestionamos el pedido completo directamente con fábrica.',
-  '','Interior de diseño y especificación de proyecto gestionado por 202 Agency','3','livingroom.jpg','livingroom_s.jpg'],
- ['Facturación y logística','Facturamos nosotros directamente desde 202 Agency y coordinamos toda la logística desde fábrica hasta el showroom o la obra, sin trámites internacionales.',
-  '','Coordinación logística y facturación directa en Europa, España y Portugal','4','europe.jpg','europe_s.jpg'],
- ['Servicio de posventa','Acompañamos al profesional y al showroom desde el inicio hasta el final: soporte técnico en obra, garantías, incidencias y relación a largo plazo.',
-  '','Showroom de interiorismo en un edificio histórico con dos arquitectos y una agente','5','lam2']
+ ['Del presupuesto a la entrega','Acompañamos al cliente en su idioma y coordinamos con el fabricante el presupuesto, el pedido, la facturación y la logística. Gestionamos el envío de las muestras que requiere cada proyecto y hacemos seguimiento hasta su recepción. Aclaramos con ambas partes las condiciones, los plazos y lo que se espera de cada una, teniendo en cuenta la forma de trabajar de cada mercado.',
+  '','Interior de diseño y especificación de proyecto gestionado por 202 Agency','2','livingroom.jpg','livingroom_s.jpg'],
+ ['Atención al cliente','Tras la entrega, seguimos siendo el punto de contacto del cliente. Atendemos sus consultas y coordinamos con el fabricante el soporte técnico, las incidencias y la tramitación de garantías.',
+  '','Showroom de interiorismo en un edificio histórico con dos arquitectos y una agente','3','lam2']
 ];
 
 /* ESTANCIAS DEL PLANO («La agencia, en planta»): [nombre, servicio, descripción, filas de datos [etiqueta, valor]] */
