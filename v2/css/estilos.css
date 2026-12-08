@@ -436,13 +436,14 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .rooms button:focus-visible{outline:2px solid #C08A55;outline-offset:2px}
 .rcard{border:1px solid var(--ink);background:var(--paper);position:sticky;top:96px}
 .rcard .hd{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--ink);font-size:12px;color:var(--soft)}
-.rcard .bd{padding:24px 22px 8px}
+.rcard .bd{padding:24px 22px 18px}
 .rcard .num{font-family:Lora,serif;font-size:64px;line-height:1;color:#C9B49E}
-.rcard h3{font-family:Lora,serif;font-weight:400;font-size:30px;margin:8px 0 10px;color:var(--wine)}
+.rcard h3{font-family:Lora,serif;font-weight:400;font-size:30px;margin:8px 0 12px;color:var(--wine)}
 .rcard p{margin:0 0 18px;color:var(--soft)}
 .rcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--line)}
 .rcard dt,.rcard dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .rcard dt{color:var(--soft);padding-right:18px}.rcard dd{font-weight:500}
+.rcard dl>*:nth-last-child(-n+2){border-bottom:0}
 .rcard .ft{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);font-size:11px;color:var(--soft)}
 .rcard .ft span{padding:10px 12px;border-right:1px solid var(--line)}.rcard .ft span:last-child{border-right:0}
 .rcard .ft b{display:block;color:var(--ink);font-size:13px}

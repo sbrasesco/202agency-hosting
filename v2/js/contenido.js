@@ -24,12 +24,12 @@ const sheets=[
 
 /* ESTANCIAS DEL PLANO («La agencia, en planta»): [nombre, servicio, descripción, filas de datos [etiqueta, valor]] */
 const rooms=[
- ['Recepción','Marcas','Donde empieza todo: conocemos la marca, su producto y su ambición para Iberia.',[['Actividad','Representación comercial de marcas'],['Territorio','España y Portugal'],['Marcas','VALLONE (Alemania)']]],
- ['Showroom','Red comercial','La marca, presente donde se decide: showrooms y agentes en cada zona.',[['Red','<span class="tbd">[N] agentes en [regiones]</span>'],['Showrooms','<span class="tbd">[showrooms asociados]</span>'],['Visitas','Estudios, promotores y hostelería']]],
- ['Estudio','Prescripción','Presentaciones en estudios y acompañamiento hasta que el producto entra en el proyecto.',[['Sectores','Residencial, contract y hostelería'],['Formatos','Presentaciones, muestras, visitas'],['Objetivo','Especificación en proyecto']]],
- ['Archivo','Documentación','Todo lo que un técnico necesita para especificar, en su idioma.',[['Material','Catálogos, fichas técnicas, BIM y CAD'],['Idiomas','<span class="tbd">[idiomas]</span>'],['Normativa','Marcado CE y ensayos exigidos']]],
- ['Despacho','202 Consulting','Análisis, estrategia y dirección comercial para marcas que aún validan el mercado.',[['Opciones','A · Análisis, B · Estrategia, C · Dirección'],['Duración','De 2 semanas a 6 meses o más'],['Entregable','Informe, plan o cartera activa']]],
- ['Taller','Obra y posventa','Ofertas, pedidos, incidencias y soporte técnico hasta la entrega.',[['Respuesta','<span class="tbd">[plazo]</span>'],['Pedidos','Seguimiento hasta la entrega'],['Posventa','Interlocutor local para la obra']]]];
+ ['Recepción','Marcas','Empezamos por conocer la marca, sus colecciones y sus objetivos. A partir de ahí, decidimos juntos dónde tiene sentido crecer y qué apoyo necesita.',[['Actividad','Desarrollo comercial internacional para marcas de interiorismo']]],
+ ['Showroom','Red comercial','Presentamos cada marca a showrooms y socios comerciales que encajan con sus colecciones y su posicionamiento. Acompañamos las primeras conversaciones y damos continuidad a las relaciones que pueden abrir oportunidades en el mercado.',[['Red','Agentes, distribuidores y socios comerciales según la marca y el mercado.'],['Showrooms','Presentación de colecciones y apertura de puntos de venta.'],['Visitas','Reuniones con estudios, promotores y equipos de proyecto.']]],
+ ['Estudio','Prescripción','Acompañamos a arquitectos e interioristas en la elección de materiales y productos para sus proyectos. Presentamos las colecciones, explicamos sus aplicaciones y resolvemos dudas durante la selección y la especificación.',[['Sectores','Residencial y contract'],['Formatos','Presentaciones en estudio, visitas y muestras para proyectos.'],['Objetivo','Ayudar al estudio a especificar el producto, el acabado y el formato adecuados para cada proyecto.']]],
+ ['Archivo','Documentación','',[['Idiomas','Inglés como idioma común.']]],
+ ['Despacho','Dirección comercial','',[['Duración','Ajustada a las necesidades de la marca y del proyecto, según la forma de colaboración acordada.'],['Entregable','Según el encargo, un diagnóstico con recomendaciones, un plan de desarrollo con los primeros contactos o una cartera de oportunidades actualizada e informes mensuales de seguimiento.']]],
+ ['Taller','Pedidos y posventa','Presupuestos, pedidos, incidencias y soporte técnico hasta la entrega.',[['Respuesta','Primera respuesta personal en un máximo de una hora laborable.']]]];
 
 /* FORMAS DE COLABORAR (desplegables A, B, C) */
 const opts=[

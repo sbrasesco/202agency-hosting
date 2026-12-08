@@ -32,14 +32,14 @@ const sheets=[
   '','Interior design showroom in a historic building with two architects and an agent','3','lam2']
 ];
 
-/* FLOOR PLAN ROOMS ("The agency, in plan"): [name, service, description, data rows [label, value]] */
+/* FLOOR PLAN ROOMS ("The agency floor plan"): [name, service, description, data rows [label, value]] */
 const rooms=[
- ['Reception','Brands','Where everything begins: we get to know the brand, its product and its international ambition.',[['Activity','Commercial brand representation'],['Focus','Global · key European & international markets'],['Partner brand','VALLONE (Germany)']]],
- ['Showroom','Commercial network','The brand, present wherever decisions are made: showrooms and regional agents.',[['Network','<span class="tbd">[N] agents across [regions]</span>'],['Showrooms','<span class="tbd">[partner showrooms]</span>'],['Visits','Studios, developers & hospitality']]],
- ['Studio','Specification','In-studio presentations and hands-on support until the product is specified into the project.',[['Sectors','Residential, contract & hospitality'],['Formats','Presentations, samples, studio visits'],['Goal','Project specification']]],
- ['Archive','Documentation','Everything a specifier needs to include your product, ready in their language.',[['Materials','Catalogues, data sheets, BIM & CAD'],['Languages','English, Spanish & Portuguese'],['Compliance','CE marking and required testing']]],
- ['Office','Consulting','Market analysis, entry strategy and commercial direction for brands still validating the market.',[['Options','A · Analysis, B · Strategy, C · Direction'],['Duration','From 2 weeks to 6+ months'],['Deliverable','Report, roadmap or active pipeline']]],
- ['Workshop','Site & after-sales','Quotations, orders, incident handling and technical support right through to delivery.',[['Response','<span class="tbd">[lead time]</span>'],['Orders','End-to-end tracking to delivery'],['After-sales','Local point of contact on site']]]];
+ ['Reception','Brands','We start by getting to know the brand, its collections and its objectives. Together, we then decide where it makes sense to grow and what support the brand needs.',[['Activity','International business development for interiors brands']]],
+ ['Showroom','Sales network','We introduce each brand to showrooms and commercial partners that fit its collections and positioning. We support initial conversations and develop the relationships that can lead to opportunities in the market.',[['Network','Agents, distributors and commercial partners selected for the brand and the market.'],['Showrooms','Collection presentations and opening new points of sale.'],['Visits','Meetings with studios, developers and project teams.']]],
+ ['Studio','Specification','We help architects and interior designers choose materials and products for their projects. We present the collections, explain their applications and answer questions during selection and specification.',[['Sectors','Residential and hospitality'],['Formats','In-studio presentations, visits and project samples.'],['Objective','Help the studio specify the right product, finish and format for each project.']]],
+ ['Archive','Documentation','',[['Languages','English as a common language.']]],
+ ['Office','Commercial management','',[['Duration','Tailored to the needs of the brand and the project, in line with the agreed way of working.'],['Deliverable','Depending on the brief, a commercial assessment with recommendations, a market development plan with initial contacts, or an up-to-date opportunity pipeline and monthly progress reports.']]],
+ ['Workshop','Orders and after-sales support','Quotations, orders, issue resolution and technical support through to delivery.',[['Response','A personal first response within one working hour.']]]];
 
 /* WAYS TO WORK WITH US (accordion A, B, C) */
 const opts=[

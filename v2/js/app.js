@@ -45,7 +45,7 @@ const sheetEls=$$('#track .sheet');
 const roomsEl=$('#rooms'), rcard=$('#rcard'), rms=$$('.plan .rm');
 if(roomsEl&&rcard&&typeof rooms!=='undefined'){
   roomsEl.innerHTML=rooms.map((r,i)=>`<button type="button" data-r="${i}" aria-pressed="${!i}">${String(i+1).padStart(2,'0')} · ${r[0]}</button>`).join('');
-  const showRoom=i=>{const r=rooms[i];rcard.innerHTML=`<div class="hd"><span>${U.room} ${String(i+1).padStart(2,'0')} ${U.of} 06</span><span>${U.planLabel}</span></div><div class="bd swap"><div class="num">${String(i+1).padStart(2,'0')}</div><h3>${r[0]} · ${r[1]}</h3><p>${r[2]}</p><dl>${r[3].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div><div class="ft"><span>${U.founded}<b class="tbd">${U.yearTbd}</b></span><span>${U.hq}<b class="tbd">${U.cityTbd}</b></span><span>${U.scope}<b>${U.scopeVal}</b></span></div>`;
+  const showRoom=i=>{const r=rooms[i];rcard.innerHTML=`<div class="hd"><span>${U.room} ${String(i+1).padStart(2,'0')} ${U.of} 06</span><span>${U.planLabel}</span></div><div class="bd swap"><div class="num">${String(i+1).padStart(2,'0')}</div><h3>${r[0]} · ${r[1]}</h3>${r[2]?`<p>${r[2]}</p>`:''}<dl>${r[3].map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div>`;
     rms.forEach(x=>x.classList.toggle('on',x.dataset.r==i));$$('#rooms button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==i))};
   roomsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showRoom(+b.dataset.r)});
   rms.forEach(x=>{x.addEventListener('click',()=>showRoom(+x.dataset.r));x.addEventListener('pointerenter',()=>showRoom(+x.dataset.r))});
