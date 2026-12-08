@@ -45,11 +45,76 @@ const rooms=[
  ['Office','Consulting','Market analysis, entry strategy and commercial direction for brands still validating the market.',[['Options','A · Analysis, B · Strategy, C · Direction'],['Duration','From 2 weeks to 6+ months'],['Deliverable','Report, roadmap or active pipeline']]],
  ['Workshop','Site & after-sales','Quotations, orders, incident handling and technical support right through to delivery.',[['Response','<span class="tbd">[lead time]</span>'],['Orders','End-to-end tracking to delivery'],['After-sales','Local point of contact on site']]]];
 
-/* CONSULTING ACCORDION: [letter, title, duration, includes list, deliverable] */
+/* WAYS TO WORK WITH US (accordion A, B, C) */
 const opts=[
- ['A','Market Intelligence & Analysis','2–4 weeks',['Competitive landscape and price benchmarks','Distribution channels and specifier profiles','Regional market potential'],'Report and clear recommendation: enter, wait or adjust.'],
- ['B','Market Entry Strategy','4–6 weeks',['Positioning and commercial narrative','Target partners and distributor profiles','Regional priorities and budget'],'12-month commercial plan ready to execute.'],
- ['C','Commercial Direction','From 6 months',['Agenda of studio visits and presentations','Trade fairs and curated studio events','Opportunity pipeline management'],'Active project pipeline and monthly reporting.']];
+ {
+  key:'A',
+  title:'Market Analysis and Strategy',
+  tag:'6 to 8 weeks',
+  intro:'We prioritise markets, assess the brand’s positioning and recommend how to enter.',
+  left:[
+   {title:'Areas of analysis',items:[
+    'Market potential, opportunities, risks and barriers to entry.',
+    'Competitors, key market players and distribution channels.',
+    'Brand positioning and possible routes to market.',
+    'Sales materials. We review digital and printed catalogues, sample sets for presentations and samples for projects. We assess whether they meet the needs of professionals in the market and sales channel in question.'
+   ]}
+  ],
+  deliverable:{title:'Deliverable',paras:[
+   'A commercial assessment with a recommendation on whether to enter the market, adjust the approach or wait. If we recommend moving ahead, the entry plan identifies the priority market, the first channel to pursue and the initial steps.',
+   'The assessment identifies which materials are ready to use, which should be adapted and which need to be prepared first.'
+  ]},
+  duration:{title:'Indicative duration',paras:['6 to 8 weeks.']},
+  cta:'Start here'
+ },
+ {
+  key:'B',
+  title:'Market Development',
+  tag:'8 to 12 weeks',
+  intro:'We take the first steps in the chosen market. We introduce the brand to priority accounts and adjust the commercial approach based on their response.',
+  left:[
+   {title:'Areas of work',items:[
+    'Selecting priority channels and accounts and developing the sales message.',
+    'Initial presentations to studios, showrooms, distributors and other relevant partners, with the right catalogues and samples for each audience.',
+    'Following up on conversations and assessing the opportunities identified.'
+   ]}
+  ],
+  deliverable:{title:'Deliverable',paras:[
+   'A commercial plan identifying priority accounts and channels, with a record of accounts contacted, responses received, opportunities identified and next steps.'
+  ]},
+  duration:{title:'Indicative duration',paras:['8 to 12 weeks for the first round of outreach and follow-up.']},
+  cta:'Start here'
+ },
+ {
+  key:'C',
+  title:'Commercial Execution and Management',
+  tag:'At least 12 months',
+  intro:'We take responsibility for leading and delivering the commercial plan agreed with the brand. We review progress and adjust priorities in response to the market.',
+  left:[
+   {title:'Areas of work',items:[
+    'Prospecting, visits and presentations to priority accounts.',
+    'Choosing where the brand should be visible, who it should reach and what each presence should achieve commercially.',
+    'Coordinating commercial partners and following up on projects and opportunities, including negotiation and support with closing sales within the agreed scope.'
+   ]},
+   {title:'What we agree with the brand',items:[
+    'Which responsibilities 202 Agency will take on and which decisions it can make.',
+    'Which commercial objectives to pursue and how to measure progress against them.',
+    'Which fees, commercial investment and resources the work requires, and what each party will contribute.',
+    'What information the brand will receive to assess progress.',
+    'How long the engagement will last and when we will review the plan.'
+   ]}
+  ],
+  deliverable:{title:'Deliverables',items:[
+   'An up-to-date pipeline of opportunities.',
+   'A monthly report on work completed, progress against objectives, outstanding decisions and next steps. We use digital tools to monitor how the market responds and adjust the commercial plan as we go. The report explains what changed and why.'
+  ]},
+  duration:{title:'Engagement duration',paras:[
+   'The engagement runs for at least 12 months. We agree objectives and review dates from the start. This gives us time to develop the market consistently, support opportunities through the sales cycle and review progress together.',
+   'If the engagement includes market analysis and entry, that work counts towards the contracted period.'
+  ]},
+  cta:'Start here'
+ }
+];
 
 /* FAQ (opened in footer modal): [question, answer] */
 const qs=[

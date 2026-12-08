@@ -35,11 +35,76 @@ const rooms=[
  ['Despacho','202 Consulting','Análisis, estrategia y dirección comercial para marcas que aún validan el mercado.',[['Opciones','A · Análisis, B · Estrategia, C · Dirección'],['Duración','De 2 semanas a 6 meses o más'],['Entregable','Informe, plan o cartera activa']]],
  ['Taller','Obra y posventa','Ofertas, pedidos, incidencias y soporte técnico hasta la entrega.',[['Respuesta','<span class="tbd">[plazo]</span>'],['Pedidos','Seguimiento hasta la entrega'],['Posventa','Interlocutor local para la obra']]]];
 
-/* CONSULTORÍA (desplegables): [letra, título, duración, lista de lo que incluye, entregable] */
+/* FORMAS DE COLABORAR (desplegables A, B, C) */
 const opts=[
- ['A','Análisis de mercado','2–4 semanas',['Competencia y precios de referencia','Canales y perfiles de prescriptor','Potencial por región'],'Informe y recomendación: entrar, esperar o ajustar.'],
- ['B','Estrategia de entrada','4–6 semanas',['Posicionamiento y argumentario','Perfil de socios y distribuidores','Prioridades y presupuesto por región'],'Plan comercial a 12 meses listo para ejecutar.'],
- ['C','Dirección comercial','Desde 6 meses',['Agenda de visitas y presentaciones','Ferias y eventos con estudios','Seguimiento de oportunidades'],'Cartera de proyectos activa e informes mensuales.']];
+ {
+  key:'A',
+  title:'Análisis de Mercado y Estrategia',
+  tag:'De 6 a 8 semanas',
+  intro:'Priorizamos mercados, evaluamos el posicionamiento y recomendamos cómo entrar.',
+  left:[
+   {title:'Áreas de análisis',items:[
+    'Potencial del mercado, oportunidades, riesgos y barreras comerciales.',
+    'Competencia, principales operadores y canales de distribución.',
+    'Posicionamiento de la marca y posibles vías de entrada.',
+    'Materiales de apoyo a la venta. Revisamos los catálogos digitales e impresos, los muestrarios para presentaciones y las muestras para proyectos. Valoramos si responden a lo que necesitan los profesionales del mercado y del canal elegido.'
+   ]}
+  ],
+  deliverable:{title:'Entregable',paras:[
+   'Un diagnóstico comercial con una recomendación sobre si conviene entrar, ajustar el planteamiento o esperar. Si recomendamos avanzar, el plan de entrada concreta qué mercado priorizar, por qué canal empezar y cuáles serían los primeros pasos.',
+   'El diagnóstico indica qué materiales están listos para utilizarse, cuáles conviene adaptar y cuáles hay que preparar primero.'
+  ]},
+  duration:{title:'Duración orientativa',paras:['De 6 a 8 semanas.']},
+  cta:'Empezar por aquí'
+ },
+ {
+  key:'B',
+  title:'Desarrollo de Mercado',
+  tag:'De 8 a 12 semanas',
+  intro:'Damos los primeros pasos en el mercado elegido. Presentamos la marca a las cuentas prioritarias y ajustamos el enfoque comercial según la respuesta que recibimos.',
+  left:[
+   {title:'Áreas de trabajo',items:[
+    'Selección de canales y cuentas prioritarias y preparación del argumentario comercial.',
+    'Primeras presentaciones a estudios, showrooms, distribuidores y otros socios relevantes, con los catálogos y las muestras adecuados para cada interlocutor.',
+    'Seguimiento de las conversaciones y valoración de las oportunidades identificadas.'
+   ]}
+  ],
+  deliverable:{title:'Entregable',paras:[
+   'Un plan comercial con cuentas y canales prioritarios, acompañado de un registro de las cuentas contactadas, las respuestas recibidas, las oportunidades identificadas y los próximos pasos.'
+  ]},
+  duration:{title:'Duración orientativa',paras:['De 8 a 12 semanas para el primer ciclo de contactos y seguimiento.']},
+  cta:'Empezar por aquí'
+ },
+ {
+  key:'C',
+  title:'Ejecución y Dirección Comercial',
+  tag:'Mínimo 12 meses',
+  intro:'Asumimos la dirección y la ejecución del plan comercial acordado con la marca. Revisamos los avances y ajustamos las prioridades según la respuesta del mercado.',
+  left:[
+   {title:'Áreas de trabajo',items:[
+    'Prospección, visitas y presentaciones a las cuentas prioritarias.',
+    'Selección de dónde conviene que la marca esté presente, ante quién y con qué objetivo comercial.',
+    'Coordinación de socios comerciales y seguimiento de proyectos y oportunidades, incluida la negociación y el apoyo al cierre según el alcance acordado.'
+   ]},
+   {title:'Qué acordamos con la marca',items:[
+    'Qué responsabilidades asume 202 Agency y qué decisiones puede tomar.',
+    'Qué objetivos comerciales se persiguen y con qué indicadores se medirán.',
+    'Qué honorarios, inversión en acciones comerciales y recursos requiere el trabajo, y qué aporta cada parte.',
+    'Qué información recibirá la marca para evaluar los avances.',
+    'Cuánto durará la colaboración y en qué momentos se revisará el plan.'
+   ]}
+  ],
+  deliverable:{title:'Entregable',items:[
+   'Una cartera de oportunidades actualizada.',
+   'Un informe mensual con el trabajo realizado, el avance respecto a los objetivos, las decisiones pendientes y los próximos pasos. Con herramientas digitales, seguimos de forma continua la respuesta del mercado y ajustamos el plan comercial. El informe recoge qué cambios hemos hecho y por qué.'
+  ]},
+  duration:{title:'Duración de la colaboración',paras:[
+   'La colaboración se establece por un mínimo de 12 meses, con objetivos y fechas de revisión acordados desde el inicio. Ese periodo permite dar continuidad al desarrollo del mercado, acompañar las oportunidades a lo largo del ciclo de venta y valorar juntos los avances.',
+   'Si el encargo incluye el análisis y la apertura de mercado, ese trabajo forma parte del periodo contratado.'
+  ]},
+  cta:'Empezar por aquí'
+ }
+];
 
 /* PREGUNTAS FRECUENTES: [pregunta, respuesta] */
 const qs=[['¿Qué hace un agente de representación de marcas de interiorismo?','Vende y da soporte a una marca extranjera en un mercado local: busca prescriptores y distribuidores, presenta el producto y acompaña cada proyecto hasta la obra.'],['¿Cómo trabaja 202 Agency con las marcas?','<span class="tbd">[Modelo real: comisión sobre ventas, cuota mensual o mixto, y duración mínima del acuerdo.]</span>'],['Soy interiorista: ¿cómo pido muestras o un catálogo?','Escríbenos con la marca y el proyecto. Enviamos catálogo, ficha técnica y muestras en <span class="tbd">[plazo]</span>.'],['¿Qué zonas cubrís?','Nuestro mercado es el mundo, con foco principal en España, Reino Unido, Italia, Portugal, Emiratos Árabes, EE. UU., Argentina y Brasil.']];
