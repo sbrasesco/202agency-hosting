@@ -115,15 +115,12 @@ const mats=[
  ['sw_piedra','Piedra caliza','Roca sedimentaria de tonos suaves; da continuidad en suelos y paredes.',[['Usos','Pavimentos, revestimientos, baños'],['Cuidado','Sellar en zonas húmedas'],['Pide','Resbaladicidad del acabado si va en suelo']]],
  ['sw_textil','Lino','Fibra natural de textura visible; aporta calidez a tapicerías y cortinas.',[['Usos','Tapicería, cortinas, paneles'],['Cuidado','Se arruga; mezclas para uso intensivo'],['Pide','Certificado de reacción al fuego para contract']]]];
 
-/* TEST «¿Está tu marca lista?»: [requisito, explicación] */
+/* TEMAS «Antes de entrar en un nuevo mercado»: [tema, explicación] */
 const checks=[
- ['Marcado CE y Declaración de Prestaciones','Obligatorio para productos de construcción en la UE (Reglamento UE 305/2011).'],
- ['Reacción al fuego (Euroclases)','Clasificación según UNE-EN 13501-1; imprescindible en hoteles y contract.'],
- ['Resbaladicidad para suelos','El Código Técnico (CTE DB-SUA) exige clase 1, 2 o 3 según la zona.'],
- ['Fichas y catálogo en inglés, español y portugués','El estudio especifica en su idioma y lo traslada a la constructora.'],
- ['Archivos BIM y CAD descargables','Para incluir el producto directamente en el proyecto.'],
- ['Muestras en menos de una semana','Stock de muestras en la península para no frenar decisiones.'],
- ['Garantía y servicio posventa local','Quién responde en obra si hay una incidencia.']];
-
-/* MENSAJES DEL TEST según la puntuación (0, 1-2, 3-4, 5-6, 7) */
-const msgs=['Empieza a marcar y te decimos por dónde empezar.','Hay base, pero falta casi todo lo que pide un prescriptor. Un análisis de mercado (opción A) es el primer paso.','Vas por buen camino. Con una estrategia de entrada (opción B) se cierran los huecos.','Tu marca está casi lista: es momento de hablar de representación.','Lista para especificarse en España y Portugal. Hablemos de representación.'];
+ ['Elegir el mercado y los primeros clientes','Priorizar un mercado y decidir a qué estudios, showrooms o socios dirigirte ayuda a concentrar la inversión comercial.'],
+ ['Definir qué ofrecer y en qué condiciones','Revisar las colecciones, el posicionamiento frente a la competencia y las tarifas permite ajustar la propuesta al mercado.'],
+ ['Revisar los requisitos y la documentación técnica','Preparar las fichas y la documentación que corresponde al producto y al mercado facilita que el profesional lo especifique.'],
+ ['Adaptar los catálogos y materiales de venta','Un catálogo en el idioma del cliente facilita la presentación. Los archivos BIM y CAD, cuando el proyecto los requiere, ayudan al estudio a incorporar el producto a sus planos.'],
+ ['Planificar los muestrarios y las muestras para proyectos','Prever qué llevar a cada presentación y cómo enviar las muestras ayuda al cliente a valorar los acabados a tiempo.'],
+ ['Organizar el proceso del presupuesto a la entrega','Acordar quién prepara el presupuesto, gestiona el pedido, factura y coordina la entrega ayuda a cumplir los plazos del proyecto.'],
+ ['Prever el apoyo técnico y la posventa','Definir quién responde en el idioma del cliente y cómo se gestionan las consultas, las incidencias y las garantías da confianza desde el primer contacto.']];

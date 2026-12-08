@@ -392,8 +392,9 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 /* GUÍA / CHECK */
 .guia{background:var(--wine);color:var(--bg);padding:clamp(90px,11vw,150px) 0}
 .guia .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,6vw,96px);align-items:start}
-.guia h2{font-size:clamp(38px,4.6vw,60px);line-height:1.03;margin:0;max-width:13ch}
-.guia .intro p{color:#D9C7B5;max-width:42ch;margin:22px 0 0}
+.guia h2{font-size:clamp(36px,4.4vw,56px);line-height:1.05;margin:0;max-width:15ch;text-wrap:balance}
+.guia .intro p{color:#D9C7B5;max-width:44ch;margin:22px 0 0}
+.guia-cta{margin-top:34px}
 .meter{margin-top:36px;border-top:1px solid rgba(245,241,234,.2);padding-top:24px}
 .meter .n{font-family:Lora,serif;font-size:clamp(64px,8vw,104px);line-height:1;color:var(--sand)}
 .meter .n small{font-size:.4em;color:#D9C7B5}

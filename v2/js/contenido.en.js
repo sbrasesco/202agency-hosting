@@ -130,15 +130,12 @@ const mats=[
  ['sw_piedra','Limestone','Sedimentary stone in calm, understated tones; creates seamless continuity across floors and walls.',[['Uses','Flooring, wall cladding, bathrooms'],['Care','Seal carefully in wet areas'],['Ask for','Slip-resistance rating when specified for floors']]],
  ['sw_textil','Linen','Natural fibre with tactile weave; adds warmth and softness to upholstery and drapery.',[['Uses','Upholstery, curtains, acoustic panels'],['Care','Creases naturally; consider blends for heavy commercial use'],['Ask for','Fire-reaction certificate for hospitality & contract']]]];
 
-/* READINESS CHECKLIST ("Is your brand ready?"): [requirement, explanation] */
+/* TOPICS ("Before entering a new market"): [topic, explanation] */
 const checks=[
- ['CE marking & Declaration of Performance','Mandatory for construction products in the EU (Regulation EU 305/2011).'],
- ['Reaction to fire (Euroclasses)','Classification under EN 13501-1; essential for hospitality and contract projects.'],
- ['Slip resistance for flooring','Required technical classifications depending on dry, wet or public areas.'],
- ['Data sheets & catalogue in English, Spanish and Portuguese','Studios specify in their working language and pass documentation directly to contractors.'],
- ['Downloadable BIM & CAD files','Ready for architects to integrate straight into their project drawings.'],
- ['Samples delivered within a week','Local sample stock so specification decisions never stall.'],
- ['Local warranty & after-sales support','A clear point of contact on site if any issue arises.']];
-
-/* CHECKLIST SCORE MESSAGES (0, 1-2, 3-4, 5-6, 7) */
-const msgs=['Start checking items and we will tell you where to begin.','There is a foundation, but most of what specifiers ask for is still missing. A market analysis (option A) is the right first step.','You are on the right track. A market entry strategy (option B) closes the remaining gaps.','Your brand is almost ready: it is time to discuss commercial representation.','Ready to be specified internationally. Let us talk about representation.'];
+ ['Choose your market and first customers','Prioritising a market and deciding which studios, showrooms or partners to approach helps you focus your commercial investment.'],
+ ['Decide what to offer and on what terms','Reviewing your collections, competitive positioning and pricing helps you tailor your offer to the market.'],
+ ['Review technical requirements and documentation','Preparing the data sheets and documentation relevant to the product and market makes it easier for professionals to specify it.'],
+ ['Adapt your catalogues and sales materials','A catalogue in the client’s language makes presentations easier. Where the project requires them, BIM and CAD files help the studio add the product to its plans.'],
+ ['Plan sample sets and samples for projects','Planning what to bring to presentations and how to send project samples helps clients assess finishes in time to make a decision.'],
+ ['Organise the process from quotation to delivery','Agreeing who prepares the quotation, handles the order, issues the invoice and coordinates delivery helps keep the project on schedule.'],
+ ['Plan technical and after-sales support','Knowing who will reply in the client’s language and how queries, issues and warranties will be handled builds confidence from the first conversation.']];

@@ -245,7 +245,25 @@ if(chips&&card&&typeof mats!=='undefined'){
 const checksEl=$('#checks');
 if(checksEl&&typeof checks!=='undefined'){
   checksEl.innerHTML=checks.map((c,i)=>`<li><label><input type="checkbox" data-i="${i}"><span style="margin:0"><b>${c[0]}</b><span>${c[1]}</span></span></label></li>`).join('');
-  checksEl.addEventListener('change',()=>{const n=$$('#checks input:checked').length;$('#score').innerHTML=`${n}<small> / 7</small>`;$('#sbar').style.width=(n/7*100)+'%';$('#smsg').textContent=msgs[n===0?0:n<3?1:n<5?2:n<7?3:4]});
+  checksEl.addEventListener('change',()=>{
+    const sc=$('#score'), sb=$('#sbar'), sm=$('#smsg');
+    if(sc&&sb&&sm&&typeof msgs!=='undefined'){
+      const n=$$('#checks input:checked').length;
+      sc.innerHTML=`${n}<small> / ${checks.length}</small>`;
+      sb.style.width=(n/checks.length*100)+'%';
+      sm.textContent=msgs[n===0?0:n<3?1:n<5?2:n<7?3:4];
+    }
+  });
+  const guiaGo=$('#guia-go');
+  if(guiaGo){
+    guiaGo.addEventListener('click',()=>{
+      const picked=$$('#checks input:checked').map(el=>checks[+el.dataset.i]?.[0]).filter(Boolean);
+      try{
+        if(picked.length)sessionStorage.setItem('202a_topics',JSON.stringify(picked));
+        else sessionStorage.removeItem('202a_topics');
+      }catch(_){}
+    });
+  }
 }
 
 // ---------- film ----------
@@ -289,6 +307,17 @@ if(form){
   seg.forEach(b=>b.addEventListener('click',()=>setP(b.dataset.p)));
   $$('[data-perfil]').forEach(a=>a.addEventListener('click',()=>setP(a.dataset.perfil)));
   if(form.dataset.defaultPerfil)setP(form.dataset.defaultPerfil);
+  try{
+    const saved=sessionStorage.getItem('202a_topics');
+    if(saved&&msg&&!msg.value.trim()){
+      const list=JSON.parse(saved);
+      if(Array.isArray(list)&&list.length){
+        const prefix=current==='en'?'Topics to review:\n':current==='pt'?'Temas a rever:\n':'Temas para revisar:\n';
+        msg.value=prefix+list.map(t=>`· ${t}`).join('\n');
+      }
+      sessionStorage.removeItem('202a_topics');
+    }
+  }catch(_){}
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     const f=e.target, note=$('#note'), st=$('#stamp'), btn=f.querySelector('button[type="submit"]');
