@@ -273,9 +273,13 @@ if(chips&&card&&items){
     card.innerHTML=matHtml(items[i],i);
     $$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));
     bgLayers.forEach((el,idx)=>el.classList.toggle('on',idx===i));
-    if(valScroll()&&chips.scrollHeight>chips.clientHeight+2){
-      const actChip=chips.querySelector(`.chip[data-i="${i}"]`);
-      if(actChip)chips.scrollTo({top:Math.max(0,actChip.offsetTop-(chips.clientHeight-actChip.offsetHeight)/2),behavior:'smooth'});
+    if(valScroll()){
+      const maxS=chips.scrollHeight-chips.clientHeight;
+      if(maxS>2){
+        const actChip=chips.querySelector(`.chip[data-i="${i}"]`);
+        const t=i===0?0:i===items.length-1?maxS:actChip?Math.min(maxS,Math.max(0,actChip.offsetTop-(chips.clientHeight-actChip.offsetHeight)/2)):0;
+        chips.scrollTo({top:t,behavior:'smooth'});
+      }
     }
   };
   const lockCard=()=>{
