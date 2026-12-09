@@ -249,7 +249,7 @@ if(chips&&card&&items){
   const muesSec=chips.closest('.mues');
   const muesStick=muesSec?muesSec.querySelector('.mues-stick'):null;
   const bgHost=muesStick||muesSec;
-  const valScroll=()=>isVallone&&muesSec&&muesStick&&innerWidth>960&&innerHeight>620&&!reduce;
+  const valScroll=()=>isVallone&&muesSec&&muesStick&&innerWidth>960&&innerHeight>680&&!reduce;
   const bg=n=>`image-set(url(${root}img/${n}.avif) type('image/avif'),url(${root}img/${n}.webp) type('image/webp'),url(${root}img/${n}.jpg) type('image/jpeg'))`;
   const chipThumb=(m,i)=>{
     if(m[0])return `<i style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>`;
