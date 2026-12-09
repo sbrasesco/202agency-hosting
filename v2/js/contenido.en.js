@@ -29,7 +29,7 @@ const sheets=[
  ['From quotation to delivery','We support the client in their language and coordinate the quotation, order, invoicing and logistics with the manufacturer. We arrange the samples each project requires and follow up until they arrive. We clarify the terms, timings and what each party needs to do, taking into account how business is done in each market.',
   '','Logistics coordination, quotations and delivery managed by 202 Agency','2','europe.jpg','europe_s.jpg'],
  ['Customer support','After delivery, we remain the client’s point of contact. We answer queries and coordinate technical support, issues and warranty claims with the manufacturer.',
-  '','Customer support and showroom guidance by 202 Agency','3','postventa.jpeg','postventa_s.jpg']
+  '','Customer support and showroom guidance by 202 Agency','3','postventa_bn.jpeg','postventa_s.jpg']
 ];
 
 /* FLOOR PLAN ROOMS ("The agency floor plan"): [name, service, description, data rows [label, value]] */

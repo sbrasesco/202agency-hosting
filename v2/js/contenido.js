@@ -19,7 +19,7 @@ const sheets=[
  ['Del presupuesto a la entrega','Acompañamos al cliente en su idioma y coordinamos con el fabricante el presupuesto, el pedido, la facturación y la logística. Gestionamos el envío de las muestras que requiere cada proyecto y hacemos seguimiento hasta su recepción. Aclaramos con ambas partes las condiciones, los plazos y lo que se espera de cada una, teniendo en cuenta la forma de trabajar de cada mercado.',
   '','Coordinación logística, presupuestos y entrega gestionados por 202 Agency','2','europe.jpg','europe_s.jpg'],
  ['Atención al cliente','Desde el inicio somos el punto de contacto del cliente. Atendemos sus consultas y coordinamos con el fabricante el soporte técnico, las incidencias y la tramitación de garantías.',
-  '','Atención al cliente y asesoramiento en showroom de 202 Agency','3','postventa.jpeg','postventa_s.jpg']
+  '','Atención al cliente y asesoramiento en showroom de 202 Agency','3','postventa_bn.jpeg','postventa_s.jpg']
 ];
 
 /* ESTANCIAS DEL PLANO («La agencia, en planta»): [nombre, servicio, descripción, filas de datos [etiqueta, valor]] */
