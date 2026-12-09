@@ -249,7 +249,7 @@ if(chips&&card&&items){
   const muesSec=chips.closest('.mues');
   const muesStick=muesSec?muesSec.querySelector('.mues-stick'):null;
   const bgHost=muesStick||muesSec;
-  const valScroll=()=>isVallone&&muesSec&&muesStick&&innerWidth>960&&innerHeight>680&&!reduce;
+  const valScroll=()=>isVallone&&muesSec&&muesStick&&innerWidth>960&&innerHeight>540&&!reduce;
   const bg=n=>`image-set(url(${root}img/${n}.avif) type('image/avif'),url(${root}img/${n}.webp) type('image/webp'),url(${root}img/${n}.jpg) type('image/jpeg'))`;
   const chipThumb=(m,i)=>{
     if(m[0])return `<i style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>`;
@@ -291,15 +291,14 @@ if(chips&&card&&items){
       if(!valScroll())return;
       const r=muesSec.getBoundingClientRect(), span=Math.max(1,r.height-innerHeight);
       const p=clamp(-r.top/span);
-      const q=clamp((p-.04)/.92);
-      const idx=Math.min(items.length-1,Math.floor(q*items.length));
+      const idx=Math.min(items.length-1,Math.floor(p*items.length));
       showMat(idx);
     };
   }
   const goToCat=idx=>{
     if(valScroll()){
       const top=muesSec.getBoundingClientRect().top+scrollY;
-      const targetP=.04+((idx+.5)/items.length)*.92;
+      const targetP=(idx+.5)/items.length;
       showMat(idx);
       scrollTo({top:top+targetP*Math.max(1,muesSec.offsetHeight-innerHeight),behavior:'smooth'});
     }else{
