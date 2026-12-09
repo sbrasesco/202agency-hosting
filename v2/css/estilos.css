@@ -371,7 +371,7 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .mues .top p{max-width:420px;margin:0;color:var(--soft)}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
 .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.chips.cats{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.chips.cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .chip{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:8px;font-size:13px;color:var(--soft);align-content:start}
 .chip i{display:grid;place-items:center;aspect-ratio:1;background-size:cover;background-position:center;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .25s,color .25s;font-style:normal}
 .chip i.ph-cat{background:var(--bg);color:var(--wine);font-family:Lora,Georgia,serif;font-size:24px;letter-spacing:-.01em}
