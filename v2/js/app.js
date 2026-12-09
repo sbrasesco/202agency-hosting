@@ -337,20 +337,18 @@ if(chips&&card&&items){
       'VALLONE_LOOKBOOK_RIALE.pdf':'cat_riale'
     };
     const mBrand=muesSec?muesSec.querySelector('.mues-brand'):null;
-    let catPrev=null, catPrevImg=null, catPrevCap=null;
+    let catPrev=null, catPrevImg=null;
     if(mBrand){
       catPrev=document.createElement('figure');
       catPrev.className='cat-prev';catPrev.id='cat-prev';catPrev.setAttribute('aria-hidden','true');
-      catPrev.innerHTML='<div class="cat-prev-img"></div><figcaption></figcaption>';
+      catPrev.innerHTML='<div class="cat-prev-img"></div>';
       mBrand.appendChild(catPrev);
       catPrevImg=catPrev.querySelector('.cat-prev-img');
-      catPrevCap=catPrev.querySelector('figcaption');
       const showPrev=btn=>{
         const stem=catPrevMap[btn.dataset.dlFile];
         if(!stem)return;
-        catPrevImg.style.backgroundImage=`url(${root}img/${stem}.jpg)`;
-        catPrevImg.style.backgroundImage=bg(stem);
-        catPrevCap.innerHTML=`<span>${btn.dataset.dlTitle}</span><b>PDF</b>`;
+        catPrevImg.style.backgroundImage=`url(${root}img/${stem}.jpg?v=2)`;
+        catPrevImg.style.backgroundImage=`image-set(url(${root}img/${stem}.avif?v=2) type('image/avif'),url(${root}img/${stem}.webp?v=2) type('image/webp'),url(${root}img/${stem}.jpg?v=2) type('image/jpeg'))`;
         catPrev.classList.add('on');
       };
       const hidePrev=()=>catPrev.classList.remove('on');
