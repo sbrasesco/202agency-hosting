@@ -237,9 +237,8 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .consult-sub p{margin:0;font-size:15px;line-height:1.62;color:var(--soft);max-width:62ch}
 .opt{border-top:1px solid var(--line)}
 .opt:first-of-type{border-top-color:var(--ink)}.opt:last-of-type{border-bottom:1px solid var(--ink)}
-.opt button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) auto 44px;gap:20px;align-items:center;padding:28px 0;transition:padding .4s var(--ease)}
+.opt button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:20px;align-items:center;padding:28px 0;transition:padding .4s var(--ease)}
 .opt button:focus-visible{outline:2px solid #C08A55;outline-offset:4px}
-.opt .k{font-family:Lora,serif;font-size:36px;color:var(--clay)}
 .opt h3{margin:0;font-family:Lora,serif;font-weight:400;font-size:clamp(23px,2.4vw,32px);color:var(--wine);line-height:1.15}
 .opt .tag{font-size:13px;color:var(--soft);white-space:nowrap}
 .opt .pm{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s,border-color .3s}
@@ -249,8 +248,8 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .opt .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
 .opt.open .body{grid-template-rows:1fr}
 .opt .body>div{overflow:hidden}
-.opt .inner{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:20px;padding:0 0 32px}
-.opt .inner.rich{display:block;padding:0 0 36px 84px}
+.opt .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:20px;padding:0 0 32px}
+.opt .inner.rich{display:block;padding:0 0 36px}
 .opt .opt-intro{margin:0 0 26px;font-family:Lora,Georgia,serif;font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--ink);max-width:64ch}
 .opt .opt-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px clamp(28px,4vw,56px);align-items:start}
 .opt .opt-col{display:grid;gap:24px;align-content:start}
@@ -262,7 +261,7 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .opt .opt-cta{margin-top:6px;justify-self:start}
 .opt .inner .cta{align-self:end}
 @media(max-width:900px){.consult .top,.consult-sub,.opt .opt-grid{grid-template-columns:1fr}.opt .inner.rich{padding-left:0}}
-@media(max-width:760px){.opt button{grid-template-columns:40px minmax(0,1fr) 44px}.opt .tag{display:none}.opt .inner{grid-template-columns:1fr;padding-left:0}}
+@media(max-width:760px){.opt button{grid-template-columns:minmax(0,1fr) 44px}.opt .tag{display:none}.opt .inner{grid-template-columns:1fr;padding-left:0}}
 
 /* 7 · FOUNDERS SCROLL CAROUSEL + FAQ MODAL */
 .voices{position:relative;height:220vh;background:#0d0d0d;color:var(--bg)}
