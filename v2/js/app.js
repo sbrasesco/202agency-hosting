@@ -251,11 +251,21 @@ if(chips&&card&&items){
   };
   const matHtml=(m,i)=>`${bigThumb(m,i)}<div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
   chips.innerHTML=items.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}">${chipThumb(m,i)}${m[1]}</button>`).join('');
-  const showMat=i=>{card.innerHTML=matHtml(items[i],i);$$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i))};
+  let curMat=0;
+  const showMat=i=>{curMat=i;card.innerHTML=matHtml(items[i],i);$$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i))};
+  const lockCard=()=>{
+    card.style.minHeight='';
+    let maxH=0;
+    items.forEach((m,i)=>{card.innerHTML=matHtml(m,i);const h=Math.ceil(card.getBoundingClientRect().height);if(h>maxH)maxH=h});
+    card.style.minHeight=maxH+'px';
+    showMat(curMat);
+  };
   chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
   chips.addEventListener('pointerover',e=>{const c=e.target.closest('.chip');if(c&&e.pointerType!=='touch')showMat(+c.dataset.i)});
   chips.addEventListener('focusin',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
-  showMat(0);
+  lockCard();
+  addEventListener('resize',lockCard);
+  document.fonts?.ready.then(lockCard);
 }
 
 // ---------- guía ----------
