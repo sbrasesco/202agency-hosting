@@ -38,7 +38,7 @@ const sheetPic=(base,cls,alt,bnFile)=>{
 };
 const track=$('#track');
 if(track&&typeof sheets!=='undefined'){
-  track.innerHTML=sheets.map((s,i)=>{const code=s[4]||String(i+1), img=s[5]||`lam${i+1}`, bn=s[6]||'';return `<article class="sheet"><div class="ph"><span class="tag">${U.stage} ${code} ${U.of} ${sheets.length}</span>${sheetPic(img,'sk','',bn)}${sheetPic(img,'ok',s[3],bn)}</div><div class="cart"><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="no">${U.stage}<b>${code}</b>${U.of} ${sheets.length}</div></div></article>`}).join('');
+  track.innerHTML=sheets.map((s,i)=>{const code=s[4]||String(i+1), img=s[5]||`lam${i+1}`, bn=s[6]||'';return `<article class="sheet"><div class="ph"><h3 class="tag">${s[0]}</h3>${sheetPic(img,'sk','',bn)}${sheetPic(img,'ok',s[3],bn)}</div><div class="cart"><div><p>${s[1]}</p></div><div class="no">${U.stage}<b>${code}</b>${U.of} ${sheets.length}</div></div></article>`}).join('');
 }
 const sheetEls=$$('#track .sheet');
 
