@@ -27,7 +27,7 @@ const sheets=[
  ['Presentation','We introduce the brand and its collections in person to studios, showrooms and other interiors professionals. We bring catalogues, samples, technical documentation and price lists so they can assess which products suit their projects.',
   '','Catalogues, trade pricing and samples of international brands presented by 202 Agency','1','catalogue2.jpg','catalogue2_s.jpg'],
  ['From quotation to delivery','We support the client in their language and coordinate the quotation, order, invoicing and logistics with the manufacturer. We arrange the samples each project requires and follow up until they arrive. We clarify the terms, timings and what each party needs to do, taking into account how business is done in each market.',
-  '','Interior design project specification managed by 202 Agency','2','livingroom.jpg','livingroom_s.jpg'],
+  '','Logistics coordination, quotations and delivery managed by 202 Agency','2','europe.jpg','europe_s.jpg'],
  ['Customer support','After delivery, we remain the client’s point of contact. We answer queries and coordinate technical support, issues and warranty claims with the manufacturer.',
   '','Interior design showroom in a historic building with two architects and an agent','3','lam2']
 ];
