@@ -176,6 +176,7 @@ const vScene=()=>{
   const vh=innerHeight,r=vsec.getBoundingClientRect();const p=clamp((vh-r.top)/(r.height+vh));vtr.style.transform=`translate3d(${-p*45}%,0,0)`;
   if(tech){const t=tech.getBoundingClientRect(), q=reduce?1:clamp((vh*.95-t.top)/(t.height*.85));tds.forEach((d,i)=>{if(!d.getAttribute('stroke-dasharray'))d.style.strokeDashoffset=String(1-clamp(q*1.6-i*.025))})}
 };
+let muesScene=null;
 let ticking=false;
 const scene=()=>{
   ticking=false;
@@ -223,6 +224,7 @@ const scene=()=>{
       vslides.forEach(s=>s.classList.add('on'));
     }
   }
+  if(muesScene)muesScene();
   vScene();
 };
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(scene)}},{passive:true});
@@ -245,22 +247,25 @@ const isVallone=chips&&chips.dataset.source==='vallone';
 const items=isVallone?(typeof valloneCats!=='undefined'?valloneCats:null):(typeof mats!=='undefined'?mats:null);
 if(chips&&card&&items){
   const muesSec=chips.closest('.mues');
+  const muesStick=muesSec?muesSec.querySelector('.mues-stick'):null;
+  const bgHost=muesStick||muesSec;
+  const valScroll=()=>isVallone&&muesSec&&muesStick&&innerWidth>960&&innerHeight>620&&!reduce;
   const bg=n=>`image-set(url(${root}img/${n}.avif) type('image/avif'),url(${root}img/${n}.webp) type('image/webp'),url(${root}img/${n}.jpg) type('image/jpeg'))`;
   const chipThumb=(m,i)=>{
     if(m[0])return `<i style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>`;
     return `<i class="ph-cat" aria-hidden="true">${String(i+1).padStart(2,'0')}</i>`;
   };
   let bgLayers=[];
-  if(muesSec){
+  if(bgHost){
     const bgWrap=document.createElement('div');
     bgWrap.className='mues-bg';bgWrap.setAttribute('aria-hidden','true');
     bgWrap.innerHTML=items.map((m,i)=>m[0]?`<div class="mues-bg-img${!i?' on':''}" style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></div>`:`<div class="mues-bg-img${!i?' on':''}"></div>`).join('');
-    muesSec.prepend(bgWrap);
+    bgHost.prepend(bgWrap);
     bgLayers=[...bgWrap.querySelectorAll('.mues-bg-img')];
   }
   const dlIco=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M2.5 13.5h11"/></svg>`;
   const matHtml=(m,i)=>`<div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${m[4]&&m[4].length?`<div class="cat-dls">${m[4].map(d=>`<button type="button" class="dl-btn" data-dl-title="${d[0]}" data-dl-file="${d[1]||''}" data-dl-cat="${m[1]}">${dlIco}<span>${d[0]}</span></button>`).join('')}</div>`:''}</div>`;
-  chips.innerHTML=items.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}">${chipThumb(m,i)}${m[1]}</button>`).join('');
+  chips.innerHTML=items.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}">${chipThumb(m,i)}<span>${m[1]}</span></button>`).join('');
   let curMat=-1;
   const showMat=(i,force)=>{
     if(!force&&i===curMat)return;
@@ -268,6 +273,10 @@ if(chips&&card&&items){
     card.innerHTML=matHtml(items[i],i);
     $$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));
     bgLayers.forEach((el,idx)=>el.classList.toggle('on',idx===i));
+    if(valScroll()&&chips.scrollHeight>chips.clientHeight+2){
+      const actChip=chips.querySelector(`.chip[data-i="${i}"]`);
+      if(actChip)chips.scrollTo({top:Math.max(0,actChip.offsetTop-(chips.clientHeight-actChip.offsetHeight)/2),behavior:'smooth'});
+    }
   };
   const lockCard=()=>{
     const active=curMat<0?0:curMat;
@@ -277,10 +286,33 @@ if(chips&&card&&items){
     card.style.minHeight=maxH+'px';
     showMat(active,true);
   };
-  chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
-  chips.addEventListener('pointerover',e=>{const c=e.target.closest('.chip');if(c&&e.pointerType!=='touch')showMat(+c.dataset.i)});
-  chips.addEventListener('focusin',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
+  if(isVallone&&muesSec&&muesStick){
+    muesScene=()=>{
+      if(!valScroll())return;
+      const r=muesSec.getBoundingClientRect(), span=Math.max(1,r.height-innerHeight);
+      const p=clamp(-r.top/span);
+      const q=clamp((p-.04)/.92);
+      const idx=Math.min(items.length-1,Math.floor(q*items.length));
+      showMat(idx);
+    };
+  }
+  const goToCat=idx=>{
+    if(valScroll()){
+      const top=muesSec.getBoundingClientRect().top+scrollY;
+      const targetP=.04+((idx+.5)/items.length)*.92;
+      showMat(idx);
+      scrollTo({top:top+targetP*Math.max(1,muesSec.offsetHeight-innerHeight),behavior:'smooth'});
+    }else{
+      showMat(idx);
+    }
+  };
+  chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)goToCat(+c.dataset.i)});
+  if(!isVallone){
+    chips.addEventListener('pointerover',e=>{const c=e.target.closest('.chip');if(c&&e.pointerType!=='touch')showMat(+c.dataset.i)});
+    chips.addEventListener('focusin',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
+  }
   lockCard();
+  if(muesScene)muesScene();
   addEventListener('resize',lockCard);
   document.fonts?.ready.then(lockCard);
   if(isVallone){
