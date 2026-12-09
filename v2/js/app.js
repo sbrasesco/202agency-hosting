@@ -244,28 +244,38 @@ const chips=$('#chips'), card=$('#mcard');
 const isVallone=chips&&chips.dataset.source==='vallone';
 const items=isVallone?(typeof valloneCats!=='undefined'?valloneCats:null):(typeof mats!=='undefined'?mats:null);
 if(chips&&card&&items){
-  const badgePrefix=isVallone?'VALLONE':U.sample;
+  const muesSec=chips.closest('.mues');
   const bg=n=>`image-set(url(${root}img/${n}.avif) type('image/avif'),url(${root}img/${n}.webp) type('image/webp'),url(${root}img/${n}.jpg) type('image/jpeg'))`;
   const chipThumb=(m,i)=>{
     if(m[0])return `<i style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>`;
     return `<i class="ph-cat" aria-hidden="true">${String(i+1).padStart(2,'0')}</i>`;
   };
-  const bigThumb=(m,i)=>{
-    const dn=`${badgePrefix} · ${String(i+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;
-    if(m[0])return `<div class="big swap" style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}" data-n="${dn}"></div>`;
-    return `<div class="big ph-cat swap" data-n="${dn}"><span>${String(i+1).padStart(2,'0')}</span></div>`;
-  };
+  let bgLayers=[];
+  if(muesSec){
+    const bgWrap=document.createElement('div');
+    bgWrap.className='mues-bg';bgWrap.setAttribute('aria-hidden','true');
+    bgWrap.innerHTML=items.map((m,i)=>m[0]?`<div class="mues-bg-img${!i?' on':''}" style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></div>`:`<div class="mues-bg-img${!i?' on':''}"></div>`).join('');
+    muesSec.prepend(bgWrap);
+    bgLayers=[...bgWrap.querySelectorAll('.mues-bg-img')];
+  }
   const dlIco=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M2.5 13.5h11"/></svg>`;
-  const matHtml=(m,i)=>`${bigThumb(m,i)}<div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${m[4]&&m[4].length?`<div class="cat-dls">${m[4].map(d=>`<button type="button" class="dl-btn" data-dl-title="${d[0]}" data-dl-file="${d[1]||''}" data-dl-cat="${m[1]}">${dlIco}<span>${d[0]}</span></button>`).join('')}</div>`:''}</div>`;
+  const matHtml=(m,i)=>`<div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${m[4]&&m[4].length?`<div class="cat-dls">${m[4].map(d=>`<button type="button" class="dl-btn" data-dl-title="${d[0]}" data-dl-file="${d[1]||''}" data-dl-cat="${m[1]}">${dlIco}<span>${d[0]}</span></button>`).join('')}</div>`:''}</div>`;
   chips.innerHTML=items.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}">${chipThumb(m,i)}${m[1]}</button>`).join('');
-  let curMat=0;
-  const showMat=i=>{curMat=i;card.innerHTML=matHtml(items[i],i);$$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i))};
+  let curMat=-1;
+  const showMat=(i,force)=>{
+    if(!force&&i===curMat)return;
+    curMat=i;
+    card.innerHTML=matHtml(items[i],i);
+    $$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));
+    bgLayers.forEach((el,idx)=>el.classList.toggle('on',idx===i));
+  };
   const lockCard=()=>{
+    const active=curMat<0?0:curMat;
     card.style.minHeight='';
     let maxH=0;
     items.forEach((m,i)=>{card.innerHTML=matHtml(m,i);const h=Math.ceil(card.getBoundingClientRect().height);if(h>maxH)maxH=h});
     card.style.minHeight=maxH+'px';
-    showMat(curMat);
+    showMat(active,true);
   };
   chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
   chips.addEventListener('pointerover',e=>{const c=e.target.closest('.chip');if(c&&e.pointerType!=='touch')showMat(+c.dataset.i)});
@@ -367,7 +377,7 @@ if(vbg&&vsec&&!reduce){vbg.defaultPlaybackRate=.6;vbg.playbackRate=.6;vbg.addEve
 const cur=$('#cur'), curt=$('#curt');
 if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
   let x=-100,y=-100,cx=-100,cy=-100;
-  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const t=e.target.closest('[data-cur]');cur.classList.toggle('big',!!t);if(t&&curt)curt.textContent=t.dataset.cur;cur.classList.toggle('dark',!!e.target.closest('.hero,.subhero,.contact,.guia,.vall,.voices,footer,.figs'))});
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const t=e.target.closest('[data-cur]');cur.classList.toggle('big',!!t);if(t&&curt)curt.textContent=t.dataset.cur;cur.classList.toggle('dark',!!e.target.closest('.hero,.subhero,.mues,.contact,.guia,.vall,.voices,footer,.figs'))});
   const loop=()=>{cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(loop)};loop();
 } else if(cur)cur.remove();
 
