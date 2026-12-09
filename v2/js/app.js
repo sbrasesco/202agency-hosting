@@ -233,13 +233,25 @@ const halves=$$('.half');
 const act=h=>halves.forEach(x=>x.classList.toggle('act',x===h));
 halves.forEach(h=>{h.addEventListener('pointerenter',()=>act(h));h.addEventListener('focus',()=>act(h))});
 
-// ---------- muestrario ----------
+// ---------- muestrario / catálogo ----------
 const chips=$('#chips'), card=$('#mcard');
-if(chips&&card&&typeof mats!=='undefined'){
+const isVallone=chips&&chips.dataset.source==='vallone';
+const items=isVallone?(typeof valloneCats!=='undefined'?valloneCats:null):(typeof mats!=='undefined'?mats:null);
+if(chips&&card&&items){
+  const badgePrefix=isVallone?'VALLONE':U.sample;
   const bg=n=>`image-set(url(${root}img/${n}.avif) type('image/avif'),url(${root}img/${n}.webp) type('image/webp'),url(${root}img/${n}.jpg) type('image/jpeg'))`;
-  const matHtml=(m,i)=>`<div class="big swap" style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}" data-n="${U.sample} ${i+1} / ${mats.length}"></div><div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
-  chips.innerHTML=mats.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}"><i style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>${m[1]}</button>`).join('');
-  const showMat=i=>{card.innerHTML=matHtml(mats[i],i);$$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i))};
+  const chipThumb=(m,i)=>{
+    if(m[0])return `<i style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>`;
+    return `<i class="ph-cat" aria-hidden="true">${String(i+1).padStart(2,'0')}</i>`;
+  };
+  const bigThumb=(m,i)=>{
+    const dn=`${badgePrefix} · ${String(i+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;
+    if(m[0])return `<div class="big swap" style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}" data-n="${dn}"></div>`;
+    return `<div class="big ph-cat swap" data-n="${dn}"><span>${String(i+1).padStart(2,'0')}</span></div>`;
+  };
+  const matHtml=(m,i)=>`${bigThumb(m,i)}<div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
+  chips.innerHTML=items.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}">${chipThumb(m,i)}${m[1]}</button>`).join('');
+  const showMat=i=>{card.innerHTML=matHtml(items[i],i);$$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i))};
   chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
   chips.addEventListener('pointerover',e=>{const c=e.target.closest('.chip');if(c&&e.pointerType!=='touch')showMat(+c.dataset.i)});
   chips.addEventListener('focusin',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
