@@ -271,6 +271,7 @@ if(chips&&card&&items){
     if(!force&&i===curMat)return;
     curMat=i;
     card.innerHTML=matHtml(items[i],i);
+    const cp=$('#cat-prev');if(cp)cp.classList.remove('on');
     $$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));
     bgLayers.forEach((el,idx)=>el.classList.toggle('on',idx===i));
     if(valScroll()){
@@ -319,6 +320,45 @@ if(chips&&card&&items){
   addEventListener('resize',lockCard);
   document.fonts?.ready.then(lockCard);
   if(isVallone){
+    const catPrevMap={
+      'VALLONE_LOOKBOOK_EN.pdf':'cat_general',
+      'KATALOG-ATELIER-WEB.pdf':'cat_atelier',
+      'VALLONE-LOOKBOOK-COMO.pdf':'cat_como',
+      'VALLONE_LOOKBOOK_MAREA_EN.pdf':'cat_marea',
+      'VALLONE_LOOKBOOK_NOYA.pdf':'cat_noya',
+      'VALLONE_LOOKBOOK_WC.pdf':'cat_wc',
+      'VALLONE_APUA_LOOKBOOK_EN.pdf':'cat_apua',
+      'VALLONE_LOOKBOOK_MASSWASCHTISCHE.pdf':'cat_mwt',
+      'VALLONE_LOOKBOOK_LITHO.pdf':'cat_litho',
+      'VALLONE_LOOKBOOK_AURE.pdf':'cat_aure',
+      'VALLONE_LOOBOOK_EXALT.pdf':'cat_exalt',
+      'VALLONE_LOOKBOOK_LAX.pdf':'cat_lax',
+      'VALLONE_LOOKBOOK_TREMEZZO.pdf':'cat_tremezzo',
+      'VALLONE_LOOKBOOK_RIALE.pdf':'cat_riale'
+    };
+    const mBrand=muesSec?muesSec.querySelector('.mues-brand'):null;
+    let catPrev=null, catPrevImg=null, catPrevCap=null;
+    if(mBrand){
+      catPrev=document.createElement('figure');
+      catPrev.className='cat-prev';catPrev.id='cat-prev';catPrev.setAttribute('aria-hidden','true');
+      catPrev.innerHTML='<div class="cat-prev-img"></div><figcaption></figcaption>';
+      mBrand.appendChild(catPrev);
+      catPrevImg=catPrev.querySelector('.cat-prev-img');
+      catPrevCap=catPrev.querySelector('figcaption');
+      const showPrev=btn=>{
+        const stem=catPrevMap[btn.dataset.dlFile];
+        if(!stem)return;
+        catPrevImg.style.backgroundImage=`url(${root}img/${stem}.jpg)`;
+        catPrevImg.style.backgroundImage=bg(stem);
+        catPrevCap.innerHTML=`<span>${btn.dataset.dlTitle}</span><b>PDF</b>`;
+        catPrev.classList.add('on');
+      };
+      const hidePrev=()=>catPrev.classList.remove('on');
+      card.addEventListener('pointerover',e=>{const b=e.target.closest('.dl-btn');if(b&&e.pointerType!=='touch')showPrev(b)});
+      card.addEventListener('pointerout',e=>{const b=e.target.closest('.dl-btn');if(b&&(!e.relatedTarget||!e.relatedTarget.closest('.dl-btn')))hidePrev()});
+      card.addEventListener('focusin',e=>{const b=e.target.closest('.dl-btn');if(b)showPrev(b)});
+      card.addEventListener('focusout',e=>{const b=e.target.closest('.dl-btn');if(b&&(!e.relatedTarget||!e.relatedTarget.closest('.dl-btn')))hidePrev()});
+    }
     const cdlg=document.createElement('dialog');
     cdlg.className='faq-modal cat-modal';cdlg.id='cat-modal';cdlg.setAttribute('aria-labelledby','cat-m-title');cdlg.setAttribute('data-lenis-prevent','');
     cdlg.innerHTML=`<div class="faq-head"><h2 id="cat-m-title">${U.dlTitle}</h2><button type="button" class="faq-close" aria-label="${U.close}"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="cat-body"><p class="cat-sub">${U.dlLead}: <b id="cat-m-name"></b></p><form class="cat-form" id="cat-form" novalidate><div class="cat-fld"><label for="cm-name">${U.dlName}</label><input id="cm-name" name="name" autocomplete="name" placeholder="${U.dlNamePh}" required></div><div class="cat-fld"><label for="cm-co">${U.dlCo}</label><input id="cm-co" name="company" autocomplete="organization" placeholder="${U.dlCoPh}"></div><div class="cat-fld"><label for="cm-mail">${U.dlMail}</label><input id="cm-mail" name="email" type="email" autocomplete="email" placeholder="${U.dlMailPh}" required></div><div class="cat-act"><p class="cat-note" id="cm-note" role="status"></p><button type="submit" class="btn wine">${U.dlBtn}</button></div></form></div>`;
@@ -329,6 +369,7 @@ if(chips&&card&&items){
     cdlg.addEventListener('click',e=>{if(e.target===cdlg)cdlg.close()});
     card.addEventListener('click',e=>{
       const b=e.target.closest('.dl-btn');if(!b)return;
+      if(catPrev)catPrev.classList.remove('on');
       activeDl={title:b.dataset.dlTitle,file:b.dataset.dlFile,cat:b.dataset.dlCat};
       cmName.textContent=`VALLONE · ${activeDl.title}`;
       cmNote.textContent='';cmNote.classList.remove('err');
