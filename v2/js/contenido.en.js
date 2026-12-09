@@ -19,7 +19,13 @@ const ui={
   errFields:'Please fill in your name, a valid email and your message.',
   sending:'Sending message...', sendingBtn:'Sending...', sendBtn:'Send',
   sentOk:'Message sent. Thank you for reaching out.',
-  sendErr:'Could not send the message. Please try again later.'
+  sendErr:'Could not send the message. Please try again later.',
+  dlTitle:'Download catalogue', dlLead:'Leave your email to access the catalogue',
+  dlName:'Name', dlNamePh:'Your name', dlCo:'Company or studio (optional)', dlCoPh:'Your company or studio',
+  dlMail:'Email', dlMailPh:'name@company.com', dlBtn:'Download PDF',
+  dlSending:'Preparing...', dlErr:'Please enter your name and a valid email.',
+  dlReady:'Download started.', dlAgain:'Download manually',
+  dlQueued:'Request registered. We will send you this catalogue by email as soon as possible.'
 };
 
 /* PROCESS SHEETS ("One point of contact"): [title, text, unused, image alt, stage code, colour image, optional sketch image] */
@@ -130,15 +136,15 @@ const mats=[
  ['sw_textil','Linen','Natural fibre with tactile weave; adds warmth and softness to upholstery and drapery.',[['Uses','Upholstery, curtains, acoustic panels'],['Care','Creases naturally; consider blends for heavy commercial use'],['Ask for','Fire-reaction certificate for hospitality & contract']]],
  ['sw_nogal','Walnut','Hardwood with rich grain and warm undertones; one of the enduring classics of interior joinery.',[['Uses','Furniture, cabinetry fronts, panelling'],['Care','Shifts gently with light; specify oil or lacquer finish'],['Ask for','Certified origin (FSC or PEFC) and finish sample']]]];
 
-/* VALLONE CATALOGUE (marcas.html — 7 official catalogue categories, alphabetical): [optional image stem, category, description, rows [label, value]] */
+/* VALLONE CATALOGUE (marcas.html — 7 official catalogue categories, alphabetical): [optional image stem, category, description, rows [label, value], downloads [[title, PDF filename in docs/vallone/]]] */
 const valloneCats=[
- ['','Custom-made sinks','Made-to-measure washbasins tailored to each project across a wide selection of architectural materials.',[['Catalogues','Made-to-measure Washbasin Lookbook · Litho Lookbook'],['Collections','Litho · Nano · Murale · Qoro · Onda · Exalt'],['For your project','PDF lookbooks, custom dimensions and CAD/BIM files']]],
- ['','Furniture','Modular bathroom furniture systems designed to integrate seamlessly with the architecture and VALLONE washbasins.',[['Catalogues','Auré Lookbook · Exalt Lookbook · Lax Lookbook · Tremezzo Lookbook'],['Collections','Auré · Exalt · Lax · Tremezzo · Tiore'],['For your project','PDF lookbooks, finish samples and project quotations']]],
- ['','General','VALLONE full-range lookbook and VALLONE® Atelier edition: freestanding VELVET STONE® bathtubs, consoles, mirrors and accessories.',[['Catalogues','General Lookbook (EN/DE) · VALLONE® Atelier'],['Includes','Bathtubs, consoles, mirrors, accessories and full range'],['For your project','PDF lookbook, technical data sheets, BIM/CAD and samples']]],
- ['','Shower trays','Ultra-slim mineral-cast shower trays with slip-resistant texture, designed for flush-to-floor installation.',[['Catalogues','Riale Lookbook (EN/DE)'],['Collections','Riale · Riale Loft'],['For your project','PDF lookbook, cut-to-size options and data sheets']]],
- ['','Sinks','Sculptural basins in marble, stainless steel and VELVET STONE® across wall-mounted, countertop, freestanding and guest formats.',[['Catalogues','Apua Lookbook (EN/DE)'],['Collections','Apua (marble) · Tune (steel) · Ovaso · VELVET STONE®'],['For your project','PDF lookbook, matching wastes and BIM/CAD files']]],
- ['','Taps','Precision architectural brassware and wellness shower systems in brushed stainless steel and matte finishes.',[['Catalogues','Como Lookbook · Marea Lookbook · Noya Lookbook'],['Collections','Como (brushed steel) · Noya (matte black/white) · Marea (wellness)'],['For your project','PDF lookbooks, rough-in drawings and finish samples']]],
- ['','Toilets','Rimless wall-hung toilets and bidets in matte ceramic with understated proportions and concealed fixings.',[['Catalogues','WC Lookbook (EN/DE)'],['Collections','Vao · Quad'],['For your project','PDF lookbook, installation templates and data sheets']]]
+ ['','Custom-made sinks','Made-to-measure washbasins tailored to each project across a wide selection of architectural materials.',[['Collections','Litho · Nano · Murale · Qoro · Onda · Exalt'],['For your project','PDF lookbooks, custom dimensions and CAD/BIM files']],[['Made-to-measure Washbasin','VALLONE_LOOKBOOK_MASSWASCHTISCHE.pdf'],['Litho Lookbook','VALLONE_LOOKBOOK_LITHO.pdf']]],
+ ['','Furniture','Modular bathroom furniture systems designed to integrate seamlessly with the architecture and VALLONE washbasins.',[['Collections','Auré · Exalt · Lax · Tremezzo · Tiore'],['For your project','PDF lookbooks, finish samples and project quotations']],[['Auré Lookbook','VALLONE_LOOKBOOK_AURE.pdf'],['Exalt Lookbook','VALLONE_LOOBOOK_EXALT.pdf'],['Lax Lookbook','VALLONE_LOOKBOOK_LAX.pdf'],['Tremezzo Lookbook','VALLONE_LOOKBOOK_TREMEZZO.pdf']]],
+ ['','General','VALLONE full-range lookbook and VALLONE® Atelier edition: freestanding VELVET STONE® bathtubs, consoles, mirrors and accessories.',[['Includes','Bathtubs, consoles, mirrors, accessories and full range'],['For your project','PDF lookbook, technical data sheets, BIM/CAD and samples']],[['General Lookbook','VALLONE_LOOKBOOK_EN.pdf'],['VALLONE® Atelier','KATALOG-ATELIER-WEB.pdf']]],
+ ['','Shower trays','Ultra-slim mineral-cast shower trays with slip-resistant texture, designed for flush-to-floor installation.',[['Collections','Riale · Riale Loft'],['For your project','PDF lookbook, cut-to-size options and data sheets']],[['Riale Lookbook','VALLONE_LOOKBOOK_RIALE.pdf']]],
+ ['','Sinks','Sculptural basins in marble, stainless steel and VELVET STONE® across wall-mounted, countertop, freestanding and guest formats.',[['Collections','Apua (marble) · Tune (steel) · Ovaso · VELVET STONE®'],['For your project','PDF lookbook, matching wastes and BIM/CAD files']],[['Apua Lookbook','VALLONE_APUA_LOOKBOOK_EN.pdf']]],
+ ['','Taps','Precision architectural brassware and wellness shower systems in brushed stainless steel and matte finishes.',[['Collections','Como (brushed steel) · Noya (matte black/white) · Marea (wellness)'],['For your project','PDF lookbooks, rough-in drawings and finish samples']],[['Como Lookbook','VALLONE-LOOKBOOK-COMO.pdf'],['Marea Lookbook','VALLONE_LOOKBOOK_MAREA_EN.pdf'],['Noya Lookbook','VALLONE_LOOKBOOK_NOYA.pdf']]],
+ ['','Toilets','Rimless wall-hung toilets and bidets in matte ceramic with understated proportions and concealed fixings.',[['Collections','Vao · Quad'],['For your project','PDF lookbook, installation templates and data sheets']],[['WC Lookbook','VALLONE_LOOKBOOK_WC.pdf']]]
 ];
 
 /* TOPICS ("Before entering a new market"): [topic, explanation] */

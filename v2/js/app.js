@@ -19,7 +19,13 @@ const U=Object.assign({
   errFields:'Completa tu nombre, un email válido y tu mensaje para enviar.',
   sending:'Enviando mensaje...', sendingBtn:'Enviando...', sendBtn:'Enviar',
   sentOk:'Mensaje enviado. Gracias por escribirnos.',
-  sendErr:'No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.'
+  sendErr:'No se pudo enviar el mensaje. Inténtalo de nuevo más tarde.',
+  dlTitle:'Descargar catálogo', dlLead:'Déjanos tu email para acceder al catálogo',
+  dlName:'Nombre', dlNamePh:'Tu nombre', dlCo:'Empresa o estudio (opcional)', dlCoPh:'Nombre de tu estudio o empresa',
+  dlMail:'Email', dlMailPh:'nombre@empresa.com', dlBtn:'Descargar PDF',
+  dlSending:'Preparando...', dlErr:'Introduce tu nombre y un email válido.',
+  dlReady:'Descarga iniciada.', dlAgain:'Descargar manualmente',
+  dlQueued:'Solicitud registrada. Te enviaremos este catálogo por email lo antes posible.'
 }, typeof ui!=='undefined'?ui:{});
 
 // ---------- content ----------
@@ -249,7 +255,8 @@ if(chips&&card&&items){
     if(m[0])return `<div class="big swap" style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}" data-n="${dn}"></div>`;
     return `<div class="big ph-cat swap" data-n="${dn}"><span>${String(i+1).padStart(2,'0')}</span></div>`;
   };
-  const matHtml=(m,i)=>`${bigThumb(m,i)}<div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
+  const dlIco=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M2.5 13.5h11"/></svg>`;
+  const matHtml=(m,i)=>`${bigThumb(m,i)}<div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${m[4]&&m[4].length?`<div class="cat-dls">${m[4].map(d=>`<button type="button" class="dl-btn" data-dl-title="${d[0]}" data-dl-file="${d[1]||''}" data-dl-cat="${m[1]}">${dlIco}<span>${d[0]}</span></button>`).join('')}</div>`:''}</div>`;
   chips.innerHTML=items.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}">${chipThumb(m,i)}${m[1]}</button>`).join('');
   let curMat=0;
   const showMat=i=>{curMat=i;card.innerHTML=matHtml(items[i],i);$$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i))};
@@ -266,6 +273,53 @@ if(chips&&card&&items){
   lockCard();
   addEventListener('resize',lockCard);
   document.fonts?.ready.then(lockCard);
+  if(isVallone){
+    const cdlg=document.createElement('dialog');
+    cdlg.className='faq-modal cat-modal';cdlg.id='cat-modal';cdlg.setAttribute('aria-labelledby','cat-m-title');cdlg.setAttribute('data-lenis-prevent','');
+    cdlg.innerHTML=`<div class="faq-head"><h2 id="cat-m-title">${U.dlTitle}</h2><button type="button" class="faq-close" aria-label="${U.close}"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div><div class="cat-body"><p class="cat-sub">${U.dlLead}: <b id="cat-m-name"></b></p><form class="cat-form" id="cat-form" novalidate><div class="cat-fld"><label for="cm-name">${U.dlName}</label><input id="cm-name" name="name" autocomplete="name" placeholder="${U.dlNamePh}" required></div><div class="cat-fld"><label for="cm-co">${U.dlCo}</label><input id="cm-co" name="company" autocomplete="organization" placeholder="${U.dlCoPh}"></div><div class="cat-fld"><label for="cm-mail">${U.dlMail}</label><input id="cm-mail" name="email" type="email" autocomplete="email" placeholder="${U.dlMailPh}" required></div><div class="cat-act"><p class="cat-note" id="cm-note" role="status"></p><button type="submit" class="btn wine">${U.dlBtn}</button></div></form></div>`;
+    document.body.appendChild(cdlg);
+    let activeDl={title:'',file:'',cat:''};
+    const cmName=$('#cat-m-name'), cmNote=$('#cm-note'), cmForm=$('#cat-form'), cmBtn=cmForm.querySelector('button[type="submit"]');
+    cdlg.querySelector('.faq-close').addEventListener('click',()=>cdlg.close());
+    cdlg.addEventListener('click',e=>{if(e.target===cdlg)cdlg.close()});
+    card.addEventListener('click',e=>{
+      const b=e.target.closest('.dl-btn');if(!b)return;
+      activeDl={title:b.dataset.dlTitle,file:b.dataset.dlFile,cat:b.dataset.dlCat};
+      cmName.textContent=`VALLONE · ${activeDl.title}`;
+      cmNote.textContent='';cmNote.classList.remove('err');
+      if(!cdlg.open)cdlg.showModal();
+    });
+    cmForm.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const name=cmForm.name.value.trim(), company=cmForm.company.value.trim(), email=cmForm.email.value.trim();
+      if(!name||!email||!cmForm.email.checkValidity()){cmNote.textContent=U.dlErr;cmNote.classList.add('err');return}
+      cmNote.classList.remove('err');cmNote.textContent=U.dlSending;cmBtn.disabled=true;
+      try{
+        const res=await fetch('/api/contact',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({name,company,email,role:'Catálogo VALLONE',message:`Descarga / solicitud de catálogo VALLONE: ${activeDl.title} (${activeDl.cat})${activeDl.file?' ['+activeDl.file+']':''}`,privacy:true})
+        });
+        const data=await res.json().catch(()=>({}));
+        if(!res.ok||!data.ok)throw new Error(data.error||U.sendErr);
+        let ready=false;
+        const pdfUrl=activeDl.file?`${root}docs/vallone/${activeDl.file}`:'';
+        if(pdfUrl){
+          try{const h=await fetch(pdfUrl,{method:'HEAD'});if(h.ok)ready=true}catch(_){}
+        }
+        if(ready){
+          const a=document.createElement('a');a.href=pdfUrl;a.download=activeDl.file;a.target='_blank';document.body.appendChild(a);a.click();a.remove();
+          cmNote.innerHTML=`${U.dlReady} <a href="${pdfUrl}" download="${activeDl.file}" target="_blank" rel="noopener">${U.dlAgain}</a>`;
+        }else{
+          cmNote.textContent=U.dlQueued;
+        }
+      }catch(err){
+        cmNote.textContent=err.message||U.sendErr;cmNote.classList.add('err');
+      }finally{
+        cmBtn.disabled=false;
+      }
+    });
+  }
 }
 
 // ---------- guía ----------

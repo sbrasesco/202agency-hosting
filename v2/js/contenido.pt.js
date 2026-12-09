@@ -19,7 +19,13 @@ const ui={
   errFields:'Preencha o seu nome, um email válido e a sua mensagem para enviar.',
   sending:'A enviar mensagem...', sendingBtn:'A enviar...', sendBtn:'Enviar',
   sentOk:'Mensagem enviada. Obrigado pelo seu contacto.',
-  sendErr:'Não foi possível enviar a mensagem. Tente novamente mais tarde.'
+  sendErr:'Não foi possível enviar a mensagem. Tente novamente mais tarde.',
+  dlTitle:'Descarregar catálogo', dlLead:'Deixe o seu email para aceder ao catálogo',
+  dlName:'Nome', dlNamePh:'O seu nome', dlCo:'Empresa ou estúdio (opcional)', dlCoPh:'Nome do estúdio ou empresa',
+  dlMail:'Email', dlMailPh:'nome@empresa.com', dlBtn:'Descarregar PDF',
+  dlSending:'A preparar...', dlErr:'Introduza o seu nome e um email válido.',
+  dlReady:'Transferência iniciada.', dlAgain:'Descarregar manualmente',
+  dlQueued:'Pedido registado. Enviaremos este catálogo por email com a maior brevidade.'
 };
 
 /* ETAPAS DO PROCESSO («Cinco etapas»): [título, texto, sem uso, alt da foto, código, imagem cor, imagem esboço opcional] */
@@ -69,15 +75,15 @@ const mats=[
  ['sw_nogal','Nogueira','Madeira nobre de veio marcado e tom quente; um dos grandes clássicos da marcenaria.',[['Usos','Mobiliário, frentes, painéis'],['Cuidado','Muda suavemente de tom com a luz; óleo ou verniz'],['Peça','Origem certificada (FSC ou PEFC) e acabamento']]],
  ['sw_piedra','Pedra calcária','Rocha sedimentar de tons suaves; cria continuidade em pavimentos e paredes.',[['Usos','Pavimentos, revestimentos, casas de banho'],['Cuidado','Selar cuidadosamente em zonas húmidas'],['Peça','Classe de escorregamento quando aplicada em pavimento']]]];
 
-/* CATÁLOGO VALLONE (marcas.html — 7 categorias oficiais de catálogos, ordem alfabética): [imagem opcional sem extensão, categoria, descrição, linhas [etiqueta, valor]] */
+/* CATÁLOGO VALLONE (marcas.html — 7 categorias oficiais de catálogos, ordem alfabética): [imagem opcional sem extensão, categoria, descrição, linhas [etiqueta, valor], descargas [[título, ficheiro PDF em docs/vallone/]]] */
 const valloneCats=[
- ['','Bases de duche','Bases de duche extraplanas em material mineral contínuo, antiderrapantes e configuráveis à face do pavimento.',[['Catálogos','Riale Lookbook (EN/DE)'],['Coleções','Riale · Riale Loft'],['Para projeto','Lookbook PDF, corte à medida e fichas técnicas']]],
- ['','Geral','Catálogo geral da VALLONE e edição VALLONE® Atelier: banheiras independentes em VELVET STONE®, consolas, espelhos, acessórios e gama completa.',[['Catálogos','Lookbook geral (EN/DE) · VALLONE® Atelier'],['Inclui','Banheiras, consolas, espelhos, acessórios e gama completa'],['Para projeto','Lookbook PDF, fichas técnicas, ficheiros BIM/CAD e amostras']]],
- ['','Lavatórios','Lavatórios escultóricos em mármore, aço inoxidável e VELVET STONE® em versões suspensas, de pousar, independentes e de apoio.',[['Catálogos','Apua Lookbook (EN/DE)'],['Coleções','Apua (mármore) · Tune (aço) · Ovaso · VELVET STONE®'],['Para projeto','Lookbook PDF, válvulas coordenadas e ficheiros BIM/CAD']]],
- ['','Lavatórios à medida','Lavatórios produzidos à medida para cada projeto numa seleção abrangente de materiais arquitetónicos.',[['Catálogos','Made-to-measure Washbasin Lookbook · Litho Lookbook'],['Coleções','Litho · Nano · Murale · Qoro · Onda · Exalt'],['Para projeto','Lookbooks PDF, configurações à medida e fichas CAD/BIM']]],
- ['','Mobiliário de banho','Sistemas modulares de mobiliário de casa de banho concebidos para dialogar com a arquitetura e os lavatórios VALLONE.',[['Catálogos','Auré Lookbook · Exalt Lookbook · Lax Lookbook · Tremezzo Lookbook'],['Coleções','Auré · Exalt · Lax · Tremezzo · Tiore'],['Para projeto','Lookbooks PDF, carta de acabamentos e orçamentos']]],
- ['','Sanitas','Linhas sanitárias de sanitas suspensas e bidés em cerâmica mate sem rebordo e com fixações ocultas.',[['Catálogos','WC Lookbook (EN/DE)'],['Coleções','Vao · Quad'],['Para projeto','Lookbook PDF, plantas de instalação e fichas técnicas']]],
- ['','Torneiras','Torneiras arquitetónicas e sistemas de duche de precisão em aço inoxidável escovado e acabamentos mate coordenados.',[['Catálogos','Como Lookbook · Marea Lookbook · Noya Lookbook'],['Coleções','Como (aço escovado) · Noya (preto/branco mate) · Marea (wellness)'],['Para projeto','Lookbooks PDF, esquemas de embutir e amostras']]]
+ ['','Bases de duche','Bases de duche extraplanas em material mineral contínuo, antiderrapantes e configuráveis à face do pavimento.',[['Coleções','Riale · Riale Loft'],['Para projeto','Lookbook PDF, corte à medida e fichas técnicas']],[['Riale Lookbook','VALLONE_LOOKBOOK_RIALE.pdf']]],
+ ['','Geral','Catálogo geral da VALLONE e edição VALLONE® Atelier: banheiras independentes em VELVET STONE®, consolas, espelhos, acessórios e gama completa.',[['Inclui','Banheiras, consolas, espelhos, acessórios e gama completa'],['Para projeto','Lookbook PDF, fichas técnicas, ficheiros BIM/CAD e amostras']],[['Lookbook geral','VALLONE_LOOKBOOK_EN.pdf'],['VALLONE® Atelier','KATALOG-ATELIER-WEB.pdf']]],
+ ['','Lavatórios','Lavatórios escultóricos em mármore, aço inoxidável e VELVET STONE® em versões suspensas, de pousar, independentes e de apoio.',[['Coleções','Apua (mármore) · Tune (aço) · Ovaso · VELVET STONE®'],['Para projeto','Lookbook PDF, válvulas coordenadas e ficheiros BIM/CAD']],[['Apua Lookbook','VALLONE_APUA_LOOKBOOK_EN.pdf']]],
+ ['','Lavatórios à medida','Lavatórios produzidos à medida para cada projeto numa seleção abrangente de materiais arquitetónicos.',[['Coleções','Litho · Nano · Murale · Qoro · Onda · Exalt'],['Para projeto','Lookbooks PDF, configurações à medida e fichas CAD/BIM']],[['Made-to-measure Washbasin','VALLONE_LOOKBOOK_MASSWASCHTISCHE.pdf'],['Litho Lookbook','VALLONE_LOOKBOOK_LITHO.pdf']]],
+ ['','Mobiliário de banho','Sistemas modulares de mobiliário de casa de banho concebidos para dialogar com a arquitetura e os lavatórios VALLONE.',[['Coleções','Auré · Exalt · Lax · Tremezzo · Tiore'],['Para projeto','Lookbooks PDF, carta de acabamentos e orçamentos']],[['Auré Lookbook','VALLONE_LOOKBOOK_AURE.pdf'],['Exalt Lookbook','VALLONE_LOOBOOK_EXALT.pdf'],['Lax Lookbook','VALLONE_LOOKBOOK_LAX.pdf'],['Tremezzo Lookbook','VALLONE_LOOKBOOK_TREMEZZO.pdf']]],
+ ['','Sanitas','Linhas sanitárias de sanitas suspensas e bidés em cerâmica mate sem rebordo e com fixações ocultas.',[['Coleções','Vao · Quad'],['Para projeto','Lookbook PDF, plantas de instalação e fichas técnicas']],[['WC Lookbook','VALLONE_LOOKBOOK_WC.pdf']]],
+ ['','Torneiras','Torneiras arquitetónicas e sistemas de duche de precisão em aço inoxidável escovado e acabamentos mate coordenados.',[['Coleções','Como (aço escovado) · Noya (preto/branco mate) · Marea (wellness)'],['Para projeto','Lookbooks PDF, esquemas de embutir e amostras']],[['Como Lookbook','VALLONE-LOOKBOOK-COMO.pdf'],['Marea Lookbook','VALLONE_LOOKBOOK_MAREA_EN.pdf'],['Noya Lookbook','VALLONE_LOOKBOOK_NOYA.pdf']]]
 ];
 
 /* TESTE «A sua marca está pronta?»: [requisito, explicação] */
