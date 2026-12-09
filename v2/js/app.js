@@ -140,12 +140,16 @@ let shStart=0, shEnd=0, shW=760;
 const sizeSheets=()=>{
   if(!sheetsSec)return;
   if(wide()&&sheetEls.length){
+    track.style.setProperty('--cart-h','auto');
+    const maxCart=Math.max(140,...sheetEls.map(el=>Math.ceil(el.querySelector('.cart')?.getBoundingClientRect().height||0)));
+    track.style.setProperty('--cart-h',maxCart+'px');
     const first=sheetEls[0], last=sheetEls[sheetEls.length-1];
     shW=first.offsetWidth||760;
     shStart=Math.round(innerWidth*.58-first.offsetLeft);
     shEnd=Math.round(innerWidth/2-(last.offsetLeft+last.offsetWidth/2));
     sheetsSec.style.height=((shStart-shEnd)*.58+innerHeight)+'px';
   }else{
+    if(track)track.style.removeProperty('--cart-h');
     sheetsSec.style.height='auto';
   }
 };
@@ -218,6 +222,7 @@ const scene=()=>{
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(scene)}},{passive:true});
 addEventListener('resize',()=>{sizeSheets();scene()});
 sizeSheets();scene();
+document.fonts?.ready.then(()=>{sizeSheets();scene()});
 
 // ---------- reveals ----------
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.25,rootMargin:'0px 0px -60px 0px'});

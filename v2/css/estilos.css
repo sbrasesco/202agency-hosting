@@ -171,7 +171,7 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .sheets .top p{max-width:380px;margin:0;color:var(--soft)}
 .count{font-family:Lora,serif;font-size:20px;color:var(--wine)}
 .track{display:flex;gap:28px;padding-inline:max(max(5vw,20px),calc((100vw - 1320px)/2 + max(5vw,20px)));will-change:transform}
-.sheet{flex:0 0 min(74vw,760px);background:var(--bg);border:1px solid var(--ink);display:grid;grid-template-rows:minmax(0,1fr) auto;height:min(66svh,600px);position:relative}
+.sheet{flex:0 0 min(74vw,760px);background:var(--bg);border:1px solid var(--ink);display:grid;grid-template-rows:minmax(0,1fr) var(--cart-h,188px);height:min(68svh,620px);position:relative}
 .sheet .ph{position:relative;overflow:hidden}
 .sheet .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sheet .ph .ok{opacity:0;transition:opacity .65s var(--ease)}
@@ -191,7 +191,7 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .cart p{margin:0;font-size:clamp(15px,1.15vw,16.5px);line-height:1.55;color:var(--soft)}
 .cart .no{border-left:1px solid var(--ink);display:grid;place-content:center;text-align:center;font-size:11px;color:var(--soft);line-height:1.2}
 .cart .no b{font-family:Lora,serif;font-weight:400;font-size:44px;line-height:1;color:var(--ink)}
-@media(max-width:760px){.sheets{height:auto!important}.sheets .stick{position:relative;height:auto;padding-block:80px}.track{flex-direction:column;transform:none!important}.sheet{flex:none;height:auto}.sheet .ph{height:260px}}
+@media(max-width:760px){.sheets{height:auto!important}.sheets .stick{position:relative;height:auto;padding-block:80px}.track{flex-direction:column;transform:none!important}.sheet{flex:none;height:auto;grid-template-rows:auto auto}.sheet .ph{height:260px}}
 
 /* 4 · DATA SHEET (ficha) */
 .ficha{padding:clamp(90px,11vw,150px) 0}
