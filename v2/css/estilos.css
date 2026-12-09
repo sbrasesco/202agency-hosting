@@ -387,8 +387,8 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .mues-val .chip i{width:112px;height:112px}
 .mues-val .chip[aria-pressed=true] i{outline:2px solid var(--sand);outline-offset:3px;transform:scale(1.04)}
 .mues-val .chip[aria-pressed=true]{color:var(--sand)}
-.mues-cat{align-self:start;width:100%;display:grid;gap:18px;align-content:start;padding-top:clamp(36px,9vh,96px)}
-.mues-brand{align-self:start;justify-self:end;width:min(100%,390px);display:grid;gap:12px;justify-items:end;text-align:right;padding-top:clamp(36px,9vh,96px)}
+.mues-cat{align-self:start;width:100%;display:grid;gap:18px;align-content:start;padding-top:clamp(34px,7.5vh,74px)}
+.mues-brand{align-self:start;justify-self:end;width:min(100%,390px);display:grid;gap:12px;justify-items:end;text-align:right;padding-top:clamp(42px,8.7vh,86px)}
 .mues-val .mues-vlogo{margin:0 0 4px;gap:13px;max-width:none;filter:drop-shadow(0 2px 16px rgba(24,4,7,.65))}
 .mues-val .mues-vlogo .vmark{height:clamp(32px,3.2vw,42px)}
 .mues-val .mues-vlogo .vword{height:clamp(26px,2.7vw,35px)}
@@ -398,7 +398,8 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .mues-val .card .info{width:100%;gap:18px}
 .mues-val .card h3{font-size:clamp(34px,3.2vw,46px);line-height:1.06;color:var(--sand)}
 .mues-val .card p{font-size:clamp(17.5px,1.35vw,20px);line-height:1.55;color:var(--bg)}
-.mues-val .card dt,.mues-val .card dd{padding:13px 0;font-size:16.5px}
+.mues-val .card dt{padding:13px 26px 13px 0;font-size:16.5px;white-space:nowrap}
+.mues-val .card dd{padding:13px 0;font-size:16.5px}
 .mues-val .cat-dls{padding-top:16px;gap:10px}
 .mues-val .dl-btn{padding:10px 18px;font-size:14.5px}
 .mues-val .mnote{margin:6px 0 0;font-size:13.5px;color:rgba(245,241,234,.78)}
