@@ -25,7 +25,8 @@ const ui={
   dlMail:'Email', dlMailPh:'name@company.com', dlBtn:'Download PDF',
   dlSending:'Preparing...', dlErr:'Please enter your name and a valid email.',
   dlReady:'Download started.', dlAgain:'Download manually',
-  dlQueued:'Request registered. We will send you this catalogue by email as soon as possible.'
+  dlQueued:'Request registered. We will send you this catalogue by email as soon as possible.',
+  catContact:'Request technical data sheets, BIM/CAD files or samples'
 };
 
 /* PROCESS SHEETS ("One point of contact"): [title, text, unused, image alt, stage code, colour image, optional sketch image] */
@@ -138,9 +139,9 @@ const mats=[
 
 /* VALLONE CATALOGUE (marcas.html — 7 official catalogue categories, alphabetical): [image stem in img/, category, description, rows [label, value], downloads [[title, PDF filename in docs/vallone/]]] */
 const valloneCats=[
+ ['val_general','Overview','Freestanding VELVET STONE® baths, consoles, mirrors and accessories from the VALLONE collections.',[['For your project','PDF lookbook, technical data sheets, BIM/CAD and samples']],[['General catalogue','VALLONE_LOOKBOOK_EN.pdf'],['VALLONE® Atelier','KATALOG-ATELIER-WEB.pdf']]],
  ['val_custom_sinks','Custom-made sinks','Made-to-measure washbasins tailored to each project across a wide selection of architectural materials.',[['Collections','Litho · Nano · Murale · Qoro · Onda · Exalt'],['For your project','PDF lookbooks, custom dimensions and CAD/BIM files']],[['Made-to-measure Washbasin','VALLONE_LOOKBOOK_MASSWASCHTISCHE.pdf'],['Litho Lookbook','VALLONE_LOOKBOOK_LITHO.pdf']]],
  ['val_furniture','Furniture','Modular bathroom furniture systems designed to integrate seamlessly with the architecture and VALLONE washbasins.',[['Collections','Auré · Exalt · Lax · Tremezzo · Tiore'],['For your project','PDF lookbooks, finish samples and project quotations']],[['Auré Lookbook','VALLONE_LOOKBOOK_AURE.pdf'],['Exalt Lookbook','VALLONE_LOOBOOK_EXALT.pdf'],['Lax Lookbook','VALLONE_LOOKBOOK_LAX.pdf'],['Tremezzo Lookbook','VALLONE_LOOKBOOK_TREMEZZO.pdf']]],
- ['val_general','General','VALLONE full-range lookbook and VALLONE® Atelier edition: freestanding VELVET STONE® bathtubs, consoles, mirrors and accessories.',[['Includes','Bathtubs, consoles, mirrors, accessories and full range'],['For your project','PDF lookbook, technical data sheets, BIM/CAD and samples']],[['General Lookbook','VALLONE_LOOKBOOK_EN.pdf'],['VALLONE® Atelier','KATALOG-ATELIER-WEB.pdf']]],
  ['val_showertrays','Shower trays','Ultra-slim mineral-cast shower trays with slip-resistant texture, designed for flush-to-floor installation.',[['Collections','Riale · Riale Loft'],['For your project','PDF lookbook, cut-to-size options and data sheets']],[['Riale Lookbook','VALLONE_LOOKBOOK_RIALE.pdf']]],
  ['val_sinks','Sinks','Sculptural basins in marble, stainless steel and VELVET STONE® across wall-mounted, countertop, freestanding and guest formats.',[['Collections','Apua (marble) · Tune (steel) · Ovaso · VELVET STONE®'],['For your project','PDF lookbook, matching wastes and BIM/CAD files']],[['Apua Lookbook','VALLONE_APUA_LOOKBOOK_EN.pdf']]],
  ['val_taps','Taps','Precision architectural brassware and wellness shower systems in brushed stainless steel and matte finishes.',[['Collections','Como (brushed steel) · Noya (matte black/white) · Marea (wellness)'],['For your project','PDF lookbooks, rough-in drawings and finish samples']],[['Como Lookbook','VALLONE-LOOKBOOK-COMO.pdf'],['Marea Lookbook','VALLONE_LOOKBOOK_MAREA_EN.pdf'],['Noya Lookbook','VALLONE_LOOKBOOK_NOYA.pdf']]],

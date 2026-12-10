@@ -25,7 +25,8 @@ const U=Object.assign({
   dlMail:'Email', dlMailPh:'nombre@empresa.com', dlBtn:'Descargar PDF',
   dlSending:'Preparando...', dlErr:'Introduce tu nombre y un email válido.',
   dlReady:'Descarga iniciada.', dlAgain:'Descargar manualmente',
-  dlQueued:'Solicitud registrada. Te enviaremos este catálogo por email lo antes posible.'
+  dlQueued:'Solicitud registrada. Te enviaremos este catálogo por email lo antes posible.',
+  catContact:'Solicita fichas técnicas, archivos BIM/CAD o muestras'
 }, typeof ui!=='undefined'?ui:{});
 
 // ---------- content ----------
@@ -282,7 +283,7 @@ if(chips&&card&&items){
     bgLayers=[...bgWrap.querySelectorAll('.mues-bg-img')];
   }
   const dlIco=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M2.5 13.5h11"/></svg>`;
-  const matHtml=(m,i)=>`<div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${m[4]&&m[4].length?`<div class="cat-dls">${m[4].map(d=>`<button type="button" class="dl-btn" data-dl-title="${d[0]}" data-dl-file="${d[1]||''}" data-dl-cat="${m[1]}">${dlIco}<span>${d[0]}</span></button>`).join('')}</div>`:''}</div>`;
+  const matHtml=(m,i)=>`<div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${m[4]&&m[4].length?`<div class="cat-dls">${m[4].map(d=>`<button type="button" class="dl-btn" data-dl-title="${d[0]}" data-dl-file="${d[1]||''}" data-dl-cat="${m[1]}">${dlIco}<span>${d[0]}</span></button>`).join('')}</div>`:''}${isVallone?`<a class="cat-contact" href="#contacto">${U.catContact} <span aria-hidden="true">→</span></a>`:''}</div>`;
   chips.innerHTML=items.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}">${chipThumb(m,i)}<span>${m[1]}</span></button>`).join('');
   let curMat=-1;
   const showMat=(i,force)=>{
