@@ -138,70 +138,25 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLangs()});
 document.addEventListener('click',e=>{if(!e.target.closest('[data-lang]'))closeLangs()});
 
 // ---------- scroll scenes ----------
-const travel=$('#travel'), beats=$$('#beats li'), closing=$('#closing'), tbn=$('#tbn'), tbt=$('#tbt');
-const phases=U.phases;
-let brushLayers=[], brushPasses=[];
-const frameEl=travel?travel.querySelector('.frame'):null;
-if(frameEl){
-  const bImgs=['hero_sketch','architect_bn','materiales','hero'];
-  // 4 ordered continuous back-and-forth passes per image: [x1,y1,x2,y2] in 640x680
-  // 0: horizontal (already painted), 1: vertical top-to-bottom, 2: horizontal L->R / R->L, 3: angled diagonal
-  const bDefs=[
-    {f:'btex-h',passes:[[36,118,604,112],[608,256,32,262],[34,398,606,392],[602,538,38,544]]},
-    {f:'btex-v',passes:[[116,32,122,648],[254,650,248,30],[388,32,394,648],[522,646,516,36]]},
-    {f:'btex-h',passes:[[32,116,608,122],[610,258,30,252],[34,398,606,404],[604,540,36,534]]},
-    {f:'btex-d',passes:[[30,178,610,82],[612,216,28,322],[30,456,610,356],[608,494,34,596]]}
-  ];
-  // 11 parallel bristle ribbons per pass: [perpOffset, width, startTrim, endTrim, dash]
-  const bristles=[
-    [-64, 5, .06, .08, ''],
-    [-53, 9, .03, .05, ''],
-    [-41,14, .01, .02, ''],
-    [-27,20, .00, .01, ''],
-    [-12,24, .02, .00, ''],
-    [  2,26, .00, .02, ''],
-    [ 16,23, .01, .00, ''],
-    [ 30,18, .00, .03, ''],
-    [ 43,12, .02, .01, ''],
-    [ 55, 8, .05, .04, ''],
-    [ 65, 4, .09, .07, '']
-  ];
-  const makePass=(x1,y1,x2,y2,idx,pIdx)=>{
-    const dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy)||1;
-    const ux=dx/len, uy=dy/len, nx=-uy, ny=ux;
-    const initOff=(idx===0||reduce)?0:1;
-    return `<g class="bp" data-p="${pIdx}">${bristles.map(([off,w,st,en],bi)=>{
-      const j=((idx*17+pIdx*13+bi*7)%11-5)*1.4;
-      const sOff=st+((bi*3+pIdx)%4)*0.012, eOff=en+((bi*5+idx)%4)*0.012;
-      const ax=x1+dx*sOff+nx*(off+j), ay=y1+dy*sOff+ny*(off+j);
-      const bx=x2-dx*eOff+nx*(off-j*.7), by=y2-dy*eOff+ny*(off-j*.7);
-      const cx=(ax+bx)/2+nx*(((bi%3)-1)*4.5), cy=(ay+by)/2+ny*(((bi%3)-1)*4.5);
-      return `<path class="bs" d="M ${ax.toFixed(1)},${ay.toFixed(1)} Q ${cx.toFixed(1)},${cy.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}" stroke-width="${w}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${initOff}"/>`;
-    }).join('')}</g>`;
-  };
-  const ns='http://www.w3.org/2000/svg';
-  const svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('class','brush-stage');
-  svg.setAttribute('viewBox','0 0 640 680');
-  svg.setAttribute('aria-hidden','true');
-  svg.innerHTML=`<defs>
-    <filter id="btex-h" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.17" numOctaves="3" seed="7" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="btex-v" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.17 0.014" numOctaves="3" seed="19" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="btex-d" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.06 0.12" numOctaves="3" seed="31" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    ${bDefs.map((def,idx)=>`<mask id="bmask-${idx}" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="680"><rect width="640" height="680" fill="black"/><g filter="url(#${def.f})" fill="none" stroke="white" stroke-linecap="butt">${def.passes.map((pt,pIdx)=>makePass(pt[0],pt[1],pt[2],pt[3],idx,pIdx)).join('')}</g></mask>`).join('')}
-  </defs>${bImgs.map((stem,idx)=>`<g class="blayer" mask="url(#bmask-${idx})" opacity="${reduce?(idx===3?1:0):(idx===0?1:0)}"><image href="${root}img/${stem}.webp" x="0" y="0" width="640" height="680" preserveAspectRatio="xMidYMid slice"/></g>`).join('')}`;
-  frameEl.prepend(svg);
-  brushLayers=[...svg.querySelectorAll('.blayer')];
-  brushPasses=bDefs.map((_,idx)=>[...svg.querySelectorAll(`#bmask-${idx} .bp`)].map(g=>[...g.querySelectorAll('.bs')]));
+const travel=$('#travel'), beats=$$('#beats li'), closing=$('#closing');
+let tSteps=[];
+if(travel){
+  travel.dataset.phase=reduce?'3':'0';
+  const stick=travel.querySelector('.stick');
+  if(stick){
+    const veils=document.createElement('div');
+    veils.className='tveils';veils.setAttribute('aria-hidden','true');
+    veils.innerHTML='<i class="tv-0"></i><i class="tv-1"></i><i class="tv-2"></i><i class="tv-3"></i>';
+    stick.prepend(veils);
+  }
+  const col=travel.querySelector('.stick>div');
+  if(col&&beats.length){
+    const bar=document.createElement('div');
+    bar.className='tsteps';bar.setAttribute('aria-hidden','true');
+    bar.innerHTML=beats.map(()=>'<i></i>').join('');
+    col.appendChild(bar);
+    tSteps=[...bar.querySelectorAll('i')];
+  }
 }
 const sheetsSec=$('#proceso'), count=$('#count'), prog=$('#prog');
 const wide=()=>innerWidth>760&&!reduce;
@@ -246,30 +201,13 @@ const scene=()=>{
   const y=scrollY, vh=innerHeight;
   if(nav)nav.classList.toggle('solid',hero?y>hero.offsetHeight-90:true);
   if(prog)prog.style.transform=`scaleX(${clamp(y/Math.max(1,document.documentElement.scrollHeight-vh))})`;
-  if(travel&&brushLayers.length&&!reduce){
+  if(travel&&!reduce){
     const r=travel.getBoundingClientRect(), p=clamp(-r.top/Math.max(1,r.height-vh));
-    const ks=[1,clamp(p*3.15),clamp(p*3.15-1.05),clamp(p*3.15-2.1)];
-    for(let i=1;i<brushLayers.length;i++){
-      const k=ks[i], passes=brushPasses[i], n=passes.length;
-      brushLayers[i].setAttribute('opacity',k>0.002?'1':'0');
-      passes.forEach((ribbons,pi)=>{
-        // Strictly sequential: one single brush pass paints at a time (0->0.25, 0.25->0.50, 0.50->0.75, 0.75->1.00)
-        const pk=clamp(k*n-pi);
-        const off=String(1-pk);
-        ribbons.forEach(st=>{st.style.strokeDashoffset=off});
-      });
-    }
-    for(let i=0;i<brushLayers.length-1;i++){
-      const nextK=ks[i+1];
-      const baseOp=i===0?1:(ks[i]>0.002?1:0);
-      const fadeOut=1-clamp((nextK-0.86)/0.14);
-      brushLayers[i].setAttribute('opacity',String(baseOp*fadeOut));
-    }
-    const phase=Math.min(3,Math.floor(clamp(p*3.15+.0001,0,3.99)));
-    if(tbn)tbn.textContent=`${phase+1} / 4`;
-    if(tbt)tbt.textContent=phases[phase];
+    const phase=p<.14?0:p<.44?1:p<.74?2:3;
+    travel.dataset.phase=String(phase);
     beats.forEach((b,i)=>{b.classList.toggle('on',phase===i+1);b.classList.toggle('done',phase>i+1)});
-    if(closing)closing.classList.toggle('on',p>.84);
+    tSteps.forEach((s,i)=>s.classList.toggle('on',phase===i+1));
+    if(closing)closing.classList.toggle('on',phase===3);
   }
   if(sheetsSec&&track&&sheetEls.length){
     const setSheet=(idx,shown)=>{sheetEls.forEach((el,i)=>el.classList.toggle('on',i===idx));const c=shown>=0?shown:0;if(count)count.textContent=`${sheets[c][4]||c+1} / ${sheets.length}`};
@@ -530,7 +468,7 @@ if(vbg&&vsec&&!reduce){vbg.defaultPlaybackRate=.6;vbg.playbackRate=.6;vbg.addEve
 const cur=$('#cur'), curt=$('#curt');
 if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
   let x=-100,y=-100,cx=-100,cy=-100;
-  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const t=e.target.closest('[data-cur]');cur.classList.toggle('big',!!t);if(t&&curt)curt.textContent=t.dataset.cur;cur.classList.toggle('dark',!!e.target.closest('.hero,.subhero,.mues,.contact,.guia,.vall,.voices,footer,.figs'))});
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const t=e.target.closest('[data-cur]');cur.classList.toggle('big',!!t);if(t&&curt)curt.textContent=t.dataset.cur;cur.classList.toggle('dark',!!e.target.closest('.hero,.subhero,.travel[data-phase="2"],.travel[data-phase="3"],.mues,.contact,.guia,.vall,.voices,footer,.figs'))});
   const loop=()=>{cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(loop)};loop();
 } else if(cur)cur.remove();
 
