@@ -139,13 +139,22 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-lang]'))closeL
 
 // ---------- scroll scenes ----------
 const travel=$('#travel'), beats=$$('#beats li');
-let tSteps=[];
+let tSteps=[], tBgLayers=[];
 if(travel){
+  const travelBgs=['showroom2','showroom2','showroom2','showroom2'];
+  const stick=travel.querySelector('.stick');
+  if(stick){
+    const bgs=document.createElement('div');
+    bgs.className='tbgs';bgs.setAttribute('aria-hidden','true');
+    bgs.innerHTML=travelBgs.map((n,i)=>`<div class="tbg${!i?' on':''}" style="background-image:url(${root}img/${n}.jpg);background-image:image-set(url(${root}img/${n}.avif) type('image/avif'),url(${root}img/${n}.webp) type('image/webp'),url(${root}img/${n}.jpg) type('image/jpeg'))"></div>`).join('');
+    stick.prepend(bgs);
+    tBgLayers=[...bgs.querySelectorAll('.tbg')];
+  }
   const col=travel.querySelector('.tcopy');
   if(col&&beats.length){
     const bar=document.createElement('div');
     bar.className='tsteps';bar.setAttribute('aria-hidden','true');
-    bar.innerHTML=beats.map(()=>'<i></i>').join('');
+    bar.innerHTML=beats.map((_,i)=>`<i${!i?' class="on"':''}></i>`).join('');
     col.appendChild(bar);
     tSteps=[...bar.querySelectorAll('i')];
   }
@@ -193,11 +202,12 @@ const scene=()=>{
   const y=scrollY, vh=innerHeight;
   if(nav)nav.classList.toggle('solid',hero?y>hero.offsetHeight-90:true);
   if(prog)prog.style.transform=`scaleX(${clamp(y/Math.max(1,document.documentElement.scrollHeight-vh))})`;
-  if(travel&&!reduce){
+  if(travel&&beats.length&&!reduce){
     const r=travel.getBoundingClientRect(), p=clamp(-r.top/Math.max(1,r.height-vh));
-    const step=p<.34?0:p<.67?1:2;
+    const step=Math.min(beats.length-1,Math.floor(p*beats.length));
     beats.forEach((b,i)=>{b.classList.toggle('on',step===i);b.classList.toggle('done',step>i)});
     tSteps.forEach((s,i)=>s.classList.toggle('on',step===i));
+    tBgLayers.forEach((bg,i)=>bg.classList.toggle('on',step===i));
   }
   if(sheetsSec&&track&&sheetEls.length){
     const setSheet=(idx,shown)=>{sheetEls.forEach((el,i)=>el.classList.toggle('on',i===idx));const c=shown>=0?shown:0;if(count)count.textContent=`${sheets[c][4]||c+1} / ${sheets.length}`};
