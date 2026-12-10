@@ -149,7 +149,7 @@ if(travel){
     veils.innerHTML='<i class="tv-0"></i><i class="tv-1"></i><i class="tv-2"></i><i class="tv-3"></i>';
     stick.prepend(veils);
   }
-  const col=travel.querySelector('.stick>div');
+  const col=travel.querySelector('.tcopy');
   if(col&&beats.length){
     const bar=document.createElement('div');
     bar.className='tsteps';bar.setAttribute('aria-hidden','true');
