@@ -485,9 +485,10 @@ if(window.Lenis&&!reduce&&matchMedia('(pointer:fine)').matches){
 const form=$('#form');
 if(form){
   const seg=$$('.seg button'), col=$('#f-col'), co=$('#f-co'), msg=$('#f-msg');
+  const brandMsg=msg?.dataset.brandMsg||U.brandMsgPh, proMsg=msg?.dataset.proMsg||U.proMsgPh;
   const setP=p=>{seg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));const hp=$('#f-perfil');if(hp)hp.value=p;
-    if(p==='marca'){col.textContent=U.brandLabel;co.placeholder=U.brandPh;msg.placeholder=U.brandMsgPh}
-    else{col.textContent=U.proLabel;co.placeholder=U.proPh;msg.placeholder=U.proMsgPh}};
+    if(p==='marca'){col.textContent=U.brandLabel;co.placeholder=U.brandPh;msg.placeholder=brandMsg}
+    else{col.textContent=U.proLabel;co.placeholder=U.proPh;msg.placeholder=proMsg}};
   seg.forEach(b=>b.addEventListener('click',()=>setP(b.dataset.p)));
   $$('[data-perfil]').forEach(a=>a.addEventListener('click',()=>setP(a.dataset.perfil)));
   if(form.dataset.defaultPerfil)setP(form.dataset.defaultPerfil);
@@ -505,6 +506,8 @@ if(form){
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     const f=e.target, note=$('#note'), st=$('#stamp'), btn=f.querySelector('button[type="submit"]');
+    const btnLabel=btn?.dataset.label||btn?.textContent||U.sendBtn;
+    if(btn&&!btn.dataset.label)btn.dataset.label=btnLabel;
     const name=f.name.value.trim(), company=f.company.value.trim(), email=f.email.value.trim(), message=f.msg.value.trim();
     const perfil=($('#f-perfil')?.value||'marca');
     if(!name||!email||!f.email.checkValidity()||!message){
@@ -531,7 +534,7 @@ if(form){
       note.classList.add('err');
       st.classList.remove('on');
     }finally{
-      if(btn){btn.disabled=false;btn.textContent=U.sendBtn}
+      if(btn){btn.disabled=false;btn.textContent=btnLabel}
     }
   });
 }
