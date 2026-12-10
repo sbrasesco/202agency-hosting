@@ -141,7 +141,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-lang]'))closeL
 const travel=$('#travel'), beats=$$('#beats li');
 let tSteps=[], tBgLayers=[];
 if(travel){
-  const travelBgs=['showroom2','architect_bn','showroom3','obra'];
+  const travelBgs=['showroom1','architect_bn','showroom3','obra'];
   const stick=travel.querySelector('.stick');
   if(stick){
     const bgs=document.createElement('div');
