@@ -274,16 +274,17 @@ if(chips&&card&&items){
     if(m[0])return `<i style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>`;
     return `<i class="ph-cat" aria-hidden="true">${String(i+1).padStart(2,'0')}</i>`;
   };
+  const bgImg=m=>(!isVallone&&typeof m[4]==='string'&&m[4])?m[4]:m[0];
   let bgLayers=[];
   if(bgHost){
     const bgWrap=document.createElement('div');
     bgWrap.className='mues-bg';bgWrap.setAttribute('aria-hidden','true');
-    bgWrap.innerHTML=items.map((m,i)=>m[0]?`<div class="mues-bg-img${!i?' on':''}" style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></div>`:`<div class="mues-bg-img${!i?' on':''}"></div>`).join('');
+    bgWrap.innerHTML=items.map((m,i)=>{const img=bgImg(m);return img?`<div class="mues-bg-img${!i?' on':''}" style="background-image:url(${root}img/${img}.jpg);background-image:${bg(img)}"></div>`:`<div class="mues-bg-img${!i?' on':''}"></div>`}).join('');
     bgHost.prepend(bgWrap);
     bgLayers=[...bgWrap.querySelectorAll('.mues-bg-img')];
   }
   const dlIco=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M2.5 13.5h11"/></svg>`;
-  const matHtml=(m,i)=>`<div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${m[4]&&m[4].length?`<div class="cat-dls">${m[4].map(d=>`<button type="button" class="dl-btn" data-dl-title="${d[0]}" data-dl-file="${d[1]||''}" data-dl-cat="${m[1]}">${dlIco}<span>${d[0]}</span></button>`).join('')}</div>`:''}${isVallone?`<a class="cat-contact" href="#contacto">${U.catContact} <span aria-hidden="true">→</span></a>`:''}</div>`;
+  const matHtml=(m,i)=>`<div class="info swap"><h3>${m[1]}</h3><p>${m[2]}</p><dl>${m[3].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>${Array.isArray(m[4])&&m[4].length?`<div class="cat-dls">${m[4].map(d=>`<button type="button" class="dl-btn" data-dl-title="${d[0]}" data-dl-file="${d[1]||''}" data-dl-cat="${m[1]}">${dlIco}<span>${d[0]}</span></button>`).join('')}</div>`:''}${isVallone?`<a class="cat-contact" href="#contacto">${U.catContact} <span aria-hidden="true">→</span></a>`:''}</div>`;
   chips.innerHTML=items.map((m,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${!i}">${chipThumb(m,i)}<span>${m[1]}</span></button>`).join('');
   let curMat=-1;
   const showMat=(i,force)=>{
