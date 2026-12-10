@@ -205,6 +205,7 @@ const scene=()=>{
   if(travel&&beats.length&&!reduce){
     const r=travel.getBoundingClientRect(), p=clamp(-r.top/Math.max(1,r.height-vh));
     const step=Math.min(beats.length-1,Math.floor(p*beats.length));
+    travel.dataset.step=String(step);
     beats.forEach((b,i)=>{b.classList.toggle('on',step===i);b.classList.toggle('done',step>i)});
     tSteps.forEach((s,i)=>s.classList.toggle('on',step===i));
     tBgLayers.forEach((bg,i)=>bg.classList.toggle('on',step===i));
