@@ -195,10 +195,10 @@ const scene=()=>{
   if(prog)prog.style.transform=`scaleX(${clamp(y/Math.max(1,document.documentElement.scrollHeight-vh))})`;
   if(travel&&!reduce){
     const r=travel.getBoundingClientRect(), p=clamp(-r.top/Math.max(1,r.height-vh));
-    const phase=p<.14?0:p<.44?1:p<.74?2:3;
-    beats.forEach((b,i)=>{b.classList.toggle('on',phase===i+1);b.classList.toggle('done',phase>i+1)});
-    tSteps.forEach((s,i)=>s.classList.toggle('on',phase===i+1));
-    if(closing)closing.classList.toggle('on',phase===3);
+    const step=p<.36?0:p<.68?1:2;
+    beats.forEach((b,i)=>{b.classList.toggle('on',step===i);b.classList.toggle('done',step>i)});
+    tSteps.forEach((s,i)=>s.classList.toggle('on',step===i));
+    if(closing)closing.classList.toggle('on',step===2);
   }
   if(sheetsSec&&track&&sheetEls.length){
     const setSheet=(idx,shown)=>{sheetEls.forEach((el,i)=>el.classList.toggle('on',i===idx));const c=shown>=0?shown:0;if(count)count.textContent=`${sheets[c][4]||c+1} / ${sheets.length}`};
