@@ -141,14 +141,6 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-lang]'))closeL
 const travel=$('#travel'), beats=$$('#beats li'), closing=$('#closing');
 let tSteps=[];
 if(travel){
-  travel.dataset.phase=reduce?'3':'0';
-  const stick=travel.querySelector('.stick');
-  if(stick){
-    const veils=document.createElement('div');
-    veils.className='tveils';veils.setAttribute('aria-hidden','true');
-    veils.innerHTML='<i class="tv-0"></i><i class="tv-1"></i><i class="tv-2"></i><i class="tv-3"></i>';
-    stick.prepend(veils);
-  }
   const col=travel.querySelector('.tcopy');
   if(col&&beats.length){
     const bar=document.createElement('div');
@@ -204,7 +196,6 @@ const scene=()=>{
   if(travel&&!reduce){
     const r=travel.getBoundingClientRect(), p=clamp(-r.top/Math.max(1,r.height-vh));
     const phase=p<.14?0:p<.44?1:p<.74?2:3;
-    travel.dataset.phase=String(phase);
     beats.forEach((b,i)=>{b.classList.toggle('on',phase===i+1);b.classList.toggle('done',phase>i+1)});
     tSteps.forEach((s,i)=>s.classList.toggle('on',phase===i+1));
     if(closing)closing.classList.toggle('on',phase===3);
