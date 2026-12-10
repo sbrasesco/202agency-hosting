@@ -268,7 +268,7 @@ if(chips&&card&&items){
   const muesSec=chips.closest('.mues');
   const muesStick=muesSec?muesSec.querySelector('.mues-stick'):null;
   const bgHost=muesStick||muesSec;
-  const valScroll=()=>isVallone&&muesSec&&muesStick&&innerWidth>960&&innerHeight>540&&!reduce;
+  const muesScroll=()=>!!(muesSec&&muesStick&&innerWidth>960&&innerHeight>540&&!reduce);
   const bg=n=>`image-set(url(${root}img/${n}.avif) type('image/avif'),url(${root}img/${n}.webp) type('image/webp'),url(${root}img/${n}.jpg) type('image/jpeg'))`;
   const chipThumb=(m,i)=>{
     if(m[0])return `<i style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>`;
@@ -294,7 +294,7 @@ if(chips&&card&&items){
     const cp=$('#cat-prev');if(cp)cp.classList.remove('on');
     $$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));
     bgLayers.forEach((el,idx)=>el.classList.toggle('on',idx===i));
-    if(valScroll()){
+    if(isVallone&&muesScroll()){
       const maxS=chips.scrollHeight-chips.clientHeight;
       if(maxS>2){
         const actChip=chips.querySelector(`.chip[data-i="${i}"]`);
@@ -311,9 +311,9 @@ if(chips&&card&&items){
     card.style.minHeight=maxH+'px';
     showMat(active,true);
   };
-  if(isVallone&&muesSec&&muesStick){
+  if(muesSec&&muesStick){
     muesScene=()=>{
-      if(!valScroll())return;
+      if(!muesScroll())return;
       const r=muesSec.getBoundingClientRect(), span=Math.max(1,r.height-innerHeight);
       const p=clamp(-r.top/span);
       const idx=Math.min(items.length-1,Math.floor(p*items.length));
@@ -321,7 +321,7 @@ if(chips&&card&&items){
     };
   }
   const goToCat=idx=>{
-    if(valScroll()){
+    if(muesScroll()){
       const top=muesSec.getBoundingClientRect().top+scrollY;
       const targetP=(idx+.5)/items.length;
       showMat(idx);
