@@ -128,10 +128,10 @@ const valloneCats=[
 
 /* TEMAS «Antes de entrar en un nuevo mercado»: [tema, explicación] */
 const checks=[
- ['Elegir el mercado y los primeros clientes','Priorizar un mercado y decidir a qué estudios, showrooms o socios dirigirte ayuda a concentrar la inversión comercial.'],
- ['Definir qué ofrecer y en qué condiciones','Revisar las colecciones, el posicionamiento frente a la competencia y las tarifas permite ajustar la propuesta al mercado.'],
- ['Revisar los requisitos y la documentación técnica','Preparar las fichas y la documentación que corresponde al producto y al mercado facilita que el profesional lo especifique.'],
- ['Adaptar los catálogos y materiales de venta','Un catálogo en el idioma del cliente facilita la presentación. Los archivos BIM y CAD, cuando el proyecto los requiere, ayudan al estudio a incorporar el producto a sus planos.'],
- ['Planificar los muestrarios y las muestras para proyectos','Prever qué llevar a cada presentación y cómo enviar las muestras ayuda al cliente a valorar los acabados a tiempo.'],
- ['Organizar el proceso del presupuesto a la entrega','Acordar quién prepara el presupuesto, gestiona el pedido, factura y coordina la entrega ayuda a cumplir los plazos del proyecto.'],
- ['Prever el apoyo técnico y la posventa','Definir quién responde en el idioma del cliente y cómo se gestionan las consultas, las incidencias y las garantías da confianza desde el primer contacto.']];
+ ['Elegir el mercado y los primeros clientes','Decidir dónde empezar y a qué estudios, showrooms o socios dirigirte te ayuda a concentrar la inversión comercial.'],
+ ['Definir qué ofrecer y en qué condiciones','Valora qué colecciones y tarifas encajan en el mercado y cómo se sitúa tu marca frente a la competencia.'],
+ ['Revisar los requisitos y la documentación técnica','Con las fichas y la documentación adecuadas para cada producto y mercado, los profesionales pueden especificar tus productos con más facilidad.'],
+ ['Adaptar los catálogos y materiales de venta','Un catálogo en el idioma del cliente facilita la presentación y la consulta. Si el proyecto lo requiere, los archivos BIM y CAD permiten al estudio incorporar el producto a sus planos.'],
+ ['Planificar los muestrarios y las muestras para proyectos','Decide qué muestrarios llevar a cada presentación y cómo enviar las muestras que necesite el cliente. Así podrá valorar los acabados a tiempo.'],
+ ['Organizar el proceso del presupuesto a la entrega','Define quién se encarga del presupuesto, del pedido, de la facturación y de la entrega. Con esas responsabilidades claras es más fácil cumplir los plazos del proyecto.'],
+ ['Prever el apoyo técnico y la posventa','El cliente gana confianza desde el primer contacto si sabe a quién acudir en su idioma y cómo se atenderán sus consultas, incidencias y solicitudes de garantía.']];
