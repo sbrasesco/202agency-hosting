@@ -9,7 +9,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../fonts/lora-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/inter-400.woff2" crossorigin>
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="../css/estilos.css?v=108">
+<link rel="stylesheet" href="../css/estilos.css?v=109">
 </head>
 <body>
 
@@ -68,13 +68,18 @@
 <section class="mues mues-pro" id="muestrario">
 <div class="mues-stick">
 <div class="wrap">
-<div class="top rv"><h2 class="serif">The materials that shape a project</h2><p>Select a material to assess its finish, explore where it can be used and see what to confirm with the manufacturer before specifying it.</p></div>
 <div class="mgrid">
-<div>
-<div class="chips" id="chips" role="group" aria-label="Materials"></div>
+<div class="mues-brand rv">
+<h2 class="serif mues-sub">The materials that shape a project</h2>
+<p>Select a material to assess its finish, explore where it can be used and see what to confirm with the manufacturer before specifying it.</p>
+</div>
+<div class="mues-cat rv">
+<article class="card" id="mcard" aria-live="polite"></article>
 <p class="mnote">Images are for guidance. Confirm the finish and technical data sheet with the manufacturer before specifying the product.</p>
 </div>
-<article class="card rv" id="mcard" aria-live="polite"></article>
+<div class="mues-rail rv">
+<div class="chips cats" id="chips" role="group" aria-label="Materials"></div>
+</div>
 </div>
 </div>
 </div>
@@ -125,6 +130,6 @@
 </div>
 </footer>
 <script src="../js/contenido.en.js?v=19"></script>
-<script src="../js/app.js?v=57"></script>
+<script src="../js/app.js?v=58"></script>
 </body>
 </html>

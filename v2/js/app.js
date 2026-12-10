@@ -294,7 +294,7 @@ if(chips&&card&&items){
     const cp=$('#cat-prev');if(cp)cp.classList.remove('on');
     $$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.i==i));
     bgLayers.forEach((el,idx)=>el.classList.toggle('on',idx===i));
-    if(isVallone&&muesScroll()){
+    if(muesScroll()){
       const maxS=chips.scrollHeight-chips.clientHeight;
       if(maxS>2){
         const actChip=chips.querySelector(`.chip[data-i="${i}"]`);
@@ -331,7 +331,7 @@ if(chips&&card&&items){
     }
   };
   chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)goToCat(+c.dataset.i)});
-  if(!isVallone){
+  if(!muesStick){
     chips.addEventListener('pointerover',e=>{const c=e.target.closest('.chip');if(c&&e.pointerType!=='touch')showMat(+c.dataset.i)});
     chips.addEventListener('focusin',e=>{const c=e.target.closest('.chip');if(c)showMat(+c.dataset.i)});
   }
