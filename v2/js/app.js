@@ -189,8 +189,8 @@ const scene=()=>{
     const phase=Math.min(3,Math.floor(clamp(p*3.4+.0001,0,3.99)));
     if(tbn)tbn.textContent=`${phase+1} / 4`;
     if(tbt)tbt.textContent=phases[phase];
-    beats.forEach((b,i)=>{b.classList.toggle('on',phase===i+1||(phase===3&&i===2&&p<.97));b.classList.toggle('done',phase>i+1||p>=.97)});
-    if(closing)closing.classList.toggle('on',p>.9);
+    beats.forEach((b,i)=>{b.classList.toggle('on',phase===i+1);b.classList.toggle('done',phase>i+1)});
+    if(closing)closing.classList.toggle('on',p>.84);
   }
   if(sheetsSec&&track&&sheetEls.length){
     const setSheet=(idx,shown)=>{sheetEls.forEach((el,i)=>el.classList.toggle('on',i===idx));const c=shown>=0?shown:0;if(count)count.textContent=`${sheets[c][4]||c+1} / ${sheets.length}`};
