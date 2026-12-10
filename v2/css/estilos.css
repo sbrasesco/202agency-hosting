@@ -380,7 +380,7 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .mues-stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-items:center}
 .mues-stick .wrap{width:100%;padding-top:64px;padding-bottom:20px}
 .mues-val .mues-bg::after{background:radial-gradient(ellipse 46% 44% at 88% 26%,rgba(42,8,12,.68) 0%,rgba(42,8,12,.34) 52%,rgba(42,8,12,0) 100%),linear-gradient(90deg,rgba(72,15,21,.88) 0%,rgba(72,15,21,.82) 44%,rgba(72,15,21,.52) 58%,rgba(72,15,21,0) 70%,rgba(72,15,21,0) 100%)}
-.mues-pro .mues-bg::after{background:radial-gradient(ellipse 46% 44% at 14% 26%,rgba(42,8,12,.68) 0%,rgba(42,8,12,.34) 52%,rgba(42,8,12,0) 100%),linear-gradient(270deg,rgba(72,15,21,.88) 0%,rgba(72,15,21,.82) 44%,rgba(72,15,21,.52) 58%,rgba(72,15,21,0) 70%,rgba(72,15,21,0) 100%)}
+.mues-pro .mues-bg::after{background:radial-gradient(ellipse 46% 44% at 14% 26%,rgba(42,8,12,.52) 0%,rgba(42,8,12,.24) 52%,rgba(42,8,12,0) 100%),linear-gradient(270deg,rgba(72,15,21,.72) 0%,rgba(72,15,21,.62) 44%,rgba(72,15,21,.34) 58%,rgba(72,15,21,0) 70%,rgba(72,15,21,0) 100%)}
 .mues-val .mgrid{grid-template-columns:156px minmax(0,520px) minmax(0,1fr);gap:clamp(24px,3vw,44px);align-items:center}
 .mues-pro .mgrid{grid-template-columns:minmax(0,1fr) minmax(0,520px) 156px;gap:clamp(24px,3vw,44px);align-items:center}
 .mues-rail{display:flex;align-items:center}
