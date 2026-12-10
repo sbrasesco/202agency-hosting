@@ -103,7 +103,7 @@ h1 em{color:var(--sand)}
 .nav.solid~.prog{opacity:1}
 
 /* 1 · TRAVELLING: plano → showroom → obra */
-.travel{height:190vh;position:relative;background:var(--bg)}
+.travel{height:230vh;position:relative;background:var(--bg)}
 .travel .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:96px max(5vw,calc((100vw - 1340px)/2)) 40px;width:100%}
 .travel .stick::before{content:"";position:absolute;inset:0;z-index:0;background:url(../img/showroom2.jpg) center/cover no-repeat;background-image:image-set(url(../img/showroom2.avif) type("image/avif"),url(../img/showroom2.webp) type("image/webp"),url(../img/showroom2.jpg) type("image/jpeg"));pointer-events:none}
 .travel .stick::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(245,241,234,.44) 0%,rgba(245,241,234,.74) 52%,rgba(245,241,234,.84) 100%);pointer-events:none}

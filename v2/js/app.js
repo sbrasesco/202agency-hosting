@@ -140,25 +140,68 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-lang]'))closeL
 // ---------- scroll scenes ----------
 const travel=$('#travel'), beats=$$('#beats li'), closing=$('#closing'), tbn=$('#tbn'), tbt=$('#tbt');
 const phases=U.phases;
-let brushLayers=[], brushMasks=[];
+let brushLayers=[], brushPasses=[];
 const frameEl=travel?travel.querySelector('.frame'):null;
 if(frameEl){
   const bImgs=['hero_sketch','architect_bn','materiales','hero'];
-  const bPaths=[
-    [['M 78,208 Q 290,152 518,136',118],['M 532,272 Q 305,308 72,352',126],['M 92,482 Q 320,442 526,412',114],['M 476,546 Q 300,562 132,538',92],['M 62,282 Q 300,234 544,206',28]],
-    [['M 146,82 Q 128,330 158,564',118],['M 262,582 Q 282,340 248,94',126],['M 378,84 Q 396,335 362,570',124],['M 474,534 Q 490,310 460,118',104],['M 206,66 Q 196,330 220,588',26]],
-    [['M 456,84 Q 290,175 112,274',116],['M 94,404 Q 300,304 516,186',132],['M 524,334 Q 325,444 126,544',124],['M 214,574 Q 375,514 508,468',98],['M 534,262 Q 300,374 74,476',26]],
-    [['M 84,146 Q 310,124 510,160',118],['M 528,274 Q 295,254 76,282',132],['M 88,408 Q 315,392 522,422',128],['M 496,536 Q 295,550 110,522',108],['M 66,342 Q 305,328 542,356',28]]
+  // 4 ordered continuous back-and-forth passes per image: [x1,y1,x2,y2] in 640x680
+  // 0: horizontal (already painted), 1: vertical top-to-bottom, 2: horizontal L->R / R->L, 3: angled diagonal
+  const bDefs=[
+    {f:'btex-h',passes:[[36,118,604,112],[608,256,32,262],[34,398,606,392],[602,538,38,544]]},
+    {f:'btex-v',passes:[[116,32,122,648],[254,650,248,30],[388,32,394,648],[522,646,516,36]]},
+    {f:'btex-h',passes:[[32,116,608,122],[610,258,30,252],[34,398,606,404],[604,540,36,534]]},
+    {f:'btex-d',passes:[[30,178,610,82],[612,216,28,322],[30,456,610,356],[608,494,34,596]]}
   ];
+  // 11 parallel bristle ribbons per pass: [perpOffset, width, startTrim, endTrim, dash]
+  const bristles=[
+    [-64, 5, .06, .08, ''],
+    [-53, 9, .03, .05, ''],
+    [-41,14, .01, .02, ''],
+    [-27,20, .00, .01, ''],
+    [-12,24, .02, .00, ''],
+    [  2,26, .00, .02, ''],
+    [ 16,23, .01, .00, ''],
+    [ 30,18, .00, .03, ''],
+    [ 43,12, .02, .01, ''],
+    [ 55, 8, .05, .04, ''],
+    [ 65, 4, .09, .07, '']
+  ];
+  const makePass=(x1,y1,x2,y2,idx,pIdx)=>{
+    const dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy)||1;
+    const ux=dx/len, uy=dy/len, nx=-uy, ny=ux;
+    const initOff=(idx===0||reduce)?0:1;
+    return `<g class="bp" data-p="${pIdx}">${bristles.map(([off,w,st,en],bi)=>{
+      const j=((idx*17+pIdx*13+bi*7)%11-5)*1.4;
+      const sOff=st+((bi*3+pIdx)%4)*0.012, eOff=en+((bi*5+idx)%4)*0.012;
+      const ax=x1+dx*sOff+nx*(off+j), ay=y1+dy*sOff+ny*(off+j);
+      const bx=x2-dx*eOff+nx*(off-j*.7), by=y2-dy*eOff+ny*(off-j*.7);
+      const cx=(ax+bx)/2+nx*(((bi%3)-1)*4.5), cy=(ay+by)/2+ny*(((bi%3)-1)*4.5);
+      return `<path class="bs" d="M ${ax.toFixed(1)},${ay.toFixed(1)} Q ${cx.toFixed(1)},${cy.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}" stroke-width="${w}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${initOff}"/>`;
+    }).join('')}</g>`;
+  };
   const ns='http://www.w3.org/2000/svg';
   const svg=document.createElementNS(ns,'svg');
   svg.setAttribute('class','brush-stage');
-  svg.setAttribute('viewBox','0 0 600 660');
+  svg.setAttribute('viewBox','0 0 640 680');
   svg.setAttribute('aria-hidden','true');
-  svg.innerHTML=`<defs><filter id="btex" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.028 0.085" numOctaves="4" seed="11" result="n1"/><feDisplacementMap in="SourceGraphic" in2="n1" scale="30" xChannelSelector="R" yChannelSelector="G" result="d1"/><feTurbulence type="fractalNoise" baseFrequency="0.14 0.04" numOctaves="2" seed="3" result="n2"/><feDisplacementMap in="d1" in2="n2" scale="11" xChannelSelector="R" yChannelSelector="B"/></filter>${bPaths.map((strokes,idx)=>`<mask id="bmask-${idx}" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="660"><rect width="600" height="660" fill="black"/><g filter="url(#btex)" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">${strokes.map(([d,w])=>`<path class="bs" d="${d}" stroke-width="${w}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="${idx===0||reduce?0:1}"/>`).join('')}</g></mask>`).join('')}</defs>${bImgs.map((stem,idx)=>`<g class="blayer" mask="url(#bmask-${idx})" opacity="${reduce?(idx===3?1:0):(idx===0?1:0)}"><image href="${root}img/${stem}.webp" x="0" y="0" width="600" height="660" preserveAspectRatio="xMidYMid slice"/></g>`).join('')}`;
+  svg.innerHTML=`<defs>
+    <filter id="btex-h" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.014 0.17" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="btex-v" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.17 0.014" numOctaves="3" seed="19" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="btex-d" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06 0.12" numOctaves="3" seed="31" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    ${bDefs.map((def,idx)=>`<mask id="bmask-${idx}" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="680"><rect width="640" height="680" fill="black"/><g filter="url(#${def.f})" fill="none" stroke="white" stroke-linecap="butt">${def.passes.map((pt,pIdx)=>makePass(pt[0],pt[1],pt[2],pt[3],idx,pIdx)).join('')}</g></mask>`).join('')}
+  </defs>${bImgs.map((stem,idx)=>`<g class="blayer" mask="url(#bmask-${idx})" opacity="${reduce?(idx===3?1:0):(idx===0?1:0)}"><image href="${root}img/${stem}.webp" x="0" y="0" width="640" height="680" preserveAspectRatio="xMidYMid slice"/></g>`).join('')}`;
   frameEl.prepend(svg);
   brushLayers=[...svg.querySelectorAll('.blayer')];
-  brushMasks=bPaths.map((_,idx)=>[...svg.querySelectorAll(`#bmask-${idx} .bs`)]);
+  brushPasses=bDefs.map((_,idx)=>[...svg.querySelectorAll(`#bmask-${idx} .bp`)].map(g=>[...g.querySelectorAll('.bs')]));
 }
 const sheetsSec=$('#proceso'), count=$('#count'), prog=$('#prog');
 const wide=()=>innerWidth>760&&!reduce;
@@ -205,24 +248,24 @@ const scene=()=>{
   if(prog)prog.style.transform=`scaleX(${clamp(y/Math.max(1,document.documentElement.scrollHeight-vh))})`;
   if(travel&&brushLayers.length&&!reduce){
     const r=travel.getBoundingClientRect(), p=clamp(-r.top/Math.max(1,r.height-vh));
-    const ks=[1,clamp(p*3.4),clamp(p*3.4-1.05),clamp(p*3.4-2.1)];
+    const ks=[1,clamp(p*3.15),clamp(p*3.15-1.05),clamp(p*3.15-2.1)];
     for(let i=1;i<brushLayers.length;i++){
-      const k=ks[i], strokes=brushMasks[i];
+      const k=ks[i], passes=brushPasses[i], n=passes.length;
       brushLayers[i].setAttribute('opacity',k>0.002?'1':'0');
-      strokes.forEach((st,j)=>{
-        const start=j===strokes.length-1?0.18:j*0.18;
-        const dur=j===strokes.length-1?0.68:0.46;
-        const sk=clamp((k-start)/dur);
-        st.style.strokeDashoffset=String(1-sk);
+      passes.forEach((ribbons,pi)=>{
+        // Strictly sequential: one single brush pass paints at a time (0->0.25, 0.25->0.50, 0.50->0.75, 0.75->1.00)
+        const pk=clamp(k*n-pi);
+        const off=String(1-pk);
+        ribbons.forEach(st=>{st.style.strokeDashoffset=off});
       });
     }
     for(let i=0;i<brushLayers.length-1;i++){
       const nextK=ks[i+1];
       const baseOp=i===0?1:(ks[i]>0.002?1:0);
-      const fadeOut=1-clamp((nextK-0.62)/0.36);
+      const fadeOut=1-clamp((nextK-0.86)/0.14);
       brushLayers[i].setAttribute('opacity',String(baseOp*fadeOut));
     }
-    const phase=Math.min(3,Math.floor(clamp(p*3.4+.0001,0,3.99)));
+    const phase=Math.min(3,Math.floor(clamp(p*3.15+.0001,0,3.99)));
     if(tbn)tbn.textContent=`${phase+1} / 4`;
     if(tbt)tbt.textContent=phases[phase];
     beats.forEach((b,i)=>{b.classList.toggle('on',phase===i+1);b.classList.toggle('done',phase>i+1)});
