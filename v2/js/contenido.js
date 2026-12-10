@@ -35,68 +35,68 @@ const rooms=[
 const opts=[
  {
   key:'A',
-  title:'Análisis de Mercado y Estrategia',
+  title:'Análisis de mercado y estrategia',
   tag:'De 6 a 8 semanas',
-  intro:'Priorizamos mercados, evaluamos el posicionamiento y recomendamos cómo entrar.',
+  intro:'Identificamos qué mercados conviene priorizar, evaluamos cómo encaja tu marca en cada uno y te proponemos una vía de entrada.',
   left:[
    {title:'Áreas de análisis',items:[
-    'Potencial del mercado, oportunidades, riesgos y barreras comerciales.',
-    'Competencia, principales operadores y canales de distribución.',
-    'Posicionamiento de la marca y posibles vías de entrada.',
-    'Materiales de apoyo a la venta. Revisamos los catálogos digitales e impresos, los muestrarios para presentaciones y las muestras para proyectos. Valoramos si responden a lo que necesitan los profesionales del mercado y del canal elegido.'
+    'Potencial del mercado, oportunidades, riesgos y barreras de entrada.',
+    'Competidores, operadores clave y canales de distribución.',
+    'Posicionamiento de la marca y opciones para entrar en el mercado.',
+    'Materiales de venta. Revisamos los catálogos digitales e impresos, los muestrarios para presentaciones y las muestras para proyectos. Valoramos si se ajustan a lo que necesitan los profesionales a los que quieres llegar, según el mercado y el canal elegido.'
    ]}
   ],
-  deliverable:{title:'Entregable',paras:[
-   'Un diagnóstico comercial con una recomendación sobre si conviene entrar, ajustar el planteamiento o esperar. Si recomendamos avanzar, el plan de entrada concreta qué mercado priorizar, por qué canal empezar y cuáles serían los primeros pasos.',
-   'El diagnóstico indica qué materiales están listos para utilizarse, cuáles conviene adaptar y cuáles hay que preparar primero.'
+  deliverable:{title:'Qué recibirás',paras:[
+   'Un diagnóstico comercial con una recomendación sobre si conviene entrar, ajustar el enfoque o esperar. Si recomendamos avanzar, el plan indica qué mercado priorizar, por qué canal empezar y qué pasos dar primero.',
+   'El diagnóstico indica qué materiales puedes usar ya, cuáles conviene adaptar y cuáles hace falta preparar primero.'
   ]},
   duration:{title:'Duración orientativa',paras:['De 6 a 8 semanas.']},
   cta:'Empezar por aquí'
  },
  {
   key:'B',
-  title:'Desarrollo de Mercado',
+  title:'Desarrollo de mercado',
   tag:'De 8 a 12 semanas',
-  intro:'Damos los primeros pasos en el mercado elegido. Presentamos la marca a las cuentas prioritarias y ajustamos el enfoque comercial según la respuesta que recibimos.',
+  intro:'Empezamos a trabajar en el mercado elegido. Presentamos tu marca a las cuentas prioritarias y ajustamos el enfoque comercial a partir de sus respuestas.',
   left:[
    {title:'Áreas de trabajo',items:[
-    'Selección de canales y cuentas prioritarias y preparación del argumentario comercial.',
-    'Primeras presentaciones a estudios, showrooms, distribuidores y otros socios relevantes, con los catálogos y las muestras adecuados para cada interlocutor.',
-    'Seguimiento de las conversaciones y valoración de las oportunidades identificadas.'
+    'Priorizamos los canales y las cuentas, y preparamos el argumentario comercial.',
+    'Presentamos la marca a estudios, showrooms, distribuidores y otros socios. Seleccionamos los catálogos y las muestras para cada presentación.',
+    'Hacemos seguimiento de los contactos y valoramos qué oportunidades merece la pena desarrollar.'
    ]}
   ],
-  deliverable:{title:'Entregable',paras:[
-   'Un plan comercial con cuentas y canales prioritarios, acompañado de un registro de las cuentas contactadas, las respuestas recibidas, las oportunidades identificadas y los próximos pasos.'
+  deliverable:{title:'Qué recibirás',paras:[
+   'Un plan comercial que señala qué canales y cuentas conviene priorizar. Incluye las cuentas contactadas, las respuestas, las oportunidades detectadas y los próximos pasos.'
   ]},
-  duration:{title:'Duración orientativa',paras:['De 8 a 12 semanas para el primer ciclo de contactos y seguimiento.']},
+  duration:{title:'Duración orientativa',paras:['De 8 a 12 semanas para la primera ronda de contactos y su seguimiento.']},
   cta:'Empezar por aquí'
  },
  {
   key:'C',
-  title:'Ejecución y Dirección Comercial',
+  title:'Ejecución y dirección comercial',
   tag:'Mínimo 12 meses',
-  intro:'Asumimos la dirección y la ejecución del plan comercial acordado con la marca. Revisamos los avances y ajustamos las prioridades según la respuesta del mercado.',
+  intro:'Dirigimos y ejecutamos el plan comercial que hemos acordado contigo. Seguimos los avances y ajustamos las prioridades según la respuesta del mercado.',
   left:[
    {title:'Áreas de trabajo',items:[
-    'Prospección, visitas y presentaciones a las cuentas prioritarias.',
-    'Selección de dónde conviene que la marca esté presente, ante quién y con qué objetivo comercial.',
-    'Coordinación de socios comerciales y seguimiento de proyectos y oportunidades, incluida la negociación y el apoyo al cierre según el alcance acordado.'
+    'Buscamos nuevos clientes, visitamos a las cuentas prioritarias y les presentamos la marca.',
+    'Definimos dónde conviene que esté presente la marca, a quién queremos llegar y qué buscamos conseguir en cada caso.',
+    'Coordinamos a los socios comerciales y seguimos de cerca los proyectos y las oportunidades. Según el alcance acordado, intervenimos en la negociación y apoyamos el cierre de ventas.'
    ]},
-   {title:'Qué acordamos con la marca',items:[
-    'Qué responsabilidades asume 202 Agency y qué decisiones puede tomar.',
-    'Qué objetivos comerciales se persiguen y con qué indicadores se medirán.',
-    'Qué honorarios, inversión en acciones comerciales y recursos requiere el trabajo, y qué aporta cada parte.',
-    'Qué información recibirá la marca para evaluar los avances.',
-    'Cuánto durará la colaboración y en qué momentos se revisará el plan.'
+   {title:'Qué acordamos contigo',items:[
+    'Las responsabilidades que asume 202 Agency y las decisiones que puede tomar.',
+    'Los objetivos comerciales y los indicadores que utilizaremos para medir los resultados.',
+    'Los honorarios, la inversión comercial, los recursos necesarios y la aportación de cada parte.',
+    'La información que recibirás para valorar los avances.',
+    'La duración de la colaboración y las fechas previstas para revisar el plan.'
    ]}
   ],
-  deliverable:{title:'Entregable',items:[
+  deliverable:{title:'Qué recibirás',items:[
    'Una cartera de oportunidades actualizada.',
-   'Un informe mensual con el trabajo realizado, el avance respecto a los objetivos, las decisiones pendientes y los próximos pasos. Con herramientas digitales, seguimos de forma continua la respuesta del mercado y ajustamos el plan comercial. El informe recoge qué cambios hemos hecho y por qué.'
+   'Un informe mensual sobre el trabajo realizado, los avances respecto a los objetivos, las decisiones pendientes y los próximos pasos. Utilizamos herramientas digitales para seguir la respuesta del mercado y ajustar el plan. El informe recoge qué hemos ajustado y por qué.'
   ]},
   duration:{title:'Duración de la colaboración',paras:[
-   'La colaboración se establece por un mínimo de 12 meses, con objetivos y fechas de revisión acordados desde el inicio. Ese periodo permite dar continuidad al desarrollo del mercado, acompañar las oportunidades a lo largo del ciclo de venta y valorar juntos los avances.',
-   'Si el encargo incluye el análisis y la apertura de mercado, ese trabajo forma parte del periodo contratado.'
+   'La colaboración dura al menos 12 meses. Acordamos los objetivos y las fechas de revisión desde el inicio. Así podemos desarrollar el mercado con continuidad, acompañar cada oportunidad a lo largo del ciclo de venta y valorar juntos los avances.',
+   'Si el encargo incluye el análisis y la entrada en el mercado, ese trabajo forma parte del plazo contratado.'
   ]},
   cta:'Empezar por aquí'
  }
