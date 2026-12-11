@@ -38,5 +38,10 @@ RewriteRule ^(en|pt)/consulting/?$ /$1/#consultoria [R=301,L,NC,NE]
 RewriteRule ^(en|pt)/contact/?$ /$1/#contacto [R=301,L,NC,NE]
 RewriteRule ^(en|pt)/about/?$ /$1/#ficha [R=301,L,NC,NE]
 
+# Revalidar siempre los HTML en el navegador para reflejar cambios al instante
+<FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+
 # Bloquear cualquier script externo
 Header set Content-Security-Policy "default-src 'self' https: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https: data:; img-src 'self' https: data:; media-src 'self' https:; font-src 'self' https: data:; connect-src 'self' https:; upgrade-insecure-requests"
