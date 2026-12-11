@@ -1,38 +1,46 @@
 Options -Indexes
-DirectorySlash Off
+DirectoryIndex index.html
 
 RewriteEngine On
 
-# Los documentos de contexto del agente (CLAUDE.md / AGENTS.md) nunca se sirven por la web
+# Los documentos de contexto y guías en Markdown nunca se sirven por la web
 RewriteRule \.md$ - [F,L,NC]
 
-# Forzar HTTPS como el sitio original
+# Forzar HTTPS
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# La propuesta V2 usa rutas relativas: la barra final es obligatoria.
-# Sin esto, /v2 sirve el HTML pero el navegador resuelve hero.jpg contra la raíz.
-# NC incluye también /V2, que en Linux no existe como carpeta.
-RewriteRule ^v2$ /v2/ [R=301,L,NC]
-RewriteRule ^v2/index\.html$ /v2/ [R=301,L,NC]
-RewriteRule ^v2/(en|pt)$ /v2/$1/ [R=301,L,NC]
-RewriteRule ^v2/(en|pt)/index\.html$ /v2/$1/ [R=301,L,NC]
-RewriteRule ^v3$ /v3/ [R=301,L,NC]
-RewriteRule ^v3/index\.html$ /v3/ [R=301,L,NC]
-
-# El formulario del sitio Airo llama a POST /api/contact
+# El formulario llama a POST /api/contact
 RewriteRule ^api/contact$ /api/contact.php [L]
 
-# Servir /ruta como /ruta/index.html sin redirección, igual que el sitio original
-RewriteCond %{REQUEST_FILENAME} -d
-RewriteCond %{REQUEST_URI} !/$
-RewriteRule ^(.*)$ /$1/index.html [L]
+# Canonicalizar index.html y carpetas de idioma con barra final (rutas relativas)
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L,NC]
+RewriteRule ^(en|pt)$ /$1/ [R=301,L,NC]
+RewriteCond %{THE_REQUEST} \s/+(en|pt)/index\.html[\s?] [NC]
+RewriteRule ^(en|pt)/index\.html$ /$1/ [R=301,L,NC]
 
-# Evitar que el navegador use versiones en caché con dependencias externas viejas
-<FilesMatch "^(index-BRF1KVHf|CookieBanner-Cf0Bl2yP)\.js$">
-    Header set Cache-Control "no-cache, must-revalidate"
-</FilesMatch>
+# Redirigir enlaces previos de /v2 a la raíz
+RewriteRule ^v2/?$ / [R=301,L,NC]
+RewriteRule ^v2/(.*)$ /$1 [R=301,L,NC]
 
-# Bloquear cualquier script externo (el único que había era el analytics de Airo en img1.wsimg.com)
+# Mantener soporte para /v3 si existe
+RewriteRule ^v3$ /v3/ [R=301,L,NC]
+RewriteCond %{THE_REQUEST} \s/+v3/index\.html[\s?] [NC]
+RewriteRule ^v3/index\.html$ /v3/ [R=301,L,NC]
+
+# Redirigir rutas legadas de la V1 para no romper marcadores ni resultados en buscadores
+RewriteRule ^es/?$ / [R=301,L,NC]
+RewriteRule ^es/(our-brands|partner-with-us)/?$ /marcas.html [R=301,L,NC]
+RewriteRule ^es/consulting/?$ /#consultoria [R=301,L,NC,NE]
+RewriteRule ^es/contact/?$ /#contacto [R=301,L,NC,NE]
+RewriteRule ^es/about/?$ /#ficha [R=301,L,NC,NE]
+RewriteRule ^es/.*$ / [R=301,L,NC]
+RewriteRule ^(en|pt)/(our-brands|partner-with-us)/?$ /$1/marcas.html [R=301,L,NC]
+RewriteRule ^(en|pt)/consulting/?$ /$1/#consultoria [R=301,L,NC,NE]
+RewriteRule ^(en|pt)/contact/?$ /$1/#contacto [R=301,L,NC,NE]
+RewriteRule ^(en|pt)/about/?$ /$1/#ficha [R=301,L,NC,NE]
+
+# Bloquear cualquier script externo
 Header set Content-Security-Policy "default-src 'self' https: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https: data:; img-src 'self' https: data:; media-src 'self' https:; font-src 'self' https: data:; connect-src 'self' https:; upgrade-insecure-requests"
