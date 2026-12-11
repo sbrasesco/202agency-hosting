@@ -456,7 +456,7 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 @keyframes swap{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
 .mnote{font-size:13.5px;line-height:1.5;max-width:56ch;color:rgba(245,241,234,.92);margin:18px 0 0;text-shadow:0 1px 3px rgba(20,4,6,.85),0 2px 12px rgba(20,4,6,.65)}
 .mues-pro{background:var(--sand);color:var(--ink)}
-.mues-pro .mues-bg::after{background:radial-gradient(ellipse 46% 44% at 14% 26%,rgba(227,201,168,.76) 0%,rgba(227,201,168,.42) 52%,rgba(227,201,168,0) 100%),linear-gradient(270deg,rgba(227,201,168,.88) 0%,rgba(227,201,168,.8) 44%,rgba(227,201,168,.48) 58%,rgba(227,201,168,0) 70%,rgba(227,201,168,0) 100%)}
+.mues-pro .mues-bg::after{background:radial-gradient(ellipse 46% 44% at 14% 26%,rgba(227,201,168,.62) 0%,rgba(227,201,168,.32) 52%,rgba(227,201,168,0) 100%),linear-gradient(270deg,rgba(227,201,168,.76) 0%,rgba(227,201,168,.66) 44%,rgba(227,201,168,.36) 58%,rgba(227,201,168,0) 70%,rgba(227,201,168,0) 100%)}
 .mues-pro .mues-sub{color:var(--wine);text-shadow:0 1px 14px rgba(245,241,234,.7)}
 .mues-pro .mues-brand p{color:var(--ink);text-shadow:0 1px 12px rgba(245,241,234,.75)}
 .mues-pro .card .info{color:var(--ink);text-shadow:none}
