@@ -269,7 +269,7 @@ if(chips&&card&&items){
   const muesStick=muesSec?muesSec.querySelector('.mues-stick'):null;
   const bgHost=muesStick||muesSec;
   const muesScroll=()=>!!(muesSec&&muesStick&&innerWidth>960&&innerHeight>540&&!reduce);
-  const bg=n=>`image-set(url(${root}img/${n}.avif?v=4) type('image/avif'),url(${root}img/${n}.webp?v=4) type('image/webp'),url(${root}img/${n}.jpg?v=4) type('image/jpeg'))`;
+  const bg=n=>`image-set(url(${root}img/${n}.avif?v=5) type('image/avif'),url(${root}img/${n}.webp?v=5) type('image/webp'),url(${root}img/${n}.jpg?v=5) type('image/jpeg'))`;
   const chipThumb=(m,i)=>{
     if(m[0])return `<i style="background-image:url(${root}img/${m[0]}.jpg);background-image:${bg(m[0])}"></i>`;
     return `<i class="ph-cat" aria-hidden="true">${String(i+1).padStart(2,'0')}</i>`;
