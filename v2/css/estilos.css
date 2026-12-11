@@ -455,22 +455,8 @@ background-image:linear-gradient(rgba(72,15,21,.06) 1px,transparent 1px),linear-
 .swap{animation:swap .45s var(--ease)}
 @keyframes swap{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
 .mnote{font-size:13.5px;line-height:1.5;max-width:56ch;color:rgba(245,241,234,.92);margin:18px 0 0;text-shadow:0 1px 3px rgba(20,4,6,.85),0 2px 12px rgba(20,4,6,.65)}
-.mues-pro{background:var(--sand);color:var(--ink)}
-.mues-pro .mues-bg::after{background:linear-gradient(270deg,rgba(227,201,168,.8) 0%,rgba(227,201,168,.72) 42%,rgba(227,201,168,.36) 53%,rgba(227,201,168,0) 61%,rgba(227,201,168,0) 100%)}
-.mues-pro .mues-sub{color:var(--bg);text-shadow:0 1px 4px rgba(24,4,7,.75),0 2px 18px rgba(24,4,7,.6)}
-.mues-pro .mues-brand p{color:rgba(245,241,234,.95);text-shadow:0 1px 3px rgba(24,4,7,.8),0 2px 14px rgba(24,4,7,.65)}
-.mues-pro .card .info{color:var(--ink);text-shadow:none}
-.mues-pro .card h3{color:var(--wine)}
-.mues-pro .card p,.mues-pro .card dd{color:var(--ink)}
-.mues-pro .card dt{color:var(--wine)}
-.mues-pro .card dl,.mues-pro .card dt,.mues-pro .card dd{border-color:rgba(72,15,21,.22)}
-.mues-pro .mnote{color:var(--soft);text-shadow:none}
-.mues-pro .chip{color:var(--ink);text-shadow:none;opacity:.75}
-.mues-pro .chip:hover{opacity:1}
-.mues-pro .chip i{border-color:rgba(72,15,21,.32)}
-.mues-pro .chip[aria-pressed=true]{color:var(--wine);opacity:1}
-.mues-pro .chip[aria-pressed=true] i{outline-color:var(--wine);border-color:var(--wine)}
-@media(max-width:960px),(max-height:540px){.mues-val,.mues-pro{height:auto;overflow:hidden;padding:clamp(80px,10vw,120px) 0}.mues-stick{position:relative;height:auto;overflow:visible}.mues-stick .wrap{padding-top:0;padding-bottom:0}:is(.mues-val,.mues-pro) .mues-bg::after{background:linear-gradient(180deg,rgba(72,15,21,.45) 0%,rgba(72,15,21,.64) 36%,rgba(72,15,21,.84) 64%,rgba(72,15,21,.92) 100%)}.mues-pro .mues-bg::after{background:linear-gradient(180deg,rgba(227,201,168,.55) 0%,rgba(227,201,168,.76) 36%,rgba(227,201,168,.9) 64%,rgba(227,201,168,.96) 100%)}:is(.mues-val,.mues-pro) .mgrid{grid-template-columns:1fr;gap:24px}.mues-brand{order:-1;justify-self:stretch;width:100%;justify-items:start;text-align:left;padding-top:0}.cat-prev{display:none}:is(.mues-val,.mues-pro) .chips.cats{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));max-height:none;overflow:visible;gap:12px;padding:0;-webkit-mask-image:none;mask-image:none}:is(.mues-val,.mues-pro) .chip{font-size:14px}:is(.mues-val,.mues-pro) .chip i{width:100%;height:auto}.mues-cat{width:100%;padding-top:0}:is(.mues-val,.mues-pro) .card dt{white-space:normal}}
+.mues-pro .mues-bg::after{background:linear-gradient(270deg,rgba(72,15,21,.84) 0%,rgba(72,15,21,.76) 42%,rgba(72,15,21,.42) 53%,rgba(72,15,21,0) 61%,rgba(72,15,21,0) 100%)}
+@media(max-width:960px),(max-height:540px){.mues-val,.mues-pro{height:auto;overflow:hidden;padding:clamp(80px,10vw,120px) 0}.mues-stick{position:relative;height:auto;overflow:visible}.mues-stick .wrap{padding-top:0;padding-bottom:0}:is(.mues-val,.mues-pro) .mues-bg::after{background:linear-gradient(180deg,rgba(72,15,21,.45) 0%,rgba(72,15,21,.64) 36%,rgba(72,15,21,.84) 64%,rgba(72,15,21,.92) 100%)}:is(.mues-val,.mues-pro) .mgrid{grid-template-columns:1fr;gap:24px}.mues-brand{order:-1;justify-self:stretch;width:100%;justify-items:start;text-align:left;padding-top:0}.cat-prev{display:none}:is(.mues-val,.mues-pro) .chips.cats{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));max-height:none;overflow:visible;gap:12px;padding:0;-webkit-mask-image:none;mask-image:none}:is(.mues-val,.mues-pro) .chip{font-size:14px}:is(.mues-val,.mues-pro) .chip i{width:100%;height:auto}.mues-cat{width:100%;padding-top:0}:is(.mues-val,.mues-pro) .card dt{white-space:normal}}
 @media(max-width:960px){.mues-bg::after{background:linear-gradient(180deg,rgba(72,15,21,.22) 0%,rgba(72,15,21,.48) 42%,rgba(72,15,21,.8) 68%,rgba(72,15,21,.88) 100%)}.mgrid{grid-template-columns:1fr}.card{justify-content:flex-start}.card .info{width:100%;padding-top:12px}}
 @media(max-width:600px){.chips.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
