@@ -21,10 +21,6 @@ RewriteRule ^(en|pt)$ /$1/ [R=301,L,NC]
 RewriteCond %{THE_REQUEST} \s/+(en|pt)/index\.html[\s?] [NC]
 RewriteRule ^(en|pt)/index\.html$ /$1/ [R=301,L,NC]
 
-# Redirigir enlaces previos de /v2 a la raíz
-RewriteRule ^v2/?$ / [R=301,L,NC]
-RewriteRule ^v2/(.*)$ /$1 [R=301,L,NC]
-
 # Mantener soporte para /v3 si existe
 RewriteRule ^v3$ /v3/ [R=301,L,NC]
 RewriteCond %{THE_REQUEST} \s/+v3/index\.html[\s?] [NC]
